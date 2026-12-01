@@ -1,0 +1,452 @@
+{
+  "meta": {
+    "title": "Zero Brighter — Digital Product Engineering",
+    "description": "Precision web platforms, product design, and full-stack software engineering."
+  },
+  "nav": {
+    "brand": "Zero Brighter",
+    "home": "Home",
+    "services": "Services",
+    "work": "Work",
+    "about": "About",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "bookCall": "Book a call",
+    "admin": "Admin",
+    "menu": "Menu",
+    "close": "Close",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "language": "Language"
+  },
+  "hero": {
+    "title": "Software built with clarity and precision.",
+    "subtitle": "We design and engineer fast web platforms, internal tools, and scalable cloud backends for focused teams.",
+    "primaryCta": "Book a discovery call",
+    "secondaryCta": "Explore our work"
+  },
+  "trust": {
+    "caption": "Trusted by engineering and product teams across North America, Europe, and Asia",
+    "partners": ["Avirosoft", "Northgrid", "Kanso Labs", "Vektor Pay", "Monolith Studio", "Clearstack"]
+  },
+  "caseStudies": {
+    "heading": "Selected work",
+    "subheading": "Production systems delivered from architecture to launch.",
+    "viewAll": "View all case studies",
+    "items": [
+      {
+        "slug": "aviro-workforce-platform",
+        "title": "Aviro Workforce Platform",
+        "client": "Avirosoft",
+        "category": "SaaS Platform",
+        "summary": "Unified scheduling, time tracking, and multi-tenant payroll workflows serving distributed teams.",
+        "impact": "42% faster shift publishing across 180+ sites",
+        "year": "2026"
+      },
+      {
+        "slug": "vektor-merchant-console",
+        "title": "Vektor Merchant Console",
+        "client": "Vektor Pay",
+        "category": "Fintech Dashboard",
+        "summary": "Real-time settlement reporting, automated reconciliation, and role-based access control.",
+        "impact": "99.98% uptime across peak settlement windows",
+        "year": "2026"
+      },
+      {
+        "slug": "kanso-commerce-engine",
+        "title": "Kanso Headless Commerce",
+        "client": "Kanso Labs",
+        "category": "Web Architecture",
+        "summary": "Multi-region storefront and inventory orchestration built on Next.js and PostgreSQL.",
+        "impact": "1.1s median global page load",
+        "year": "2025"
+      }
+    ]
+  },
+  "servicesSection": {
+    "heading": "Core services",
+    "subheading": "Focused capabilities covering strategy, interface engineering, and backend reliability.",
+    "viewAll": "View all services",
+    "learnMore": "View details",
+    "fallback": [
+      {
+        "title": "Full-Stack Web Platforms",
+        "shortDescription": "Production Next.js and TypeScript applications engineered for speed, accessibility, and SEO.",
+        "priceLabel": "From $4,500"
+      },
+      {
+        "title": "Backend & API Architecture",
+        "shortDescription": "Modular Express, Prisma, and PostgreSQL systems with strict validation and predictable scaling.",
+        "priceLabel": "From $3,500"
+      },
+      {
+        "title": "Product & Interface Design",
+        "shortDescription": "Clean monochrome design systems, component libraries, and responsive user flows.",
+        "priceLabel": "From $2,800"
+      },
+      {
+        "title": "CMS & Admin Systems",
+        "shortDescription": "Custom operational dashboards, media pipelines, and content workflows tailored to your team.",
+        "priceLabel": "From $3,200"
+      }
+    ]
+  },
+  "process": {
+    "heading": "Our process",
+    "subheading": "A structured four-stage cadence from technical discovery to production handover.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Discovery & Scope",
+        "description": "We audit requirements, data models, and operational constraints before writing a line of code."
+      },
+      {
+        "step": "02",
+        "title": "Architecture & System Design",
+        "description": "Schema design, API contracts, and modular interface components aligned for long-term maintainability."
+      },
+      {
+        "step": "03",
+        "title": "Iterative Engineering",
+        "description": "Weekly production previews with automated verification, strict typing, and clean code reviews."
+      },
+      {
+        "step": "04",
+        "title": "Launch & Support",
+        "description": "Zero-downtime deployment, monitoring setup, documentation, and ongoing engineering retainer options."
+      }
+    ]
+  },
+  "metrics": {
+    "heading": "Why teams choose Zero Brighter",
+    "subheading": "Measured delivery discipline rather than agency overhead.",
+    "items": [
+      {
+        "value": "48+",
+        "label": "Production systems shipped",
+        "detail": "Across SaaS, fintech, commerce, and internal operations."
+      },
+      {
+        "value": "99.9%",
+        "label": "Target availability",
+        "detail": "Backed by typed APIs, schema validation, and resilient infrastructure."
+      },
+      {
+        "value": "14 days",
+        "label": "First working milestone",
+        "detail": "Rapid momentum from kickoff to verifiable staging release."
+      },
+      {
+        "value": "100%",
+        "label": "Codebase ownership",
+        "detail": "Clean repositories, documentation, and zero vendor lock-in."
+      }
+    ]
+  },
+  "techStack": {
+    "heading": "Technology stack",
+    "subheading": "Proven, maintainable tools chosen for reliability and developer velocity.",
+    "items": [
+      { "name": "Next.js", "category": "Frontend" },
+      { "name": "TypeScript", "category": "Language" },
+      { "name": "React", "category": "Interface" },
+      { "name": "Tailwind CSS", "category": "Styling" },
+      { "name": "Express.js", "category": "Backend" },
+      { "name": "Prisma", "category": "Database ORM" },
+      { "name": "PostgreSQL", "category": "Database" },
+      { "name": "Cloudinary", "category": "Media Pipeline" }
+    ]
+  },
+  "testimonials": {
+    "heading": "Client feedback",
+    "subheading": "Direct notes from engineering leaders and founders we work with.",
+    "items": [
+      {
+        "quote": "Zero Brighter replaced three fragmented tools with one fast platform. Every endpoint and screen shipped clean on the first review.",
+        "author": "Tariq Rahman",
+        "role": "Head of Engineering, Avirosoft"
+      },
+      {
+        "quote": "Their modular backend and straightforward interface design cut our onboarding time in half without adding complexity.",
+        "author": "Claire Moreau",
+        "role": "Product Director, Vektor Pay"
+      },
+      {
+        "quote": "Clear communication, predictable milestones, and zero bloat. They operate like an embedded senior team.",
+        "author": "Mateo Alvarez",
+        "role": "Founder, Kanso Labs"
+      }
+    ]
+  },
+  "faq": {
+    "heading": "Frequently asked questions",
+    "subheading": "Straight answers on timelines, pricing, and collaboration.",
+    "items": [
+      {
+        "question": "How quickly can a new project start?",
+        "answer": "Discovery begins within 3 to 5 business days of scope confirmation, with the first staging build delivered in two weeks."
+      },
+      {
+        "question": "Do we receive full source code and infrastructure ownership?",
+        "answer": "Yes. All repositories, database schemas, and deployment configurations live under your organization accounts."
+      },
+      {
+        "question": "Can you integrate with our existing backend or database?",
+        "answer": "Yes. We regularly extend existing PostgreSQL, Prisma, REST, and third-party authentication systems."
+      },
+      {
+        "question": "How do you handle post-launch maintenance?",
+        "answer": "We offer flexible monthly engineering retainers for feature iteration, dependency updates, and uptime support."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Ready to build something clear and durable?",
+    "subheading": "Tell us about your scope, timeline, and technical goals.",
+    "primary": "Book a call",
+    "secondary": "View pricing"
+  },
+  "footer": {
+    "tagline": "Precision software engineering and digital product architecture.",
+    "navigation": "Navigation",
+    "company": "Company",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "cookies": "Cookie Policy",
+    "copyright": "Zero Brighter. All rights reserved."
+  },
+  "pages": {
+    "services": {
+      "title": "Services",
+      "subtitle": "End-to-end engineering, architecture, and interface delivery tailored to your product stage.",
+      "empty": "No services published yet.",
+      "inquire": "Discuss this service",
+      "back": "Back to services",
+      "featuresHeading": "What is included"
+    },
+    "work": {
+      "title": "Work & case studies",
+      "subtitle": "Selected client engagements across SaaS platforms, dashboards, and high-speed web products.",
+      "filterAll": "All",
+      "outcome": "Outcome"
+    },
+    "about": {
+      "title": "About Zero Brighter",
+      "subtitle": "An engineering-led studio focused on clarity, performance, and maintainable systems.",
+      "storyTitle": "How we work",
+      "storyBody": "Zero Brighter was formed around a simple standard: software should feel effortless to use and straightforward to maintain. We avoid bloated abstractions, decorative noise, and rigid handoffs—pairing senior full-stack engineers directly with founders and product teams.",
+      "principlesTitle": "Operating principles",
+      "principles": [
+        {
+          "title": "Clarity over decoration",
+          "description": "Every screen exists to help a user complete real work without visual friction."
+        },
+        {
+          "title": "Modular architecture",
+          "description": "Clean boundaries between database schemas, services, and UI keep systems adaptable."
+        },
+        {
+          "title": "Direct accountability",
+          "description": "The engineers designing your architecture are the same people shipping your features."
+        }
+      ]
+    },
+    "pricing": {
+      "title": "Pricing",
+      "subtitle": "Transparent engagement models structured around clear deliverables.",
+      "cta": "Start with this plan",
+      "plans": [
+        {
+          "name": "Foundation Sprint",
+          "price": "$3,500",
+          "cadence": "2-week fixed scope",
+          "description": "Ideal for architecture blueprints, marketing sites, or focused feature modules.",
+          "features": [
+            "Responsive Next.js frontend",
+            "Modular API & database setup",
+            "Multi-language & dark mode support",
+            "Production deployment & handover"
+          ]
+        },
+        {
+          "name": "Product Build",
+          "price": "$8,500",
+          "cadence": "4 to 6 weeks",
+          "description": "Complete web platform with admin panel, CMS, authentication, and media pipeline.",
+          "features": [
+            "Custom admin dashboard & CMS",
+            "PostgreSQL + Prisma data layer",
+            "Role-based access & JWT auth",
+            "Cloudinary media workflows",
+            "End-to-end verification"
+          ]
+        },
+        {
+          "name": "Dedicated Partner",
+          "price": "$4,200",
+          "cadence": "Per month",
+          "description": "Ongoing senior engineering capacity for continuous shipping and scaling.",
+          "features": [
+            "Weekly sprint planning & delivery",
+            "Architecture & performance audits",
+            "Priority support & bug resolution",
+            "Direct Slack & repository access"
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact & book a call",
+      "subtitle": "Share your project details or request a discovery call. We respond within one business day.",
+      "form": {
+        "name": "Full name",
+        "namePlaceholder": "Enter your name",
+        "email": "Email address",
+        "emailPlaceholder": "you@company.com",
+        "phone": "Phone number",
+        "phonePlaceholder": "+1 (555) 000-0000",
+        "company": "Company",
+        "companyPlaceholder": "Organization name",
+        "serviceInterest": "Service interest",
+        "servicePlaceholder": "Select a service",
+        "subject": "Subject",
+        "subjectPlaceholder": "How can we help?",
+        "message": "Project details",
+        "messagePlaceholder": "Describe your goals, timeline, and scope...",
+        "submit": "Send inquiry",
+        "submitting": "Sending...",
+        "success": "Your inquiry has been received. We will reply shortly.",
+        "error": "Unable to send inquiry. Please verify your details and try again."
+      },
+      "info": {
+        "heading": "Direct details",
+        "emailLabel": "Email",
+        "emailValue": "hello@zerobrighter.com",
+        "hoursLabel": "Availability",
+        "hoursValue": "Monday to Friday, 09:00 – 18:00",
+        "locationLabel": "Collaboration",
+        "locationValue": "Remote worldwide"
+      }
+    },
+    "legal": {
+      "privacyTitle": "Privacy Policy",
+      "termsTitle": "Terms of Service",
+      "cookiesTitle": "Cookie Policy",
+      "updated": "Last updated: December 2026",
+      "privacySections": [
+        {
+          "heading": "Information we collect",
+          "body": "We collect only the contact details you voluntarily submit through our inquiry forms, including your name, email address, phone number, company, and project message."
+        },
+        {
+          "heading": "How we use information",
+          "body": "Submitted details are used solely to respond to inquiries, prepare project proposals, and deliver contracted engineering services. We never sell or rent personal data."
+        },
+        {
+          "heading": "Data retention & rights",
+          "body": "You may request access to, correction of, or deletion of your submitted information at any time by contacting hello@zerobrighter.com."
+        }
+      ],
+      "termsSections": [
+        {
+          "heading": "Scope of services",
+          "body": "All software engineering, design, and consulting engagements are governed by mutually agreed statements of work defining deliverables, milestones, and fees."
+        },
+        {
+          "heading": "Intellectual property",
+          "body": "Upon full settlement of agreed fees, clients receive full ownership of custom source code and assets created specifically for their engagement."
+        },
+        {
+          "heading": "Limitation of liability",
+          "body": "This website is provided on an informational basis. Formal warranties and service-level commitments are set exclusively within signed client agreements."
+        }
+      ],
+      "cookiesSections": [
+        {
+          "heading": "Essential cookies",
+          "body": "We use strictly necessary cookies to remember your theme preference, selected language, and authenticated admin sessions."
+        },
+        {
+          "heading": "Managing preferences",
+          "body": "You can clear or block cookies through your browser settings at any time; disabling essential cookies may affect admin session persistence."
+        }
+      ]
+    }
+  },
+  "admin": {
+    "title": "Zero Brighter Admin",
+    "loginTitle": "Admin sign in",
+    "loginSubtitle": "Sign in to manage CMS sections, services, media assets, and contact inquiries.",
+    "email": "Email address",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in...",
+    "logout": "Sign out",
+    "nav": {
+      "overview": "Overview",
+      "cms": "CMS sections",
+      "services": "Services",
+      "contacts": "Contacts",
+      "media": "Media",
+      "backToSite": "View site"
+    },
+    "overview": {
+      "heading": "Dashboard overview",
+      "cmsCount": "CMS sections",
+      "servicesCount": "Services",
+      "contactsCount": "Contact inquiries",
+      "mediaCount": "Media assets"
+    },
+    "cms": {
+      "heading": "CMS sections",
+      "add": "Add section",
+      "edit": "Edit section",
+      "key": "Section key",
+      "page": "Page",
+      "title": "Title",
+      "subtitle": "Subtitle",
+      "mediaUrl": "Media URL",
+      "contentJson": "Content JSON",
+      "published": "Published",
+      "save": "Save section",
+      "delete": "Delete",
+      "confirmDelete": "Section deleted"
+    },
+    "services": {
+      "heading": "Services management",
+      "add": "Add service",
+      "edit": "Edit service",
+      "title": "Title",
+      "slug": "Slug",
+      "shortDescription": "Short description",
+      "description": "Full description",
+      "priceLabel": "Price label",
+      "features": "Features (comma separated)",
+      "coverImageUrl": "Cover image URL",
+      "featured": "Featured",
+      "active": "Active",
+      "save": "Save service",
+      "delete": "Delete"
+    },
+    "contacts": {
+      "heading": "Contact inquiries",
+      "filterStatus": "Filter by status",
+      "allStatuses": "All statuses",
+      "status": "Status",
+      "notes": "Admin notes",
+      "save": "Update inquiry",
+      "delete": "Delete",
+      "empty": "No contact submissions found."
+    },
+    "media": {
+      "heading": "Cloudinary media library",
+      "upload": "Upload file",
+      "uploading": "Uploading...",
+      "hint": "Select an image, video, or document to upload to Cloudinary.",
+      "copyUrl": "Copy URL",
+      "copied": "URL copied",
+      "delete": "Delete"
+    }
+  }
+}
