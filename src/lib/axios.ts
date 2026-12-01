@@ -3,21 +3,14 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:7060/api/v1";
 
-const TOKEN_KEY = "zb_admin_access_token";
-
-export const getStoredAccessToken = (): string | null => {
-  if (typeof window === "undefined") return null;
-  return window.localStorage.getItem(TOKEN_KEY);
-};
-
-export const setStoredAccessToken = (token: string | null) => {
-  if (typeof window === "undefined") return;
-  if (token) {
-    window.localStorage.setItem(TOKEN_KEY, token);
-  } else {
-    window.localStorage.removeItem(TOKEN_KEY);
+// Clean up any legacy token previously stored in localStorage
+if (typeof window !== "undefined") {
+  try {
+    window.localStorage.removeItem("zb_admin_access_token");
+  } catch {
+    // ignore storage access errors
   }
-};
+}
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -28,15 +21,21 @@ export const apiClient = axios.create({
   },
 });
 
-let isRefreshing = false;
+interface QueueItem {
+  resolve: (value?: unknown) => void;
+  reject: (reason?: unknown) => void;
+}
 
-apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
-  const token = getStoredAccessToken();
-  if (token && !config.headers.Authorization) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
+let isRefreshing = false;
+let failedQueue: QueueItem[] = [];
+
+const processQueue = (error: AxiosError | null) => {
+  failedQueue.forEach((prom) => {
+    if (error) prom.reject(error);
+    else prom.resolve(undefined);
+  });
+  failedQueue = [];
+};
 
 apiClient.interceptors.response.use(
   (response) => response,
@@ -52,23 +51,24 @@ apiClient.interceptors.response.use(
       !originalRequest.url?.includes("/admin/auth/login") &&
       !originalRequest.url?.includes("/admin/auth/refresh-token")
     ) {
-      if (!isRefreshing) {
-        isRefreshing = true;
-        originalRequest._retry = true;
-        try {
-          const refreshRes = await apiClient.post("/admin/auth/refresh-token");
-          const newToken = refreshRes.data?.data?.accessToken;
-          if (newToken) {
-            setStoredAccessToken(newToken);
-            originalRequest.headers.Authorization = `Bearer ${newToken}`;
-          }
-          isRefreshing = false;
-          return apiClient(originalRequest);
-        } catch (refreshErr) {
-          isRefreshing = false;
-          setStoredAccessToken(null);
-          return Promise.reject(refreshErr);
-        }
+      if (isRefreshing) {
+        return new Promise((resolve, reject) => {
+          failedQueue.push({ resolve, reject });
+        }).then(() => apiClient(originalRequest));
+      }
+
+      originalRequest._retry = true;
+      isRefreshing = true;
+
+      try {
+        await apiClient.post("/admin/auth/refresh-token");
+        processQueue(null);
+        return apiClient(originalRequest);
+      } catch (refreshErr) {
+        processQueue(refreshErr as AxiosError);
+        return Promise.reject(refreshErr);
+      } finally {
+        isRefreshing = false;
       }
     }
 
