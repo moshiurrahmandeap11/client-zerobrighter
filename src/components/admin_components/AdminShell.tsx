@@ -17,6 +17,7 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { authService } from "@/services/auth.service";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { Skeleton } from "@/components/ui/Skeleton";
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
@@ -104,9 +105,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 <Menu className="h-4 w-4" />
               )}
             </button>
-            <span className="text-base font-normal text-foreground">
-              {t("title")}
-            </span>
+            <BrandLogo size="sm" />
           </div>
 
           <div className="flex items-center gap-2.5">

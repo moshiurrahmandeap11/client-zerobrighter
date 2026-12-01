@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { Button } from "@/components/ui/Button";
 
 export function Navbar() {
@@ -28,9 +29,10 @@ export function Navbar() {
       <div className="mx-auto flex h-16 w-full items-center justify-between px-5 sm:px-8 lg:w-9/12">
         <Link
           href="/"
-          className="text-lg font-normal tracking-tight text-foreground transition-opacity hover:opacity-75"
+          aria-label={t("brand")}
+          className="inline-flex items-center transition-opacity hover:opacity-75"
         >
-          {t("brand")}
+          <BrandLogo />
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex">

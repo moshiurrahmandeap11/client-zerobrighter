@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 
 export function AdminLoginForm() {
   const t = useTranslations("admin");
@@ -34,7 +35,7 @@ export function AdminLoginForm() {
   return (
     <div className="flex min-h-screen flex-col justify-between bg-background px-5 py-8 text-foreground">
       <div className="mx-auto flex w-full max-w-md items-center justify-between">
-        <span className="text-base font-normal">{t("title")}</span>
+        <BrandLogo size="sm" />
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           <ThemeToggle />

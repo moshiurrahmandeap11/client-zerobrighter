@@ -3,6 +3,7 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 
 export function Footer() {
   const tNav = useTranslations("nav");
@@ -15,9 +16,10 @@ export function Footer() {
           <div className="lg:col-span-1">
             <Link
               href="/"
-              className="text-lg font-normal tracking-tight text-foreground"
+              aria-label={tNav("brand")}
+              className="inline-flex items-center transition-opacity hover:opacity-75"
             >
-              {tNav("brand")}
+              <BrandLogo />
             </Link>
             <p className="mt-3 text-sm leading-relaxed font-light text-muted-foreground">
               {tFooter("tagline")}
