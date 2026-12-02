@@ -1,17 +1,25 @@
 {
   "meta": {
-    "title": "Zero Brighter — Digital Product Engineering",
-    "description": "Precision web platforms, product design, and full-stack software engineering."
+    "title": "ZeroBrighter — Go Digital, Work Brighter",
+    "description": "We build websites and industry software with AI included, so your team saves time and your business grows faster."
+  },
+  "announcement": {
+    "badge": "New",
+    "text": "AI is now built into every ZeroBrighter product.",
+    "link": "See how"
   },
   "nav": {
-    "brand": "Zero Brighter",
+    "brand": "ZeroBrighter",
     "home": "Home",
     "services": "Services",
+    "ai": "AI",
+    "industries": "Industries",
+    "process": "Process",
     "work": "Work",
     "about": "About",
     "pricing": "Pricing",
     "contact": "Contact",
-    "bookCall": "Book a call",
+    "bookCall": "Book a demo",
     "admin": "Admin",
     "menu": "Menu",
     "close": "Close",
@@ -20,10 +28,37 @@
     "language": "Language"
   },
   "hero": {
-    "title": "Software built with clarity and precision.",
-    "subtitle": "We design and engineer fast web platforms, internal tools, and scalable cloud backends for focused teams.",
-    "primaryCta": "Book a discovery call",
-    "secondaryCta": "Explore our work"
+    "eyebrow": "Technology for everyday business",
+    "titleLine1": "Go digital.",
+    "titleLine2": "Work",
+    "titleHighlight": "brighter.",
+    "title": "Go digital. Work brighter.",
+    "subtitle": "We build websites and industry software with AI included, so your team saves time and your business grows faster.",
+    "primaryCta": "Book a free demo",
+    "secondaryCta": "See our services",
+    "limeCard": {
+      "tag": "Live operations",
+      "statNumber": "138",
+      "statUnit": "h",
+      "description": "Saved by one client's team in a single week, thanks to automated workflows.",
+      "metrics": [
+        { "label": "Orders", "value": "1,284" },
+        { "label": "Stock", "value": "96%" },
+        { "label": "Sites", "value": "4" }
+      ]
+    },
+    "industriesCard": {
+      "title": "Built for your industry",
+      "items": ["Healthcare", "Education", "Retail & Ecommerce", "Manufacturing"]
+    },
+    "aiCard": {
+      "title": "Restock Item #482 by Thursday.",
+      "description": "An AI insight from your own sales data, delivered before the shortfall happens."
+    },
+    "exploreCard": {
+      "eyebrow": "Five software products. One website. One partner.",
+      "cta": "Explore everything"
+    }
   },
   "trust": {
     "caption": "Trusted by engineering and product teams across North America, Europe, and Asia",
@@ -64,56 +99,97 @@
     ]
   },
   "servicesSection": {
-    "heading": "Core services",
-    "subheading": "Focused capabilities covering strategy, interface engineering, and backend reliability.",
+    "eyebrow": "Services",
+    "heading": "What we build for you",
+    "subheading": "From the storefront customers see to the systems your team depends on.",
     "viewAll": "View all services",
     "learnMore": "View details",
     "fallback": [
       {
-        "title": "Full-Stack Web Platforms",
-        "shortDescription": "Production Next.js and TypeScript applications engineered for speed, accessibility, and SEO.",
-        "priceLabel": "From $4,500"
+        "title": "Business websites",
+        "shortDescription": "Fast, modern websites that explain your offer clearly and turn visitors into customers.",
+        "priceLabel": ""
       },
       {
-        "title": "Backend & API Architecture",
-        "shortDescription": "Modular Express, Prisma, and PostgreSQL systems with strict validation and predictable scaling.",
-        "priceLabel": "From $3,500"
+        "title": "ERP systems",
+        "shortDescription": "Finance, inventory, HR and operations connected in one place, so decisions run on real data.",
+        "priceLabel": ""
       },
       {
-        "title": "Product & Interface Design",
-        "shortDescription": "Clean monochrome design systems, component libraries, and responsive user flows.",
-        "priceLabel": "From $2,800"
+        "title": "Hospital management",
+        "shortDescription": "Patients, appointments, billing and records handled securely, with less paperwork for staff.",
+        "priceLabel": ""
       },
       {
-        "title": "CMS & Admin Systems",
-        "shortDescription": "Custom operational dashboards, media pipelines, and content workflows tailored to your team.",
-        "priceLabel": "From $3,200"
+        "title": "Ecommerce platforms",
+        "shortDescription": "Online stores with smooth checkout, payments, inventory sync and order tracking built in.",
+        "priceLabel": ""
+      },
+      {
+        "title": "School management",
+        "shortDescription": "Admissions, attendance, grades and parent communication in one easy-to-run system.",
+        "priceLabel": ""
+      },
+      {
+        "title": "CRM software",
+        "shortDescription": "Leads, pipelines and customer history organised so no follow-up is ever missed.",
+        "priceLabel": ""
       }
     ]
   },
+  "ai": {
+    "eyebrow": "AI included",
+    "heading": "Every product works smarter from day one.",
+    "subheading": "AI isn't an add-on. It's built into each system to cut routine work and surface what matters.",
+    "items": [
+      {
+        "title": "Smart forecasting",
+        "description": "Predict demand, cash flow and stock needs early."
+      },
+      {
+        "title": "Automated workflows",
+        "description": "Approvals and reports run on their own."
+      },
+      {
+        "title": "AI assistant",
+        "description": "Ask in plain language, answered from your data."
+      },
+      {
+        "title": "Document understanding",
+        "description": "Invoices and forms read and filed automatically."
+      }
+    ]
+  },
+  "industries": {
+    "heading": "Built for the industries that run on us",
+    "subheading": "Healthcare, education, retail, manufacturing, services and more.",
+    "items": [
+      "Healthcare",
+      "Education",
+      "Retail & Ecommerce",
+      "Manufacturing",
+      "Sales & Services"
+    ]
+  },
   "process": {
-    "heading": "Our process",
-    "subheading": "A structured four-stage cadence from technical discovery to production handover.",
+    "eyebrow": "How we work",
+    "heading": "Three steps to a business that runs digital",
+    "subheading": "",
     "steps": [
       {
         "step": "01",
-        "title": "Discovery & Scope",
-        "description": "We audit requirements, data models, and operational constraints before writing a line of code."
+        "title": "Discover",
+        "description": "We learn how your business works, where time is lost and what success looks like."
       },
       {
         "step": "02",
-        "title": "Architecture & System Design",
-        "description": "Schema design, API contracts, and modular interface components aligned for long-term maintainability."
+        "title": "Build",
+        "description": "We design and develop with AI integrated, then test everything with your team."
       },
       {
         "step": "03",
-        "title": "Iterative Engineering",
-        "description": "Weekly production previews with automated verification, strict typing, and clean code reviews."
-      },
-      {
-        "step": "04",
-        "title": "Launch & Support",
-        "description": "Zero-downtime deployment, monitoring setup, documentation, and ongoing engineering retainer options."
+        "title": "Grow",
+        "description": "We launch, train your people and keep improving the system as your business scales."
       }
     ]
   },
@@ -201,20 +277,36 @@
     ]
   },
   "cta": {
-    "heading": "Ready to build something clear and durable?",
-    "subheading": "Tell us about your scope, timeline, and technical goals.",
-    "primary": "Book a call",
-    "secondary": "View pricing"
+    "heading": "Ready to work brighter?",
+    "subheading": "",
+    "primary": "Book a free demo",
+    "secondary": "Email our team"
   },
   "footer": {
-    "tagline": "Precision software engineering and digital product architecture.",
-    "navigation": "Navigation",
-    "company": "Company",
+    "tagline": "Technology that helps businesses go digital and work brighter.",
+    "navigation": "Services",
+    "company": "Industries",
+    "contactHeading": "Contact",
+    "servicesLinks": [
+      "Business websites",
+      "ERP systems",
+      "Ecommerce platforms",
+      "CRM software"
+    ],
+    "industriesLinks": [
+      "Hospital management",
+      "School management",
+      "Retail",
+      "Manufacturing"
+    ],
+    "email": "hello@zerobrighter.com",
+    "linkedin": "LinkedIn",
+    "twitter": "X / Twitter",
     "legal": "Legal",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "cookies": "Cookie Policy",
-    "copyright": "Zero Brighter. All rights reserved."
+    "copyright": "ZeroBrighter. All rights reserved."
   },
   "pages": {
     "services": {

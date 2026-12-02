@@ -3,25 +3,31 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #ffffff;
-  --fg: #000000;
-  --muted: #f5f5f5;
-  --muted-fg: #525252;
-  --border: #e5e5e5;
-  --card: #ffffff;
-  --inverse-bg: #000000;
-  --inverse-fg: #ffffff;
+  --bg: #FAF8F3;
+  --fg: #141414;
+  --muted: #F2EFE8;
+  --muted-fg: #5C5A55;
+  --border: rgba(20, 20, 20, 0.1);
+  --card: #FFFFFF;
+  --lime: #C6F432;
+  --paper: #FAF8F3;
+  --ink: #141414;
+  --inverse-bg: #141414;
+  --inverse-fg: #FFFFFF;
 }
 
 .dark {
-  --bg: #000000;
-  --fg: #ffffff;
-  --muted: #111111;
-  --muted-fg: #a3a3a3;
-  --border: #262626;
-  --card: #0a0a0a;
-  --inverse-bg: #ffffff;
-  --inverse-fg: #000000;
+  --bg: #111111;
+  --fg: #FAF8F3;
+  --muted: #1C1C1C;
+  --muted-fg: #A3A19B;
+  --border: rgba(250, 248, 243, 0.12);
+  --card: #181818;
+  --lime: #C6F432;
+  --paper: #111111;
+  --ink: #141414;
+  --inverse-bg: #FAF8F3;
+  --inverse-fg: #141414;
 }
 
 @theme inline {
@@ -31,9 +37,13 @@
   --color-muted-foreground: var(--muted-fg);
   --color-border: var(--border);
   --color-card: var(--card);
+  --color-lime: var(--lime);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
   --color-inverse-bg: var(--inverse-bg);
   --color-inverse-fg: var(--inverse-fg);
-  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
 html {
@@ -43,12 +53,8 @@ html {
 body {
   background-color: var(--bg);
   color: var(--fg);
-  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   font-weight: 400;
   text-transform: none;
   -webkit-font-smoothing: antialiased;
-}
-
-h1, h2, h3, h4, h5, h6, strong, b, th {
-  font-weight: 400;
 }

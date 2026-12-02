@@ -1,17 +1,25 @@
 {
   "meta": {
-    "title": "Zero Brighter — Ingénierie de Produits Numériques",
-    "description": "Plateformes web rapides, design produit et ingénierie full-stack sur mesure."
+    "title": "ZeroBrighter — Passez au numérique, travaillez plus vite",
+    "description": "Nous créons des sites web et des logiciels métiers avec IA intégrée pour faire gagner du temps à vos équipes."
+  },
+  "announcement": {
+    "badge": "Nouveau",
+    "text": "L’IA est désormais intégrée dans chaque produit ZeroBrighter.",
+    "link": "Voir comment"
   },
   "nav": {
-    "brand": "Zero Brighter",
+    "brand": "ZeroBrighter",
     "home": "Accueil",
     "services": "Services",
+    "ai": "IA",
+    "industries": "Secteurs",
+    "process": "Méthode",
     "work": "Réalisations",
     "about": "À propos",
     "pricing": "Tarifs",
     "contact": "Contact",
-    "bookCall": "Planifier un appel",
+    "bookCall": "Réserver une démo",
     "admin": "Admin",
     "menu": "Menu",
     "close": "Fermer",
@@ -20,10 +28,37 @@
     "language": "Langue"
   },
   "hero": {
-    "title": "Des logiciels conçus avec clarté et précision.",
-    "subtitle": "Nous concevons et développons des plateformes web rapides, des outils internes et des backends cloud évolutifs pour des équipes exigeantes.",
-    "primaryCta": "Planifier un appel",
-    "secondaryCta": "Découvrir nos projets"
+    "eyebrow": "La technologie pour les entreprises du quotidien",
+    "titleLine1": "Passez au numérique.",
+    "titleLine2": "Travaillez",
+    "titleHighlight": "mieux.",
+    "title": "Passez au numérique. Travaillez mieux.",
+    "subtitle": "Nous concevons des sites web et des logiciels métiers avec IA intégrée pour faire gagner du temps à votre équipe et accélérer votre croissance.",
+    "primaryCta": "Réserver une démo gratuite",
+    "secondaryCta": "Voir nos services",
+    "limeCard": {
+      "tag": "Opérations en direct",
+      "statNumber": "138",
+      "statUnit": "h",
+      "description": "Économisées par l’équipe d’un client en une seule semaine grâce aux flux automatisés.",
+      "metrics": [
+        { "label": "Commandes", "value": "1,284" },
+        { "label": "Stock", "value": "96%" },
+        { "label": "Sites", "value": "4" }
+      ]
+    },
+    "industriesCard": {
+      "title": "Conçu pour votre secteur",
+      "items": ["Santé", "Éducation", "Commerce & Ecommerce", "Industrie"]
+    },
+    "aiCard": {
+      "title": "Réapprovisionner l’article #482 d’ici jeudi.",
+      "description": "Une recommandation IA issue de vos propres ventes, livrée avant la rupture."
+    },
+    "exploreCard": {
+      "eyebrow": "Cinq logiciels. Un site web. Un partenaire.",
+      "cta": "Tout explorer"
+    }
   },
   "trust": {
     "caption": "La confiance d’équipes produit et d’ingénierie en Amérique du Nord, en Europe et en Asie",
@@ -64,56 +99,97 @@
     ]
   },
   "servicesSection": {
-    "heading": "Services principaux",
-    "subheading": "Des compétences ciblées couvrant stratégie, interfaces et fiabilité backend.",
+    "eyebrow": "Services",
+    "heading": "Ce que nous construisons pour vous",
+    "subheading": "De la vitrine visible par vos clients aux outils sur lesquels votre équipe s’appuie.",
     "viewAll": "Voir tous les services",
     "learnMore": "Voir les détails",
     "fallback": [
       {
-        "title": "Plateformes Web Full-Stack",
-        "shortDescription": "Applications Next.js et TypeScript conçues pour la vitesse, l’accessibilité et le SEO.",
-        "priceLabel": "À partir de 4 500 $"
+        "title": "Sites web d’entreprise",
+        "shortDescription": "Des sites rapides et modernes qui présentent clairement votre offre et convertissent vos visiteurs.",
+        "priceLabel": ""
       },
       {
-        "title": "Architecture Backend & API",
-        "shortDescription": "Systèmes modulaires Express, Prisma et PostgreSQL avec validation stricte.",
-        "priceLabel": "À partir de 3 500 $"
+        "title": "Systèmes ERP",
+        "shortDescription": "Finance, stocks, RH et opérations réunis au même endroit pour décider sur des données fiables.",
+        "priceLabel": ""
       },
       {
-        "title": "Design Produit & Interface",
-        "shortDescription": "Systèmes graphiques monochromes, bibliothèques de composants et parcours réactifs.",
-        "priceLabel": "À partir de 2 800 $"
+        "title": "Gestion hospitalière",
+        "shortDescription": "Patients, rendez-vous, facturation et dossiers gérés en sécurité avec moins de paperasse.",
+        "priceLabel": ""
       },
       {
-        "title": "CMS & Systèmes Admin",
-        "shortDescription": "Tableaux de bord opérationnels sur mesure, gestion média et flux éditoriaux.",
-        "priceLabel": "À partir de 3 200 $"
+        "title": "Plateformes Ecommerce",
+        "shortDescription": "Boutiques en ligne avec paiement fluide, synchronisation des stocks et suivi des commandes.",
+        "priceLabel": ""
+      },
+      {
+        "title": "Gestion scolaire",
+        "shortDescription": "Admissions, présences, notes et communication avec les parents dans un système simple.",
+        "priceLabel": ""
+      },
+      {
+        "title": "Logiciel CRM",
+        "shortDescription": "Prospects, pipelines et historique client organisés pour ne manquer aucune relance.",
+        "priceLabel": ""
       }
     ]
   },
+  "ai": {
+    "eyebrow": "IA incluse",
+    "heading": "Chaque produit est plus intelligent dès le premier jour.",
+    "subheading": "L’IA n’est pas une option. Elle est intégrée à chaque système pour réduire les tâches répétitives.",
+    "items": [
+      {
+        "title": "Prévisions intelligentes",
+        "description": "Anticipez la demande, la trésorerie et les besoins en stock."
+      },
+      {
+        "title": "Flux automatisés",
+        "description": "Validations et rapports exécutés automatiquement."
+      },
+      {
+        "title": "Assistant IA",
+        "description": "Posez vos questions en langage naturel sur vos données."
+      },
+      {
+        "title": "Lecture de documents",
+        "description": "Factures et formulaires lus et classés automatiquement."
+      }
+    ]
+  },
+  "industries": {
+    "heading": "Conçu pour les secteurs qui comptent sur nous",
+    "subheading": "Santé, éducation, commerce, industrie, services et plus encore.",
+    "items": [
+      "Santé",
+      "Éducation",
+      "Commerce & Ecommerce",
+      "Industrie",
+      "Ventes & Services"
+    ]
+  },
   "process": {
-    "heading": "Notre méthode",
-    "subheading": "Un processus structuré en quatre étapes, de l’analyse technique à la mise en production.",
+    "eyebrow": "Notre méthode",
+    "heading": "Trois étapes vers une entreprise pilotée par le numérique",
+    "subheading": "",
     "steps": [
       {
         "step": "01",
-        "title": "Découverte & Cadrage",
-        "description": "Audit des besoins, modèles de données et contraintes métier avant d’écrire le code."
+        "title": "Découvrir",
+        "description": "Nous analysons votre activité, où le temps est perdu et vos objectifs clés."
       },
       {
         "step": "02",
-        "title": "Architecture & Conception",
-        "description": "Modélisation des schémas, contrats API et composants modulaires durables."
+        "title": "Construire",
+        "description": "Nous concevons et développons avec l’IA intégrée, puis testons tout avec vos équipes."
       },
       {
         "step": "03",
-        "title": "Ingénierie Itérative",
-        "description": "Aperçus hebdomadaires en préproduction avec typage strict et revues de code."
-      },
-      {
-        "step": "04",
-        "title": "Lancement & Suivi",
-        "description": "Déploiement continu, supervision, documentation et accompagnement technique."
+        "title": "Grandir",
+        "description": "Nous déployons, formons vos équipes et faisons évoluer le système avec votre croissance."
       }
     ]
   },
@@ -201,20 +277,36 @@
     ]
   },
   "cta": {
-    "heading": "Prêt à construire un produit clair et durable ?",
-    "subheading": "Partagez vos objectifs, votre calendrier et vos besoins techniques.",
-    "primary": "Planifier un appel",
-    "secondary": "Voir les tarifs"
+    "heading": "Prêt à travailler plus efficacement ?",
+    "subheading": "",
+    "primary": "Réserver une démo gratuite",
+    "secondary": "Écrire à l’équipe"
   },
   "footer": {
-    "tagline": "Ingénierie logicielle de précision et architecture de produits numériques.",
-    "navigation": "Navigation",
-    "company": "Entreprise",
+    "tagline": "La technologie qui aide les entreprises à passer au numérique et travailler plus vite.",
+    "navigation": "Services",
+    "company": "Secteurs",
+    "contactHeading": "Contact",
+    "servicesLinks": [
+      "Sites web d’entreprise",
+      "Systèmes ERP",
+      "Plateformes Ecommerce",
+      "Logiciel CRM"
+    ],
+    "industriesLinks": [
+      "Gestion hospitalière",
+      "Gestion scolaire",
+      "Commerce",
+      "Industrie"
+    ],
+    "email": "hello@zerobrighter.com",
+    "linkedin": "LinkedIn",
+    "twitter": "X / Twitter",
     "legal": "Mentions légales",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d’utilisation",
     "cookies": "Politique de cookies",
-    "copyright": "Zero Brighter. Tous droits réservés."
+    "copyright": "ZeroBrighter. Tous droits réservés."
   },
   "pages": {
     "services": {
