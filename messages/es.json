@@ -58,6 +58,21 @@
     "exploreCard": {
       "eyebrow": "Cinco productos de software. Un sitio web. Un socio.",
       "cta": "Explorar todo"
+    },
+    "globeCard": {
+      "leftTitle": "Nuestra",
+      "rightTitle": "Visión",
+      "badge": "5 Continentes Conectados",
+      "dragHint": "Arrastra el globo 3D",
+      "fallbackTitle": "Red Global de 5 Continentes",
+      "fallbackSubtitle": "Conectada en Norteamérica, Europa, África, Asia y Oceanía.",
+      "continents": {
+        "bd": "Bangladés",
+        "europe": "Europa",
+        "africa": "África",
+        "america": "América",
+        "oceania": "Oceanía"
+      }
     }
   },
   "trust": {

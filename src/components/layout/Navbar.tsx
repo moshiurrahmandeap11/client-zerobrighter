@@ -25,7 +25,7 @@ export function Navbar() {
   return (
     <>
       <div id="announcement" className="bg-ink text-white text-sm">
-        <div className="max-w-[1320px] mx-auto px-6 lg:px-10 py-2.5 flex items-center justify-center gap-3">
+        <div className="mx-auto w-full px-5 sm:px-8 lg:w-9/12 py-2.5 flex items-center justify-center gap-3">
           <span className="bg-lime text-ink text-xs font-semibold px-2 py-0.5 rounded">
             {tAnnounce("badge")}
           </span>
@@ -40,7 +40,7 @@ export function Navbar() {
       </div>
 
       <header id="header" className="bg-background">
-        <div className="max-w-[1320px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+        <div className="mx-auto w-full px-5 sm:px-8 lg:w-9/12 h-20 flex items-center justify-between gap-4">
           <Link
             href="/"
             id="logo"
@@ -103,7 +103,7 @@ export function Navbar() {
               transition={{ duration: 0.22, ease: "easeOut" }}
               className="overflow-hidden border-t border-border bg-background lg:hidden"
             >
-              <nav className="max-w-[1320px] mx-auto flex flex-col gap-1 px-6 py-4">
+              <nav className="mx-auto w-full px-5 sm:px-8 lg:w-9/12 flex flex-col gap-1 py-4">
                 {navItems.map((item) => (
                   <Link
                     key={item.href}

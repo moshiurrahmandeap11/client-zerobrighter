@@ -16,7 +16,7 @@ export function Footer() {
 
   return (
     <footer id="footer" className="border-t border-border">
-      <div className="max-w-[1320px] mx-auto px-6 lg:px-10 py-12 grid md:grid-cols-4 gap-10 text-sm">
+      <div className="mx-auto w-full px-5 sm:px-8 lg:w-9/12 py-12 grid md:grid-cols-4 gap-10 text-sm">
         <div>
           <Link
             href="/"
@@ -96,7 +96,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="max-w-[1320px] mx-auto px-6 lg:px-10 pb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-muted-foreground">
+      <div className="mx-auto w-full px-5 sm:px-8 lg:w-9/12 pb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-muted-foreground">
         <span>
           © {new Date().getFullYear()} {tFooter("copyright")}
         </span>

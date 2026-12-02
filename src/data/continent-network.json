@@ -1,0 +1,41 @@
+{
+  "hubs": [
+    {
+      "id": "bd",
+      "continent": "Asia",
+      "iso": "BD",
+      "lat": 23.8103,
+      "lng": 90.4125
+    },
+    {
+      "id": "europe",
+      "continent": "Europe",
+      "lat": 50.8,
+      "lng": 10.4
+    },
+    {
+      "id": "africa",
+      "continent": "Africa",
+      "lat": 5.5,
+      "lng": 21.0
+    },
+    {
+      "id": "america",
+      "continent": "North America",
+      "lat": 39.5,
+      "lng": -96.5
+    },
+    {
+      "id": "oceania",
+      "continent": "Oceania",
+      "lat": -25.2744,
+      "lng": 133.7751
+    }
+  ],
+  "connections": [
+    { "from": "bd", "to": "europe" },
+    { "from": "europe", "to": "africa" },
+    { "from": "africa", "to": "america" },
+    { "from": "america", "to": "oceania" }
+  ]
+}

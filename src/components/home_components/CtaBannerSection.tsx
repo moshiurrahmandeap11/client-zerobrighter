@@ -11,7 +11,7 @@ export function CtaBannerSection() {
   const tFooter = useTranslations("footer");
 
   return (
-    <section id="contact" className="pb-20">
+    <section id="contact" className="pt-4 pb-20">
       <Reveal>
         <div className="rounded-[32px] border border-border bg-card p-10 lg:p-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
           <h2 className="font-display text-4xl lg:text-6xl font-bold tracking-tight max-w-2xl leading-[1.02] text-foreground">

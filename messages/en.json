@@ -58,6 +58,21 @@
     "exploreCard": {
       "eyebrow": "Five software products. One website. One partner.",
       "cta": "Explore everything"
+    },
+    "globeCard": {
+      "leftTitle": "Our",
+      "rightTitle": "Vision",
+      "badge": "5 Continents Connected",
+      "dragHint": "Drag 3D globe",
+      "fallbackTitle": "Global 5-Continent Network",
+      "fallbackSubtitle": "Connected across North America, Europe, Africa, Asia, and Oceania.",
+      "continents": {
+        "bd": "Bangladesh",
+        "europe": "Europe",
+        "africa": "Africa",
+        "america": "America",
+        "oceania": "Oceania"
+      }
     }
   },
   "trust": {
