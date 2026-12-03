@@ -7,8 +7,15 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { AppLocale } from "@/i18n/routing";
 import { SUPPORTED_LANGUAGES } from "@/constants/languages";
 import { Select } from "@/components/ui/Select";
+import { cn } from "@/lib/utils";
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({
+  className,
+  selectClassName,
+}: {
+  className?: string;
+  selectClassName?: string;
+}) {
   const locale = useLocale() as AppLocale;
   const router = useRouter();
   const pathname = usePathname();
@@ -20,7 +27,7 @@ export function LanguageSwitcher() {
   }));
 
   return (
-    <div className="w-24">
+    <div className={cn("w-24", className)}>
       <Select
         size="sm"
         ariaLabel={t("language")}
@@ -30,6 +37,7 @@ export function LanguageSwitcher() {
         }
         options={options}
         leftIcon={<Globe className="h-3.5 w-3.5" />}
+        className={selectClassName}
       />
     </div>
   );

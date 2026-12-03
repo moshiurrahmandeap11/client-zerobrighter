@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "ZeroBrighter — Go Digital, Work Brighter",
+    "title": "ZeroBrighter | Websites & Industry Software with AI",
     "description": "We build websites and industry software with AI included, so your team saves time and your business grows faster."
   },
   "announcement": {
@@ -76,86 +76,184 @@
     }
   },
   "trust": {
-    "caption": "Trusted by engineering and product teams across North America, Europe, and Asia",
-    "partners": ["Avirosoft", "Northgrid", "Kanso Labs", "Vektor Pay", "Monolith Studio", "Clearstack"]
-  },
-  "caseStudies": {
-    "heading": "Selected work",
-    "subheading": "Production systems delivered from architecture to launch.",
-    "viewAll": "View all case studies",
-    "items": [
-      {
-        "slug": "aviro-workforce-platform",
-        "title": "Aviro Workforce Platform",
-        "client": "Avirosoft",
-        "category": "SaaS Platform",
-        "summary": "Unified scheduling, time tracking, and multi-tenant payroll workflows serving distributed teams.",
-        "impact": "42% faster shift publishing across 180+ sites",
-        "year": "2026"
-      },
-      {
-        "slug": "vektor-merchant-console",
-        "title": "Vektor Merchant Console",
-        "client": "Vektor Pay",
-        "category": "Fintech Dashboard",
-        "summary": "Real-time settlement reporting, automated reconciliation, and role-based access control.",
-        "impact": "99.98% uptime across peak settlement windows",
-        "year": "2026"
-      },
-      {
-        "slug": "kanso-commerce-engine",
-        "title": "Kanso Headless Commerce",
-        "client": "Kanso Labs",
-        "category": "Web Architecture",
-        "summary": "Multi-region storefront and inventory orchestration built on Next.js and PostgreSQL.",
-        "impact": "1.1s median global page load",
-        "year": "2025"
-      }
+    "caption": "Trusted by growing clinics, schools, retailers, and enterprises",
+    "partners": [
+      { "name": "Crescent Care Hospital", "industry": "Healthcare" },
+      { "name": "Beaconfield Academy", "industry": "Education" },
+      { "name": "Northline Retail Group", "industry": "Retail & Ecommerce" },
+      { "name": "Apex Fabrication Ltd.", "industry": "Manufacturing" },
+      { "name": "Metro Logistics Co.", "industry": "Supply Chain" },
+      { "name": "Kanso Commerce", "industry": "Digital Retail" }
     ]
   },
   "servicesSection": {
-    "eyebrow": "Services",
-    "heading": "What we build for you",
-    "subheading": "From the storefront customers see to the systems your team depends on.",
+    "eyebrow": "Core services",
+    "heading": "Websites and software for every industry.",
+    "subheading": "Six focused services, one connected system. Start with what you need today and add modules as you grow.",
     "viewAll": "View all services",
     "learnMore": "View details",
     "fallback": [
       {
-        "title": "Business websites",
-        "shortDescription": "Fast, modern websites that explain your offer clearly and turn visitors into customers.",
+        "title": "Business Websites",
+        "shortDescription": "Multilingual sites that turn visitors into leads, with CMS and lead capture built in.",
         "priceLabel": ""
       },
       {
-        "title": "ERP systems",
-        "shortDescription": "Finance, inventory, HR and operations connected in one place, so decisions run on real data.",
+        "title": "Hospital Management",
+        "shortDescription": "Registration, doctor schedules, EMR, lab reports, pharmacy stock, and billing.",
         "priceLabel": ""
       },
       {
-        "title": "Hospital management",
-        "shortDescription": "Patients, appointments, billing and records handled securely, with less paperwork for staff.",
+        "title": "School Management",
+        "shortDescription": "Admissions, attendance, fee billing, report cards, and parent messaging.",
         "priceLabel": ""
       },
       {
-        "title": "Ecommerce platforms",
-        "shortDescription": "Online stores with smooth checkout, payments, inventory sync and order tracking built in.",
+        "title": "ERP Systems",
+        "shortDescription": "Production, warehouse stock, procurement, payroll, and the general ledger.",
         "priceLabel": ""
       },
       {
-        "title": "School management",
-        "shortDescription": "Admissions, attendance, grades and parent communication in one easy-to-run system.",
+        "title": "Ecommerce & POS",
+        "shortDescription": "Online store, counter sales, and warehouse stock synced in real time.",
         "priceLabel": ""
       },
       {
-        "title": "CRM software",
-        "shortDescription": "Leads, pipelines and customer history organised so no follow-up is ever missed.",
+        "title": "CRM & Growth",
+        "shortDescription": "Lead pipeline, follow-up reminders, proposals, and a client portal.",
         "priceLabel": ""
       }
     ]
   },
+  "productShowcase": {
+    "eyebrow": "Inside the platform",
+    "heading": "See what runs inside your business.",
+    "subheading": "Choose your industry to preview the modules, live metrics, and built-in AI tools tailored to your daily work.",
+    "builtInAi": "Built-in AI capability",
+    "liveBadge": "Live",
+    "sampleAlert": "Sample alert",
+    "syncStatus": "Sync status: healthy",
+    "roleAccess": "Role access: enforced",
+    "industries": [
+      {
+        "tab": "Healthcare",
+        "name": "ZeroBrighter HMS",
+        "headline": "Less paperwork at the front desk. Faster care everywhere else.",
+        "modules": [
+          "Patient registration, EMR & visit history",
+          "Doctor schedules & queue management",
+          "Lab test tracking & digital reports",
+          "Pharmacy stock, invoicing & insurance billing"
+        ],
+        "aiTitle": "AI Triage & Summary",
+        "aiText": "Automatically summarizes patient history before consultations and flags expiring pharmacy batches.",
+        "kpis": [
+          { "value": "142", "label": "Today's appointments" },
+          { "value": "2m 10s", "label": "Avg. check-in" },
+          { "value": "18", "label": "Pending labs" }
+        ],
+        "alert": "Amoxicillin 500mg batch #B19 expires in 21 days. Reorder suggested.",
+        "cta": "Explore Hospital Management"
+      },
+      {
+        "tab": "Education",
+        "name": "ZeroBrighter Campus",
+        "headline": "Admissions, attendance, fees, and parents connected in one place.",
+        "modules": [
+          "Online admissions & student profiles",
+          "Daily attendance & instant parent SMS/app alerts",
+          "Exam grading, transcripts & report cards",
+          "Tuition billing, receipts & overdue reminders"
+        ],
+        "aiTitle": "AI Attendance & Performance Insights",
+        "aiText": "Spots at-risk attendance drops early and drafts term progress summaries.",
+        "kpis": [
+          { "value": "1,480", "label": "Active students" },
+          { "value": "94.6%", "label": "Today's attendance" },
+          { "value": "91%", "label": "Fee collection" }
+        ],
+        "alert": "14 students missed 3+ consecutive classes this week. Advisor notice queued.",
+        "cta": "Explore School Management"
+      },
+      {
+        "tab": "Retail & Ecommerce",
+        "name": "ZeroBrighter Commerce",
+        "headline": "Your online store, physical counters, and warehouse always in sync.",
+        "modules": [
+          "Fast mobile storefront & one-page checkout",
+          "Real-time multi-branch inventory sync",
+          "Online payments, COD tracking & courier updates",
+          "Supplier purchase orders & return management"
+        ],
+        "aiTitle": "AI Demand Forecasting",
+        "aiText": "Predicts fast-moving SKUs and suggests exact restock quantities before shelves go empty.",
+        "kpis": [
+          { "value": "384", "label": "Orders today" },
+          { "value": "Live", "label": "Store + web sync" },
+          { "value": "6", "label": "Low-stock SKUs" }
+        ],
+        "alert": "Restock Item #482 (+120 units) by Thursday based on 14-day sales velocity.",
+        "cta": "Explore Ecommerce Platforms"
+      },
+      {
+        "tab": "Manufacturing",
+        "name": "ZeroBrighter ERP",
+        "headline": "Track raw materials, production runs, payroll, and profit from one screen.",
+        "modules": [
+          "Bill of materials (BOM) & production batches",
+          "Warehouse stock, procurement & vendor ledgers",
+          "HR, shift scheduling & automated payroll",
+          "General ledger, expenses & cash-flow reports"
+        ],
+        "aiTitle": "AI Document & Cost Control",
+        "aiText": "Reads supplier invoices automatically and highlights unit-cost spikes in real time.",
+        "kpis": [
+          { "value": "4", "label": "Active production lines" },
+          { "value": "97.2%", "label": "On-time dispatch" },
+          { "value": "19 days", "label": "Raw stock coverage" }
+        ],
+        "alert": "Supplier invoice #8841 matched PO #409. 12% packaging cost increase flagged.",
+        "cta": "Explore ERP Systems"
+      },
+      {
+        "tab": "Sales & Services",
+        "name": "ZeroBrighter Growth",
+        "headline": "Turn website visitors into tracked leads and loyal repeat clients.",
+        "modules": [
+          "High-converting multilingual business website",
+          "Visual deal pipeline & lead assignment",
+          "Automated follow-up reminders & quotes",
+          "Client portal, support tickets & renewals"
+        ],
+        "aiTitle": "AI Lead Assistant",
+        "aiText": "Qualifies incoming inquiries, drafts tailored proposals, and reminds reps before deals go cold.",
+        "kpis": [
+          { "value": "64", "label": "Open deals" },
+          { "value": "< 15 min", "label": "Response time" },
+          { "value": "9", "label": "Follow-ups due" }
+        ],
+        "alert": "3 warm leads from yesterday's demo form have not received a proposal yet.",
+        "cta": "Explore CRM & Websites"
+      }
+    ]
+  },
   "ai": {
-    "eyebrow": "AI included",
-    "heading": "Every product works smarter from day one.",
-    "subheading": "AI isn't an add-on. It's built into each system to cut routine work and surface what matters.",
+    "eyebrow": "Practical AI",
+    "heading": "AI built in from day one.",
+    "subheading": "Your AI runs inside your private workspace, on your own data, and tells your team what needs attention before it becomes a problem.",
+    "forecastTag": "Forecast",
+    "forecastTitle": "Restock Item #482 by Thursday.",
+    "forecastText": "An AI insight from your own sales data, delivered before the shortfall happens.",
+    "cards": [
+      {
+        "title": "Morning rush queues drop",
+        "description": "Staffing suggestions based on past check-in patterns."
+      },
+      {
+        "title": "Invoice #8841 flagged",
+        "description": "Packaging cost up 12% compared with the matched purchase order."
+      }
+    ],
     "items": [
       {
         "title": "Smart forecasting",
@@ -175,64 +273,252 @@
       }
     ]
   },
+  "compare": {
+    "eyebrow": "Why switch",
+    "heading": "Stop stitching spreadsheets together.",
+    "subheading": "See how everyday operations change when your website, workflows, and AI live in one place.",
+    "oldTag": "The old way",
+    "oldTitle": "Without ZeroBrighter",
+    "oldItems": [
+      "Data copied manually between Excel, WhatsApp, and paper registers",
+      "Managers wait days for end-of-week sales, stock, or fee reports",
+      "Stockouts, double bookings, and missed follow-ups caught too late",
+      "Invoices and forms typed by hand line by line"
+    ],
+    "newTag": "The brighter way",
+    "newTitle": "With ZeroBrighter + AI",
+    "newItems": [
+      "One shared database connecting front desk, warehouse, finance, and web",
+      "Real-time dashboards and instant answers in plain language",
+      "Proactive AI alerts warn your team days before shortages or bottlenecks",
+      "Invoices, receipts, and approvals processed automatically in seconds"
+    ],
+    "roiTitle": "Estimate your team's weekly time saved",
+    "roiSubtitle": "Estimate based on automating ~55% of repetitive reporting, data entry, and follow-ups.",
+    "roiTeamLabel": "Team members handling admin or reports",
+    "roiHoursLabel": "Manual hours per person each week",
+    "roiOutputLabel": "Estimated hours saved every month",
+    "roiCta": "Get a custom workflow audit"
+  },
+  "caseStudies": {
+    "eyebrow": "Selected work",
+    "heading": "Real businesses running brighter.",
+    "subheading": "See how organizations replace spreadsheets and disconnected tools with one connected system.",
+    "viewAll": "Explore all case studies",
+    "items": [
+      {
+        "slug": "crescent-care-hospital-system",
+        "title": "Crescent Care Multi-Branch Hospital System",
+        "client": "Crescent Care Medical Center",
+        "category": "Hospital Management",
+        "summary": "Unified patient registration, doctor scheduling, lab reports, pharmacy stock, and automated billing across three clinics.",
+        "impact": "64% faster patient check-in and zero billing backlog",
+        "year": "2026"
+      },
+      {
+        "slug": "beaconfield-campus-portal",
+        "title": "Beaconfield Unified Campus Portal",
+        "client": "Beaconfield Academy",
+        "category": "School Management",
+        "summary": "Digitized admissions, biometric attendance sync, automated fee reminders, report cards, and parent messaging in one platform.",
+        "impact": "18 hours saved per week across admin & teaching staff",
+        "year": "2026"
+      },
+      {
+        "slug": "northline-omnichannel-retail",
+        "title": "Northline Omnichannel Retail & AI Inventory",
+        "client": "Northline Retail Group",
+        "category": "ERP & Ecommerce",
+        "summary": "Connected online storefront orders, warehouse stock, supplier reorders, and AI demand forecasting across 12 retail outlets.",
+        "impact": "31% fewer stockouts during peak seasonal demand",
+        "year": "2025"
+      }
+    ]
+  },
+  "metrics": {
+    "eyebrow": "By the numbers",
+    "heading": "Built for reliability, not agency overhead.",
+    "subheading": "Every system is engineered to launch quickly, run steadily, and stay completely yours.",
+    "items": [
+      {
+        "value": "48+",
+        "label": "Systems launched",
+        "detail": "Websites, ERPs, hospital, school, and commerce platforms in daily production."
+      },
+      {
+        "value": "99.9%",
+        "label": "Platform uptime",
+        "detail": "Resilient cloud architecture, automated backups, and strict input validation."
+      },
+      {
+        "value": "14 days",
+        "label": "First working build",
+        "detail": "See a live, testable staging version within two weeks of kickoff."
+      },
+      {
+        "value": "100%",
+        "label": "Code & data ownership",
+        "detail": "Your repositories, your database, and zero vendor lock-in."
+      }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "Client stories",
+    "heading": "What business leaders say after switching.",
+    "subheading": "Direct feedback from directors, founders, and operations teams using ZeroBrighter every day.",
+    "items": [
+      {
+        "quote": "\"Before ZeroBrighter, our reception, lab, and billing desks worked on three separate files. Now everything updates in real time, and morning rush queues dropped in the first week.\"",
+        "author": "Dr. Farhana Kabir",
+        "role": "Operations Director, Crescent Care Medical",
+        "avatar": "https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/gen/f249e21bf532afcd/9032c5fff5c8acf174fc11e0a9e92b5d-19b9c864.jpg"
+      },
+      {
+        "quote": "\"Parents get attendance alerts and fee receipts automatically, and our teachers spend Friday afternoons preparing classes instead of compiling Excel sheets.\"",
+        "author": "Mahmudul Hasan",
+        "role": "Principal, Beaconfield Academy",
+        "avatar": "https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/gen/f249e21bf532afcd/9ca7312b2e5c749b7f32a5d1915204a5-ca9ae652.jpg"
+      },
+      {
+        "quote": "\"The built-in AI restock alerts caught two fast-selling items before our busiest month. It feels like having an operations analyst watching our inventory 24/7.\"",
+        "author": "Claire Moreau",
+        "role": "Head of Retail Operations, Northline Group",
+        "avatar": "https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/gen/f249e21bf532afcd/9e8e8b2e85dacd5060278940548d3011-84b99949.jpg"
+      }
+    ]
+  },
   "industries": {
+    "cardTitle": "Built for your industry",
     "heading": "Built for the industries that run on us",
     "subheading": "Healthcare, education, retail, manufacturing, services and more.",
     "items": [
       "Healthcare",
       "Education",
       "Retail & Ecommerce",
-      "Manufacturing",
-      "Sales & Services"
+      "Manufacturing"
     ]
   },
   "process": {
     "eyebrow": "How we work",
-    "heading": "Three steps to a business that runs digital",
+    "heading": "From first call to daily use.",
     "subheading": "",
     "steps": [
       {
         "step": "01",
         "title": "Discover",
-        "description": "We learn how your business works, where time is lost and what success looks like."
+        "description": "We map your workflow and data in a free 20-minute walkthrough."
       },
       {
         "step": "02",
         "title": "Build",
-        "description": "We design and develop with AI integrated, then test everything with your team."
+        "description": "A working staging version arrives within 14 days."
       },
       {
         "step": "03",
+        "title": "Launch",
+        "description": "Data migration from Excel, hands-on training, and go-live in 4 to 8 weeks."
+      },
+      {
+        "step": "04",
         "title": "Grow",
-        "description": "We launch, train your people and keep improving the system as your business scales."
+        "description": "Add modules and AI improvements whenever your team is ready."
       }
     ]
   },
-  "metrics": {
-    "heading": "Why teams choose Zero Brighter",
-    "subheading": "Measured delivery discipline rather than agency overhead.",
+  "security": {
+    "eyebrow": "Trust & control",
+    "heading": "Enterprise-grade security. Total ownership.",
+    "subheading": "Built for sensitive medical, academic, and financial records, with zero vendor lock-in.",
     "items": [
       {
-        "value": "48+",
-        "label": "Production systems shipped",
-        "detail": "Across SaaS, fintech, commerce, and internal operations."
+        "title": "Role-Based Access Control",
+        "description": "Every doctor, teacher, cashier, and manager sees only the screens and records their role permits."
       },
       {
-        "value": "99.9%",
-        "label": "Target availability",
-        "detail": "Backed by typed APIs, schema validation, and resilient infrastructure."
+        "title": "Cloud or On-Premise Hosting",
+        "description": "Deploy on fast global cloud infrastructure or inside your organization's own private servers."
       },
       {
-        "value": "14 days",
-        "label": "First working milestone",
-        "detail": "Rapid momentum from kickoff to verifiable staging release."
+        "title": "Automated Backups & Audit Trails",
+        "description": "Scheduled daily backups, encrypted connections, and complete activity logs for every critical edit."
       },
       {
-        "value": "100%",
-        "label": "Codebase ownership",
-        "detail": "Clean repositories, documentation, and zero vendor lock-in."
+        "title": "100% Code & Data Ownership",
+        "description": "Export your data anytime in standard formats and hold full rights to your source code and database."
       }
     ]
+  },
+  "integrations": {
+    "eyebrow": "Connected ecosystem",
+    "heading": "Works alongside the tools you already use.",
+    "subheading": "Plug in payment gateways, messaging channels, spreadsheets, and existing APIs smoothly.",
+    "items": [
+      {
+        "title": "Payments & Billing",
+        "description": "Online checkout, card and mobile-wallet gateways, automated receipts, and invoice tracking."
+      },
+      {
+        "title": "SMS, Email & WhatsApp Alerts",
+        "description": "Appointment reminders, order updates, OTP verification, and fee notices."
+      },
+      {
+        "title": "Excel, CSV & Accounting Sync",
+        "description": "One-click imports from legacy spreadsheets and clean exports for your accounting team."
+      },
+      {
+        "title": "Custom REST APIs & Webhooks",
+        "description": "Connect biometric attendance devices, barcode scanners, ERP connectors, or existing PostgreSQL databases."
+      }
+    ]
+  },
+  "pricingSnapshot": {
+    "eyebrow": "Engagement models",
+    "heading": "Flexible ways to get started.",
+    "subheading": "Launch fast with a focused website or product module, or build a custom end-to-end platform.",
+    "compareCta": "Compare full plans",
+    "fullPricingCta": "View full pricing & deliverables",
+    "popularBadge": "Most popular",
+    "plans": [
+      {
+        "cadence": "Starting in 2 weeks",
+        "name": "Launch & Website",
+        "description": "Modern, multilingual business website or focused AI workflow module ready to convert customers.",
+        "features": [
+          "Custom responsive UI",
+          "CMS & lead capture",
+          "Multi-language & dark mode"
+        ],
+        "cta": "Book a demo"
+      },
+      {
+        "cadence": "4 to 6 weeks",
+        "name": "Industry System + AI",
+        "description": "Full Hospital, School, ERP, Ecommerce, or CRM platform configured for your team with built-in AI.",
+        "features": [
+          "Custom admin & role access",
+          "Data migration from Excel",
+          "Built-in AI assistant & alerts",
+          "Team training & handover"
+        ],
+        "cta": "Request a proposal"
+      },
+      {
+        "cadence": "Monthly retainer",
+        "name": "Dedicated Growth Partner",
+        "description": "Ongoing engineering, new module rollouts, AI tuning, and priority SLA support as you scale.",
+        "features": [
+          "Monthly feature sprints",
+          "Performance & security audits",
+          "Priority support channel"
+        ],
+        "cta": "Talk to our team"
+      }
+    ]
+  },
+  "globalDeploy": {
+    "eyebrow": "Deploy anywhere",
+    "heading": "Systems that work wherever your business does.",
+    "subheading": "Run on fast global cloud infrastructure, or inside your organization's own private servers."
   },
   "techStack": {
     "heading": "Technology stack",
@@ -248,79 +534,104 @@
       { "name": "Cloudinary", "category": "Media Pipeline" }
     ]
   },
-  "testimonials": {
-    "heading": "Client feedback",
-    "subheading": "Direct notes from engineering leaders and founders we work with.",
-    "items": [
-      {
-        "quote": "Zero Brighter replaced three fragmented tools with one fast platform. Every endpoint and screen shipped clean on the first review.",
-        "author": "Tariq Rahman",
-        "role": "Head of Engineering, Avirosoft"
-      },
-      {
-        "quote": "Their modular backend and straightforward interface design cut our onboarding time in half without adding complexity.",
-        "author": "Claire Moreau",
-        "role": "Product Director, Vektor Pay"
-      },
-      {
-        "quote": "Clear communication, predictable milestones, and zero bloat. They operate like an embedded senior team.",
-        "author": "Mateo Alvarez",
-        "role": "Founder, Kanso Labs"
-      }
-    ]
-  },
   "faq": {
-    "heading": "Frequently asked questions",
-    "subheading": "Straight answers on timelines, pricing, and collaboration.",
+    "eyebrow": "Common questions",
+    "heading": "Straight answers before we start.",
+    "subheading": "Everything business owners usually ask about timelines, AI data privacy, customization, and support.",
+    "contactCta": "Need a custom answer? Talk to us",
     "items": [
       {
-        "question": "How quickly can a new project start?",
-        "answer": "Discovery begins within 3 to 5 business days of scope confirmation, with the first staging build delivered in two weeks."
+        "question": "How fast can we launch a website or industry system?",
+        "answer": "Business websites typically go live in 2 to 3 weeks. Custom ERP, hospital, school, or ecommerce systems deliver a working staging version within 14 days, followed by full rollout in 4 to 8 weeks depending on modules and data migration."
       },
       {
-        "question": "Do we receive full source code and infrastructure ownership?",
-        "answer": "Yes. All repositories, database schemas, and deployment configurations live under your organization accounts."
+        "question": "Can we start with one system and add more modules later?",
+        "answer": "Yes. Everything is built modularly. You can start with a business website, CRM, or billing module today and connect full inventory, HR, or AI workflows later without rebuilding from scratch."
       },
       {
-        "question": "Can you integrate with our existing backend or database?",
-        "answer": "Yes. We regularly extend existing PostgreSQL, Prisma, REST, and third-party authentication systems."
+        "question": "Is our business, patient, or student data safe with AI features?",
+        "answer": "Yes. Your data stays isolated inside your own dedicated database with role-based permissions. AI features run strictly within your private workspace to generate insights for your authorized team. Your data is never shared with other companies."
       },
       {
-        "question": "How do you handle post-launch maintenance?",
-        "answer": "We offer flexible monthly engineering retainers for feature iteration, dependency updates, and uptime support."
+        "question": "Do we own the source code and database?",
+        "answer": "100%. All source code repositories, database schemas, media assets, and deployment setups belong to your organization, with zero proprietary lock-in."
+      },
+      {
+        "question": "Can you migrate data from our old Excel sheets or legacy software?",
+        "answer": "Yes. During the Discover and Build phases, our team cleans and imports your existing customer records, product catalogs, student rosters, or patient histories so your team starts with accurate records."
+      },
+      {
+        "question": "What happens after launch? Do you train our staff and handle updates?",
+        "answer": "Every launch includes hands-on team training, user guides, and warranty support. After launch, you can choose a flexible monthly support plan for continuous AI improvements, new features, and priority maintenance."
       }
     ]
   },
   "cta": {
     "heading": "Ready to work brighter?",
-    "subheading": "",
+    "subheading": "Book a free 20-minute walkthrough. We'll map your workflow and show a live product demo tailored to your industry.",
     "primary": "Book a free demo",
-    "secondary": "Email our team"
+    "secondary": "Email our team",
+    "note": "No obligation · Response within 1 business day · Remote or onsite walkthrough"
+  },
+  "demoModal": {
+    "title": "Book your free 20-minute demo",
+    "subtitle": "Tell us what you want to simplify, and we'll prepare a tailored live walkthrough.",
+    "nameLabel": "Your name",
+    "namePlaceholder": "e.g., Sarah Ahmed",
+    "contactLabel": "Work email or phone",
+    "contactPlaceholder": "you@company.com or +880...",
+    "industryLabel": "Industry / System needed",
+    "industryOptions": [
+      "Business Website",
+      "ERP System",
+      "Hospital Management",
+      "School Management",
+      "Ecommerce Platform",
+      "CRM Software",
+      "Custom AI Software"
+    ],
+    "notesLabel": "What would you like to improve?",
+    "notesOptional": "(optional)",
+    "notesPlaceholder": "e.g., Manual billing and stock tracking across 3 branches",
+    "submit": "Request live demo",
+    "submitting": "Sending...",
+    "successTitle": "Demo request received!",
+    "successText": "Our team will reach out within one business day with available times.",
+    "done": "Done"
   },
   "footer": {
-    "tagline": "Technology that helps businesses go digital and work brighter.",
+    "tagline": "Websites and industry-specific business software with practical AI built in from day one.",
     "navigation": "Services",
     "company": "Industries",
+    "companyNav": "Company",
+    "getStarted": "Get started",
     "contactHeading": "Contact",
     "servicesLinks": [
-      "Business websites",
-      "ERP systems",
-      "Ecommerce platforms",
-      "CRM software"
+      "Business Websites",
+      "Hospital Management",
+      "School Management",
+      "ERP Systems"
     ],
     "industriesLinks": [
-      "Hospital management",
-      "School management",
-      "Retail",
+      "Healthcare",
+      "Education",
+      "Retail & Ecommerce",
       "Manufacturing"
     ],
-    "email": "hello@zerobrighter.com",
+    "companyLinks": {
+      "about": "About Us",
+      "work": "Case Studies",
+      "pricing": "Pricing",
+      "contact": "Contact"
+    },
+    "email": "team@zerobrighter.com",
     "linkedin": "LinkedIn",
     "twitter": "X / Twitter",
     "legal": "Legal",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "cookies": "Cookie Policy",
+    "ownershipNote": "You own your code, your data, and your database.",
     "copyright": "ZeroBrighter. All rights reserved."
   },
   "pages": {

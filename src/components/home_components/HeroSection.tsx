@@ -1,191 +1,106 @@
 "use client";
 
 import React from "react";
-import {
-  ArrowRight,
-  Factory,
-  GraduationCap,
-  Hospital,
-  ShoppingCart,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { useQuickDemo } from "./QuickDemoModal";
 
 interface LimeMetric {
   label: string;
   value: string;
 }
 
-const industryIcons = [
-  <Hospital key="hospital" className="h-4 w-4 shrink-0" />,
-  <GraduationCap key="education" className="h-4 w-4 shrink-0" />,
-  <ShoppingCart key="retail" className="h-4 w-4 shrink-0" />,
-  <Factory key="manufacturing" className="h-4 w-4 shrink-0" />,
-];
-
 export function HeroSection() {
   const t = useTranslations("hero");
+  const { openDemo } = useQuickDemo();
   const limeMetrics = t.raw("limeCard.metrics") as LimeMetric[];
-  const industryItems = t.raw("industriesCard.items") as string[];
 
   return (
-    <section id="hero" className="pt-8 pb-16">
-      <div className="grid lg:grid-cols-12 gap-4 auto-rows-min">
+    <section id="hero" className="mx-auto max-w-7xl px-6 lg:px-8 pt-6 lg:pt-8">
+      <div className="grid gap-5 lg:grid-cols-12">
         <motion.div
-          id="hero-title"
+          id="hero-intro"
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-7 rounded-[28px] bg-card border border-border p-8 sm:p-10 lg:p-14 flex flex-col justify-between min-h-[440px] lg:min-h-[480px]"
+          className="lg:col-span-7 bg-card border border-line rounded-[32px] p-8 md:p-12 lg:p-14 flex flex-col justify-between"
         >
-          <p className="text-sm font-semibold tracking-wide uppercase text-foreground/50">
-            {t("eyebrow")}
-          </p>
-
-          <div className="mt-8 lg:mt-0">
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-[92px] font-bold leading-[0.95] tracking-tight text-foreground">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              {t("eyebrow")}
+            </p>
+            <h1 className="font-display text-[3.25rem] md:text-7xl font-semibold leading-[1.02] tracking-tight mt-6 text-foreground">
               {t("titleLine1")}
               <br />
               {t("titleLine2")}{" "}
-              <span className="inline-block bg-lime text-ink px-2 rounded-xl">
+              <span className="inline-block bg-lime text-ink rounded-2xl px-3 md:px-4 leading-[1.1]">
                 {t("titleHighlight")}
               </span>
             </h1>
-
-            <p className="mt-8 text-lg text-muted-foreground max-w-lg leading-relaxed">
+            <p className="mt-8 text-lg text-muted-foreground max-w-md leading-relaxed">
               {t("subtitle")}
             </p>
+          </div>
 
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 bg-inverse-bg text-inverse-fg font-semibold px-6 py-3.5 rounded-full hover:opacity-85 transition"
-              >
-                <span>{t("primaryCta")}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/#services"
-                className="inline-flex items-center gap-2 border border-foreground/20 text-foreground font-medium px-6 py-3.5 rounded-full hover:bg-foreground/5 transition"
-              >
-                {t("secondaryCta")}
-              </Link>
-            </div>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={openDemo}
+              className="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-inverse-bg text-inverse-fg font-semibold whitespace-nowrap cursor-pointer hover:opacity-85 transition"
+            >
+              <span>{t("primaryCta")}</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <Link
+              href="/#services"
+              className="inline-flex items-center h-12 px-6 rounded-full bg-surface border border-line text-foreground font-semibold whitespace-nowrap hover:border-foreground/40 transition"
+            >
+              {t("secondaryCta")}
+            </Link>
           </div>
         </motion.div>
 
-        <motion.div
-          id="hero-tile-lime"
+        <motion.aside
+          id="hero-stat"
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5 rounded-[28px] bg-lime text-ink p-8 lg:p-10 flex flex-col justify-between min-h-[420px] lg:min-h-[480px]"
+          className="lg:col-span-5 bg-lime text-ink rounded-[32px] p-8 md:p-10 flex flex-col"
         >
           <div className="flex items-center justify-between">
-            <span className="w-12 h-12 rounded-2xl bg-ink text-lime flex items-center justify-center">
+            <span className="grid place-items-center w-12 h-12 rounded-2xl bg-ink text-lime">
               <Zap className="h-5 w-5" />
             </span>
-            <span className="text-sm font-medium">{t("limeCard.tag")}</span>
+            <span className="text-sm font-medium text-ink/80">
+              {t("limeCard.tag")}
+            </span>
           </div>
 
-          <div className="my-6 lg:my-0">
-            <p className="font-display text-7xl font-bold tracking-tight">
+          <div className="mt-auto pt-16">
+            <p className="font-display text-7xl md:text-8xl font-semibold tracking-tight leading-none">
               {t("limeCard.statNumber")}
-              <span className="text-3xl align-top ml-1">
+              <sup className="text-3xl md:text-4xl align-top ml-1">
                 {t("limeCard.statUnit")}
-              </span>
+              </sup>
             </p>
-            <p className="mt-3 text-lg leading-snug">
+            <p className="mt-5 text-lg leading-snug text-ink/85 max-w-xs">
               {t("limeCard.description")}
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 text-sm">
+          <div className="mt-8 grid grid-cols-3 gap-3">
             {limeMetrics.map((metric) => (
-              <div key={metric.label} className="rounded-2xl bg-white/60 p-4">
-                <p className="text-ink/60">{metric.label}</p>
+              <div key={metric.label} className="rounded-2xl bg-white/50 p-4">
+                <p className="text-xs text-ink/70">{metric.label}</p>
                 <p className="font-semibold mt-1 text-ink">{metric.value}</p>
               </div>
             ))}
           </div>
-        </motion.div>
-
-        <motion.div
-          id="hero-tile-industries"
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-4 rounded-[28px] bg-card border border-border p-8"
-        >
-          <p className="font-display text-xl font-semibold text-foreground">
-            {t("industriesCard.title")}
-          </p>
-          <ul className="mt-6 space-y-3 text-[15px]">
-            {industryItems.map((item, idx) => (
-              <li
-                key={item}
-                className={`flex items-center justify-between ${
-                  idx < industryItems.length - 1
-                    ? "border-b border-border pb-3"
-                    : ""
-                }`}
-              >
-                <span className="flex items-center gap-3 text-foreground">
-                  <span className="w-5 flex items-center justify-center">
-                    {industryIcons[idx] ?? industryIcons[0]}
-                  </span>
-                  <span>{item}</span>
-                </span>
-                <ArrowRight className="h-4 w-4 text-foreground/30 shrink-0" />
-              </li>
-            ))}
-          </ul>
-        </motion.div>
-
-        <motion.div
-          id="hero-tile-ai"
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.45, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-4 rounded-[28px] bg-ink text-white p-8 flex flex-col justify-between gap-8 dark:border dark:border-white/10"
-        >
-          <Sparkles className="h-6 w-6 text-lime" />
-          <div>
-            <p className="font-display text-2xl font-semibold leading-snug">
-              {t("aiCard.title")}
-            </p>
-            <p className="mt-3 text-white/60 text-sm leading-relaxed">
-              {t("aiCard.description")}
-            </p>
-          </div>
-        </motion.div>
-
-        <motion.div
-          id="hero-tile-cta"
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.45, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-4 rounded-[28px] border border-border bg-card p-8 flex flex-col justify-between"
-        >
-          <p className="text-muted-foreground text-sm">
-            {t("exploreCard.eyebrow")}
-          </p>
-          <Link
-            href="/services"
-            className="mt-8 inline-flex items-center justify-between font-display text-2xl font-semibold text-foreground hover:underline underline-offset-8"
-          >
-            <span>{t("exploreCard.cta")}</span>
-            <ArrowRight className="h-5 w-5 shrink-0" />
-          </Link>
-        </motion.div>
+        </motion.aside>
       </div>
     </section>
   );

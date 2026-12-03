@@ -1,37 +1,47 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/shared/Reveal";
+import { useQuickDemo } from "./QuickDemoModal";
 
 export function CtaBannerSection() {
   const t = useTranslations("cta");
   const tFooter = useTranslations("footer");
+  const { openDemo } = useQuickDemo();
 
   return (
-    <section id="contact" className="pt-4 pb-20">
+    <section id="cta" className="mx-auto max-w-7xl px-6 lg:px-8 pt-6 pb-10">
       <Reveal>
-        <div className="rounded-[32px] border border-border bg-card p-10 lg:p-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-          <h2 className="font-display text-4xl lg:text-6xl font-bold tracking-tight max-w-2xl leading-[1.02] text-foreground">
-            {t("heading")}
-          </h2>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex justify-center items-center gap-2 bg-inverse-bg text-inverse-fg font-semibold px-6 py-3.5 rounded-full hover:opacity-85 transition"
-            >
-              <span>{t("primary")}</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <a
-              href={`mailto:${tFooter("email")}`}
-              className="inline-flex justify-center items-center gap-2 border border-foreground/20 text-foreground font-medium px-6 py-3.5 rounded-full hover:bg-foreground/5 transition"
-            >
-              <Mail className="h-4 w-4" />
-              <span>{t("secondary")}</span>
-            </a>
+        <div className="bg-lime text-ink rounded-[32px] p-8 md:p-14 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
+          <div className="max-w-xl">
+            <h2 className="font-display text-4xl md:text-5xl font-semibold tracking-tight leading-[1.05]">
+              {t("heading")}
+            </h2>
+            <p className="text-ink/80 text-lg mt-5 leading-relaxed">
+              {t("subheading")}
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={openDemo}
+                className="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-ink text-white font-semibold whitespace-nowrap shrink-0 cursor-pointer hover:opacity-90 transition"
+              >
+                <span>{t("primary")}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <a
+                href={`mailto:${tFooter("email")}`}
+                className="inline-flex items-center h-12 px-7 rounded-full border border-ink font-semibold whitespace-nowrap shrink-0 hover:bg-ink/5 transition"
+              >
+                {t("secondary")}
+              </a>
+            </div>
+            <p className="text-sm text-ink/70">{t("note")}</p>
           </div>
         </div>
       </Reveal>

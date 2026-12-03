@@ -16,31 +16,38 @@ export function Navbar() {
 
   const navItems = [
     { href: "/#services", label: t("services") },
-    { href: "/#ai", label: t("ai") },
     { href: "/#industries", label: t("industries") },
-    { href: "/#process", label: t("process") },
+    { href: "/work", label: t("work") },
+    { href: "/pricing", label: t("pricing") },
+    { href: "/about", label: t("about") },
     { href: "/contact", label: t("contact") },
   ];
 
   return (
     <>
       <div id="announcement" className="bg-ink text-white text-sm">
-        <div className="mx-auto w-full px-5 sm:px-8 lg:w-9/12 py-2.5 flex items-center justify-center gap-3">
-          <span className="bg-lime text-ink text-xs font-semibold px-2 py-0.5 rounded">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8 h-11 flex items-center justify-center gap-3">
+          <span className="bg-lime text-ink text-xs font-semibold rounded-md px-2 py-0.5 shrink-0">
             {tAnnounce("badge")}
           </span>
-          <span className="truncate">{tAnnounce("text")}</span>
+          <span className="hidden sm:inline truncate">{tAnnounce("text")}</span>
           <Link
-            href="/#ai"
-            className="underline underline-offset-4 hidden sm:inline shrink-0"
+            href="/#product"
+            className="underline underline-offset-4 font-medium shrink-0"
           >
             {tAnnounce("link")}
           </Link>
         </div>
       </div>
 
-      <header id="header" className="bg-background">
-        <div className="mx-auto w-full px-5 sm:px-8 lg:w-9/12 h-20 flex items-center justify-between gap-4">
+      <header
+        id="header"
+        className="sticky top-0 z-40 bg-background/90 backdrop-blur border-b border-line/60"
+      >
+        <nav
+          id="nav"
+          className="mx-auto max-w-7xl px-6 lg:px-8 h-20 flex items-center justify-between gap-4"
+        >
           <Link
             href="/"
             id="logo"
@@ -50,80 +57,82 @@ export function Navbar() {
             <BrandLogo />
           </Link>
 
-          <nav
-            id="main-nav"
-            className="hidden lg:flex items-center gap-9 text-[15px] font-medium"
+          <ul
+            id="nav-links"
+            className="hidden lg:flex items-center gap-8 text-[15px] font-medium text-foreground/80"
           >
             {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-foreground hover:underline underline-offset-4 transition-opacity"
-              >
-                {item.label}
-              </Link>
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="hover:text-foreground transition-colors"
+                >
+                  {item.label}
+                </Link>
+              </li>
             ))}
-          </nav>
+          </ul>
 
-          <div className="hidden lg:flex items-center gap-2.5">
-            <LanguageSwitcher />
-            <ThemeToggle />
+          <div className="flex items-center gap-2.5">
+            <LanguageSwitcher
+              className="hidden sm:block w-[88px]"
+              selectClassName="h-10 px-3 rounded-xl bg-card border-line text-sm font-medium"
+            />
+            <ThemeToggle className="hidden sm:inline-flex w-10 h-10 rounded-xl bg-card border-line" />
             <Link
               href="/contact"
-              className="bg-inverse-bg text-inverse-fg text-sm font-semibold px-5 py-3 rounded-full hover:opacity-85 transition"
+              className="hidden sm:inline-flex items-center h-10 px-5 rounded-full bg-inverse-bg text-inverse-fg text-sm font-semibold whitespace-nowrap hover:opacity-85 transition"
             >
               {t("bookCall")}
             </Link>
-          </div>
-
-          <div className="flex items-center gap-2 lg:hidden">
-            <LanguageSwitcher />
-            <ThemeToggle />
             <button
               type="button"
+              id="menu-toggle"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? t("close") : t("menu")}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground transition-opacity hover:opacity-75"
+              className="lg:hidden grid place-items-center w-10 h-10 rounded-xl bg-card border border-line text-foreground cursor-pointer"
             >
-              {mobileOpen ? (
-                <X className="h-4 w-4" />
-              ) : (
-                <Menu className="h-4 w-4" />
-              )}
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
-        </div>
+        </nav>
 
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
+              id="mobile-menu"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
-              className="overflow-hidden border-t border-border bg-background lg:hidden"
+              className="overflow-hidden border-t border-line bg-background px-6 py-4 lg:hidden"
             >
-              <nav className="mx-auto w-full px-5 sm:px-8 lg:w-9/12 flex flex-col gap-1 py-4">
+              <div className="flex flex-col gap-4 font-medium">
                 {navItems.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="py-2.5 text-base font-medium text-foreground transition-opacity hover:opacity-75"
+                    className="text-foreground hover:opacity-75 transition-opacity"
                   >
                     {item.label}
                   </Link>
                 ))}
-                <div className="pt-3">
-                  <Link
-                    href="/contact"
-                    onClick={() => setMobileOpen(false)}
-                    className="inline-flex w-full items-center justify-center bg-inverse-bg text-inverse-fg text-sm font-semibold px-5 py-3 rounded-full hover:opacity-85 transition"
-                  >
-                    {t("bookCall")}
-                  </Link>
+                <div className="flex items-center gap-2 pt-2 border-t border-line sm:hidden">
+                  <LanguageSwitcher
+                    className="w-24"
+                    selectClassName="h-10 px-3 rounded-xl bg-card border-line text-sm font-medium"
+                  />
+                  <ThemeToggle className="w-10 h-10 rounded-xl bg-card border-line" />
                 </div>
-              </nav>
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex items-center justify-center h-10 px-5 rounded-full bg-inverse-bg text-inverse-fg text-sm font-semibold whitespace-nowrap sm:hidden"
+                >
+                  {t("bookCall")}
+                </Link>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>

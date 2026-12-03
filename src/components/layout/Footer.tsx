@@ -1,9 +1,6 @@
 "use client";
 
 import React from "react";
-import { Mail } from "lucide-react";
-import { SiX } from "react-icons/si";
-import { FaLinkedinIn } from "react-icons/fa6";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { BrandLogo } from "@/components/shared/BrandLogo";
@@ -15,26 +12,26 @@ export function Footer() {
   const industriesLinks = tFooter.raw("industriesLinks") as string[];
 
   return (
-    <footer id="footer" className="border-t border-border">
-      <div className="mx-auto w-full px-5 sm:px-8 lg:w-9/12 py-12 grid md:grid-cols-4 gap-10 text-sm">
-        <div>
+    <footer id="footer" className="mx-auto w-full max-w-7xl px-6 lg:px-8 pt-16 pb-10">
+      <div className="grid gap-10 md:grid-cols-12 border-t border-line pt-12">
+        <div className="md:col-span-4">
           <Link
             href="/"
             aria-label={tNav("brand")}
             className="inline-flex items-center transition-opacity hover:opacity-80"
           >
-            <BrandLogo size="sm" />
+            <BrandLogo />
           </Link>
-          <p className="mt-4 text-muted-foreground leading-relaxed">
+          <p className="text-muted-foreground text-sm mt-4 leading-relaxed max-w-xs">
             {tFooter("tagline")}
           </p>
         </div>
 
-        <div>
-          <p className="font-semibold mb-4 text-foreground">
+        <div className="md:col-span-2">
+          <p className="font-semibold text-sm text-foreground">
             {tFooter("navigation")}
           </p>
-          <ul className="space-y-2.5 text-muted-foreground">
+          <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             {servicesLinks.map((item) => (
               <li key={item}>
                 <Link href="/services" className="hover:text-foreground transition-colors">
@@ -45,11 +42,11 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
-          <p className="font-semibold mb-4 text-foreground">
+        <div className="md:col-span-2">
+          <p className="font-semibold text-sm text-foreground">
             {tFooter("company")}
           </p>
-          <ul className="space-y-2.5 text-muted-foreground">
+          <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             {industriesLinks.map((item) => (
               <li key={item}>
                 <Link href="/#industries" className="hover:text-foreground transition-colors">
@@ -60,47 +57,53 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
-          <p className="font-semibold mb-4 text-foreground">
-            {tFooter("contactHeading")}
+        <div className="md:col-span-2">
+          <p className="font-semibold text-sm text-foreground">
+            {tFooter("companyNav")}
           </p>
-          <ul className="space-y-2.5 text-muted-foreground">
+          <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             <li>
-              <a
-                href={`mailto:${tFooter("email")}`}
-                className="inline-flex items-center gap-2 hover:text-foreground transition-colors"
-              >
-                <Mail className="h-3.5 w-3.5 shrink-0" />
-                <span>{tFooter("email")}</span>
-              </a>
-            </li>
-            <li>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 hover:text-foreground transition-colors"
-              >
-                <FaLinkedinIn className="h-3.5 w-3.5 shrink-0" />
-                <span>{tFooter("linkedin")}</span>
+              <Link href="/about" className="hover:text-foreground transition-colors">
+                {tFooter("companyLinks.about")}
               </Link>
             </li>
             <li>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 hover:text-foreground transition-colors"
-              >
-                <SiX className="h-3.5 w-3.5 shrink-0" />
-                <span>{tFooter("twitter")}</span>
+              <Link href="/work" className="hover:text-foreground transition-colors">
+                {tFooter("companyLinks.work")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/pricing" className="hover:text-foreground transition-colors">
+                {tFooter("companyLinks.pricing")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="hover:text-foreground transition-colors">
+                {tFooter("companyLinks.contact")}
               </Link>
             </li>
           </ul>
         </div>
+
+        <div className="md:col-span-2">
+          <p className="font-semibold text-sm text-foreground">
+            {tFooter("getStarted")}
+          </p>
+          <Link
+            href="/contact"
+            className="mt-4 inline-flex items-center h-10 px-5 rounded-full bg-inverse-bg text-inverse-fg text-sm font-semibold whitespace-nowrap hover:opacity-85 transition"
+          >
+            {tNav("bookCall")}
+          </Link>
+        </div>
       </div>
 
-      <div className="mx-auto w-full px-5 sm:px-8 lg:w-9/12 pb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-muted-foreground">
-        <span>
+      <div className="mt-12 flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted-foreground">
+        <p>
           © {new Date().getFullYear()} {tFooter("copyright")}
-        </span>
+        </p>
         <div className="flex flex-wrap items-center gap-4">
+          <span>{tFooter("ownershipNote")}</span>
           <Link href="/legal/privacy" className="hover:text-foreground transition-colors">
             {tFooter("privacy")}
           </Link>

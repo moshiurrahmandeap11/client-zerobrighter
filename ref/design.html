@@ -1,0 +1,867 @@
+<main class="relative flex flex-1 flex-col min-h-0 overflow-hidden"><div class="flex flex-1 flex-col w-full min-h-0 overflow-hidden"><div data-preview-viewport="true" data-preview-zoom="fit" class="relative min-w-0 min-h-0 flex-1 w-full overflow-hidden overscroll-contain p-4"><div data-wireframe-id="0c3b725c-3453-460b-85a1-1481d1887401" data-preview-frame="true" class="relative overflow-hidden shrink-0" style="width: 1292px; height: 900px; margin: 0px auto; visibility: visible;"><div style="width: 1292px; height: 900px; transform-origin: left top;"><div class="relative w-full h-full"><iframe title="wireframe-0c3b725c-3453-460b-85a1-1481d1887401" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;script data-uxp-preview-bridge&gt;(function() {
+    var nonce = &quot;4a35212bae13a467f7356c938210522a3195a4591683690f&quot;, origin = &quot;https://uxpilot.ai&quot;;
+    window.__uxpPreviewNonce = nonce;
+    window.__uxpParentOrigin = origin;
+    function post(data) { data.nonce = nonce; parent.postMessage(data, origin); }
+    function height() {
+      if (!document.body) return;
+      var value = Math.max(document.body.scrollHeight, document.body.offsetHeight, document.documentElement.scrollHeight);
+      if (Number.isFinite(value)) post({type:'uxp:height', height:Math.min(100000, Math.max(0, value))});
+    }
+    window.addEventListener('load', height);
+    document.addEventListener('DOMContentLoaded', function() {
+      height();
+      new ResizeObserver(height).observe(document.body);
+    });
+    document.addEventListener('wheel', function(event) {
+      if (!event.ctrlKey) return;
+      event.preventDefault();
+      post({type:'uxp:zoom', direction:event.deltaY &lt; 0 ? 'in' : 'out'});
+    }, {passive:false});
+    document.addEventListener('keydown', function(event) {
+      if (event.altKey &amp;&amp; event.code === 'KeyR') { event.preventDefault(); post({type:'uxp:restart'}); }
+    });
+  })();&lt;/script&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;ZeroBrighter | Websites &amp; Industry Software with AI&lt;/title&gt;
+&lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: { lime: '#C4F434', ink: '#0E0F0C', card: '#FFFFFF', surface: '#F6F5EF', line: '#E6E4DA', muted: '#6B6B63' },
+      fontFamily: { display: ['&quot;Space Grotesk&quot;', 'sans-serif'], body: ['Inter', 'sans-serif'] }
+    }
+  }
+}
+&lt;/script&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css&quot;&gt;
+&lt;/head&gt;
+&lt;body class=&quot;bg-surface text-ink font-body antialiased&quot;&gt;
+
+&lt;!-- Announcement --&gt;
+&lt;div id=&quot;announcement&quot; class=&quot;bg-ink text-white text-sm&quot;&gt;
+  &lt;div class=&quot;mx-auto max-w-7xl px-6 lg:px-8 h-11 flex items-center justify-center gap-3&quot;&gt;
+    &lt;span class=&quot;bg-lime text-ink text-xs font-semibold rounded-md px-2 py-0.5&quot;&gt;New&lt;/span&gt;
+    &lt;span class=&quot;hidden sm:inline&quot;&gt;AI is now built into every ZeroBrighter product.&lt;/span&gt;
+    &lt;a href=&quot;#product&quot; class=&quot;underline underline-offset-4 font-medium&quot;&gt;See how&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Navigation --&gt;
+&lt;header id=&quot;header&quot; class=&quot;sticky top-0 z-40 bg-surface/90 backdrop-blur border-b border-line/60&quot;&gt;
+  &lt;nav id=&quot;nav&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 h-20 flex items-center justify-between&quot;&gt;
+    &lt;a href=&quot;/&quot; class=&quot;flex items-center gap-2.5 font-display text-lg font-semibold&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-9 h-9 rounded-full bg-ink text-lime text-sm font-bold&quot;&gt;Z&lt;/span&gt;
+      ZeroBrighter
+    &lt;/a&gt;
+    &lt;ul id=&quot;nav-links&quot; class=&quot;hidden lg:flex items-center gap-8 text-[15px] font-medium text-ink/80&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;#services&quot; class=&quot;hover:text-ink&quot;&gt;Services&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#industries&quot; class=&quot;hover:text-ink&quot;&gt;Industries&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;/work&quot; class=&quot;hover:text-ink&quot;&gt;Work&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;/pricing&quot; class=&quot;hover:text-ink&quot;&gt;Pricing&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;/about&quot; class=&quot;hover:text-ink&quot;&gt;About&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;/contact&quot; class=&quot;hover:text-ink&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class=&quot;flex items-center gap-2.5&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;hidden sm:flex items-center gap-2 h-10 px-3 rounded-xl bg-card border border-line text-sm font-medium&quot;&gt;
+        &lt;i class=&quot;fa-solid fa-globe text-muted&quot;&gt;&lt;/i&gt; En &lt;i class=&quot;fa-solid fa-chevron-down text-[10px] text-muted&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+      &lt;button type=&quot;button&quot; aria-label=&quot;Toggle theme&quot; class=&quot;hidden sm:grid place-items-center w-10 h-10 rounded-xl bg-card border border-line&quot;&gt;
+        &lt;i class=&quot;fa-solid fa-moon text-sm&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+      &lt;a href=&quot;/contact&quot; class=&quot;hidden sm:inline-flex items-center h-10 px-5 rounded-full bg-ink text-white text-sm font-semibold whitespace-nowrap&quot;&gt;Book a demo&lt;/a&gt;
+      &lt;button type=&quot;button&quot; id=&quot;menu-toggle&quot; aria-label=&quot;Open menu&quot; class=&quot;lg:hidden grid place-items-center w-10 h-10 rounded-xl bg-card border border-line&quot;&gt;
+        &lt;i class=&quot;fa-solid fa-bars&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+  &lt;div id=&quot;mobile-menu&quot; class=&quot;hidden lg:hidden border-t border-line bg-surface px-6 py-4&quot;&gt;
+    &lt;div class=&quot;flex flex-col gap-4 font-medium&quot;&gt;
+      &lt;a href=&quot;#services&quot;&gt;Services&lt;/a&gt;
+      &lt;a href=&quot;#industries&quot;&gt;Industries&lt;/a&gt;
+      &lt;a href=&quot;/work&quot;&gt;Work&lt;/a&gt;
+      &lt;a href=&quot;/pricing&quot;&gt;Pricing&lt;/a&gt;
+      &lt;a href=&quot;/about&quot;&gt;About&lt;/a&gt;
+      &lt;a href=&quot;/contact&quot;&gt;Contact&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+
+&lt;!-- 1. Hero --&gt;
+&lt;section id=&quot;hero&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pt-6 lg:pt-8&quot;&gt;
+  &lt;div class=&quot;grid gap-5 lg:grid-cols-12&quot;&gt;
+    &lt;div id=&quot;hero-intro&quot; class=&quot;lg:col-span-7 bg-card border border-line rounded-[32px] p-8 md:p-12 lg:p-14 flex flex-col justify-between&quot;&gt;
+      &lt;div&gt;
+        &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-muted&quot;&gt;Technology for everyday business&lt;/p&gt;
+        &lt;h1 class=&quot;font-display text-[3.25rem] md:text-7xl font-semibold leading-[1.02] tracking-tight mt-6&quot;&gt;
+          Go digital.&lt;br&gt;
+          Work &lt;span class=&quot;inline-block bg-lime rounded-2xl px-3 md:px-4 leading-[1.1]&quot;&gt;brighter.&lt;/span&gt;
+        &lt;/h1&gt;
+        &lt;p class=&quot;mt-8 text-lg text-muted max-w-md leading-relaxed&quot;&gt;We build websites and industry software with AI included, so your team saves time and your business grows faster.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;mt-10 flex flex-wrap gap-3&quot;&gt;
+        &lt;a href=&quot;#demo&quot; data-open-demo class=&quot;inline-flex items-center gap-2 h-12 px-6 rounded-full bg-ink text-white font-semibold whitespace-nowrap&quot;&gt;Book a free demo &lt;i class=&quot;fa-solid fa-arrow-right text-sm&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+        &lt;a href=&quot;#services&quot; class=&quot;inline-flex items-center h-12 px-6 rounded-full bg-surface border border-line font-semibold whitespace-nowrap&quot;&gt;See our services&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;aside id=&quot;hero-stat&quot; class=&quot;lg:col-span-5 bg-lime rounded-[32px] p-8 md:p-10 flex flex-col&quot;&gt;
+      &lt;div class=&quot;flex items-center justify-between&quot;&gt;
+        &lt;span class=&quot;grid place-items-center w-12 h-12 rounded-2xl bg-ink text-lime&quot;&gt;&lt;i class=&quot;fa-solid fa-bolt&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span class=&quot;text-sm font-medium text-ink/80&quot;&gt;Live operations&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;mt-auto pt-16&quot;&gt;
+        &lt;p class=&quot;font-display text-7xl md:text-8xl font-semibold tracking-tight leading-none&quot;&gt;138&lt;sup class=&quot;text-3xl md:text-4xl align-top ml-1&quot;&gt;h&lt;/sup&gt;&lt;/p&gt;
+        &lt;p class=&quot;mt-5 text-lg leading-snug text-ink/85 max-w-xs&quot;&gt;Saved by one client's team in a single week, thanks to automated workflows.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;mt-8 grid grid-cols-3 gap-3&quot;&gt;
+        &lt;div class=&quot;rounded-2xl bg-white/50 p-4&quot;&gt;&lt;p class=&quot;text-xs text-ink/70&quot;&gt;Orders&lt;/p&gt;&lt;p class=&quot;font-semibold mt-1&quot;&gt;1,284&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;rounded-2xl bg-white/50 p-4&quot;&gt;&lt;p class=&quot;text-xs text-ink/70&quot;&gt;Stock&lt;/p&gt;&lt;p class=&quot;font-semibold mt-1&quot;&gt;96%&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;rounded-2xl bg-white/50 p-4&quot;&gt;&lt;p class=&quot;text-xs text-ink/70&quot;&gt;Sites&lt;/p&gt;&lt;p class=&quot;font-semibold mt-1&quot;&gt;4&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/aside&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 2. Trust bar --&gt;
+&lt;section id=&quot;trust&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pt-12&quot;&gt;
+  &lt;div class=&quot;flex flex-col gap-5 items-center&quot;&gt;
+    &lt;p class=&quot;text-sm text-muted&quot;&gt;Trusted by growing clinics, schools, retailers, and enterprises&lt;/p&gt;
+    &lt;div class=&quot;flex flex-wrap justify-center gap-3&quot;&gt;
+      &lt;div class=&quot;flex items-center gap-3 rounded-2xl bg-card border border-line px-4 py-2.5&quot;&gt;&lt;span class=&quot;grid place-items-center w-8 h-8 rounded-xl bg-surface text-sm&quot;&gt;&lt;i class=&quot;fa-solid fa-hospital&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;div&gt;&lt;p class=&quot;text-sm font-semibold leading-tight&quot;&gt;Crescent Care Hospital&lt;/p&gt;&lt;p class=&quot;text-xs text-muted&quot;&gt;Healthcare&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;flex items-center gap-3 rounded-2xl bg-card border border-line px-4 py-2.5&quot;&gt;&lt;span class=&quot;grid place-items-center w-8 h-8 rounded-xl bg-surface text-sm&quot;&gt;&lt;i class=&quot;fa-solid fa-graduation-cap&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;div&gt;&lt;p class=&quot;text-sm font-semibold leading-tight&quot;&gt;Beaconfield Academy&lt;/p&gt;&lt;p class=&quot;text-xs text-muted&quot;&gt;Education&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;flex items-center gap-3 rounded-2xl bg-card border border-line px-4 py-2.5&quot;&gt;&lt;span class=&quot;grid place-items-center w-8 h-8 rounded-xl bg-surface text-sm&quot;&gt;&lt;i class=&quot;fa-solid fa-cart-shopping&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;div&gt;&lt;p class=&quot;text-sm font-semibold leading-tight&quot;&gt;Northline Retail Group&lt;/p&gt;&lt;p class=&quot;text-xs text-muted&quot;&gt;Retail &amp;amp; Ecommerce&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;flex items-center gap-3 rounded-2xl bg-card border border-line px-4 py-2.5&quot;&gt;&lt;span class=&quot;grid place-items-center w-8 h-8 rounded-xl bg-surface text-sm&quot;&gt;&lt;i class=&quot;fa-solid fa-industry&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;div&gt;&lt;p class=&quot;text-sm font-semibold leading-tight&quot;&gt;Apex Fabrication Ltd.&lt;/p&gt;&lt;p class=&quot;text-xs text-muted&quot;&gt;Manufacturing&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;flex items-center gap-3 rounded-2xl bg-card border border-line px-4 py-2.5&quot;&gt;&lt;span class=&quot;grid place-items-center w-8 h-8 rounded-xl bg-surface text-sm&quot;&gt;&lt;i class=&quot;fa-solid fa-truck-fast&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;div&gt;&lt;p class=&quot;text-sm font-semibold leading-tight&quot;&gt;Metro Logistics Co.&lt;/p&gt;&lt;p class=&quot;text-xs text-muted&quot;&gt;Supply Chain&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;flex items-center gap-3 rounded-2xl bg-card border border-line px-4 py-2.5&quot;&gt;&lt;span class=&quot;grid place-items-center w-8 h-8 rounded-xl bg-surface text-sm&quot;&gt;&lt;i class=&quot;fa-solid fa-bag-shopping&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;div&gt;&lt;p class=&quot;text-sm font-semibold leading-tight&quot;&gt;Kanso Commerce&lt;/p&gt;&lt;p class=&quot;text-xs text-muted&quot;&gt;Digital Retail&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 3. Core services --&gt;
+&lt;section id=&quot;services&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 py-24&quot;&gt;
+  &lt;div class=&quot;grid gap-6 lg:grid-cols-12 lg:items-end mb-12&quot;&gt;
+    &lt;div class=&quot;lg:col-span-7&quot;&gt;
+      &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-muted&quot;&gt;Core services&lt;/p&gt;
+      &lt;h2 class=&quot;font-display text-4xl md:text-5xl font-semibold tracking-tight mt-4 leading-[1.05]&quot;&gt;Websites and software for every industry.&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;lg:col-span-5 text-muted text-lg leading-relaxed&quot;&gt;Six focused services, one connected system. Start with what you need today and add modules as you grow.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid gap-5 md:grid-cols-2 lg:grid-cols-3&quot;&gt;
+    &lt;a href=&quot;/services&quot; class=&quot;group bg-ink text-white rounded-[24px] p-7 flex flex-col min-h-[230px]&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-12 h-12 rounded-2xl bg-lime text-ink&quot;&gt;&lt;i class=&quot;fa-solid fa-globe&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-auto&quot;&gt;Business Websites&lt;/h3&gt;
+      &lt;p class=&quot;text-white/70 mt-2 text-[15px] leading-relaxed&quot;&gt;Multilingual sites that turn visitors into leads, with CMS and lead capture built in.&lt;/p&gt;
+    &lt;/a&gt;
+    &lt;a href=&quot;/services&quot; class=&quot;group bg-card border border-line rounded-[24px] p-7 flex flex-col min-h-[230px] hover:border-ink transition&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-12 h-12 rounded-2xl bg-surface&quot;&gt;&lt;i class=&quot;fa-solid fa-hospital&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-auto&quot;&gt;Hospital Management&lt;/h3&gt;
+      &lt;p class=&quot;text-muted mt-2 text-[15px] leading-relaxed&quot;&gt;Registration, doctor schedules, EMR, lab reports, pharmacy stock, and billing.&lt;/p&gt;
+    &lt;/a&gt;
+    &lt;a href=&quot;/services&quot; class=&quot;group bg-card border border-line rounded-[24px] p-7 flex flex-col min-h-[230px] hover:border-ink transition&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-12 h-12 rounded-2xl bg-surface&quot;&gt;&lt;i class=&quot;fa-solid fa-graduation-cap&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-auto&quot;&gt;School Management&lt;/h3&gt;
+      &lt;p class=&quot;text-muted mt-2 text-[15px] leading-relaxed&quot;&gt;Admissions, attendance, fee billing, report cards, and parent messaging.&lt;/p&gt;
+    &lt;/a&gt;
+    &lt;a href=&quot;/services&quot; class=&quot;group bg-card border border-line rounded-[24px] p-7 flex flex-col min-h-[230px] hover:border-ink transition&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-12 h-12 rounded-2xl bg-surface&quot;&gt;&lt;i class=&quot;fa-solid fa-industry&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-auto&quot;&gt;ERP Systems&lt;/h3&gt;
+      &lt;p class=&quot;text-muted mt-2 text-[15px] leading-relaxed&quot;&gt;Production, warehouse stock, procurement, payroll, and the general ledger.&lt;/p&gt;
+    &lt;/a&gt;
+    &lt;a href=&quot;/services&quot; class=&quot;group bg-card border border-line rounded-[24px] p-7 flex flex-col min-h-[230px] hover:border-ink transition&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-12 h-12 rounded-2xl bg-surface&quot;&gt;&lt;i class=&quot;fa-solid fa-cart-shopping&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-auto&quot;&gt;Ecommerce &amp;amp; POS&lt;/h3&gt;
+      &lt;p class=&quot;text-muted mt-2 text-[15px] leading-relaxed&quot;&gt;Online store, counter sales, and warehouse stock synced in real time.&lt;/p&gt;
+    &lt;/a&gt;
+    &lt;a href=&quot;/services&quot; class=&quot;group bg-lime rounded-[24px] p-7 flex flex-col min-h-[230px]&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-12 h-12 rounded-2xl bg-ink text-lime&quot;&gt;&lt;i class=&quot;fa-solid fa-users&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-auto&quot;&gt;CRM &amp;amp; Growth&lt;/h3&gt;
+      &lt;p class=&quot;text-ink/75 mt-2 text-[15px] leading-relaxed&quot;&gt;Lead pipeline, follow-up reminders, proposals, and a client portal.&lt;/p&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 4. Interactive industry product showcase --&gt;
+&lt;section id=&quot;product&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pb-24&quot;&gt;
+  &lt;div class=&quot;max-w-2xl mb-10&quot;&gt;
+    &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-muted&quot;&gt;Inside the platform&lt;/p&gt;
+    &lt;h2 class=&quot;font-display text-4xl md:text-5xl font-semibold tracking-tight mt-4 leading-[1.05]&quot;&gt;See what runs inside your business.&lt;/h2&gt;
+    &lt;p class=&quot;text-muted text-lg mt-5 leading-relaxed&quot;&gt;Choose your industry to preview the modules, live metrics, and built-in AI tools tailored to your daily work.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div id=&quot;industry-tabs&quot; role=&quot;tablist&quot; class=&quot;flex flex-wrap gap-2 mb-6&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;bg-card border border-line rounded-[32px] p-8 lg:p-12 grid gap-10 lg:grid-cols-12&quot;&gt;
+    &lt;div id=&quot;product-info&quot; class=&quot;lg:col-span-5&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;product-preview&quot; class=&quot;lg:col-span-7&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 5. AI feature --&gt;
+&lt;section id=&quot;ai&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pb-24&quot;&gt;
+  &lt;div class=&quot;bg-ink text-white rounded-[32px] p-8 md:p-12 lg:p-14 grid gap-10 lg:grid-cols-12 items-center&quot;&gt;
+    &lt;div class=&quot;lg:col-span-5&quot;&gt;
+      &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-lime&quot;&gt;Practical AI&lt;/p&gt;
+      &lt;h2 class=&quot;font-display text-4xl md:text-5xl font-semibold tracking-tight mt-4 leading-[1.05]&quot;&gt;AI built in from day one.&lt;/h2&gt;
+      &lt;p class=&quot;text-white/70 text-lg mt-5 leading-relaxed&quot;&gt;Your AI runs inside your private workspace, on your own data, and tells your team what needs attention before it becomes a problem.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lg:col-span-7 grid gap-4&quot;&gt;
+      &lt;div class=&quot;bg-lime text-ink rounded-[24px] p-7 md:p-8&quot;&gt;
+        &lt;div class=&quot;flex items-center justify-between&quot;&gt;
+          &lt;span class=&quot;grid place-items-center w-11 h-11 rounded-2xl bg-ink text-lime&quot;&gt;&lt;i class=&quot;fa-solid fa-wand-magic-sparkles&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+          &lt;span class=&quot;text-sm font-medium&quot;&gt;Forecast&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;h3 class=&quot;font-display text-3xl font-semibold mt-6&quot;&gt;Restock Item #482 by Thursday.&lt;/h3&gt;
+        &lt;p class=&quot;mt-3 text-ink/75 leading-relaxed&quot;&gt;An AI insight from your own sales data, delivered before the shortfall happens.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;grid md:grid-cols-2 gap-4&quot;&gt;
+        &lt;div class=&quot;bg-white/5 border border-white/10 rounded-[24px] p-6&quot;&gt;
+          &lt;i class=&quot;fa-solid fa-triangle-exclamation text-lime&quot;&gt;&lt;/i&gt;
+          &lt;p class=&quot;font-semibold mt-4&quot;&gt;Morning rush queues drop&lt;/p&gt;
+          &lt;p class=&quot;text-sm text-white/65 mt-1 leading-relaxed&quot;&gt;Staffing suggestions based on past check-in patterns.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;bg-white/5 border border-white/10 rounded-[24px] p-6&quot;&gt;
+          &lt;i class=&quot;fa-solid fa-file-invoice text-lime&quot;&gt;&lt;/i&gt;
+          &lt;p class=&quot;font-semibold mt-4&quot;&gt;Invoice #8841 flagged&lt;/p&gt;
+          &lt;p class=&quot;text-sm text-white/65 mt-1 leading-relaxed&quot;&gt;Packaging cost up 12% compared with the matched purchase order.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 6. Before vs after + ROI --&gt;
+&lt;section id=&quot;compare&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pb-24&quot;&gt;
+  &lt;div class=&quot;max-w-2xl mb-10&quot;&gt;
+    &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-muted&quot;&gt;Why switch&lt;/p&gt;
+    &lt;h2 class=&quot;font-display text-4xl md:text-5xl font-semibold tracking-tight mt-4 leading-[1.05]&quot;&gt;Stop stitching spreadsheets together.&lt;/h2&gt;
+    &lt;p class=&quot;text-muted text-lg mt-5 leading-relaxed&quot;&gt;See how everyday operations change when your website, workflows, and AI live in one place.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid gap-5 md:grid-cols-2&quot;&gt;
+    &lt;div class=&quot;bg-card border border-line rounded-[28px] p-8 md:p-10&quot;&gt;
+      &lt;span class=&quot;inline-block text-xs font-semibold uppercase tracking-wider text-muted bg-surface rounded-full px-3 py-1.5&quot;&gt;The old way&lt;/span&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-5&quot;&gt;Without ZeroBrighter&lt;/h3&gt;
+      &lt;ul class=&quot;mt-6 space-y-4 text-[15px] text-muted&quot;&gt;
+        &lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-xmark mt-1 text-ink/40&quot;&gt;&lt;/i&gt;Data copied manually between Excel, WhatsApp, and paper registers&lt;/li&gt;
+        &lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-xmark mt-1 text-ink/40&quot;&gt;&lt;/i&gt;Managers wait days for end-of-week sales, stock, or fee reports&lt;/li&gt;
+        &lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-xmark mt-1 text-ink/40&quot;&gt;&lt;/i&gt;Stockouts, double bookings, and missed follow-ups caught too late&lt;/li&gt;
+        &lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-xmark mt-1 text-ink/40&quot;&gt;&lt;/i&gt;Invoices and forms typed by hand line by line&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;bg-lime rounded-[28px] p-8 md:p-10&quot;&gt;
+      &lt;span class=&quot;inline-block text-xs font-semibold uppercase tracking-wider text-ink bg-white/60 rounded-full px-3 py-1.5&quot;&gt;The brighter way&lt;/span&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-5&quot;&gt;With ZeroBrighter + AI&lt;/h3&gt;
+      &lt;ul class=&quot;mt-6 space-y-4 text-[15px] text-ink/85&quot;&gt;
+        &lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1&quot;&gt;&lt;/i&gt;One shared database connecting front desk, warehouse, finance, and web&lt;/li&gt;
+        &lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1&quot;&gt;&lt;/i&gt;Real-time dashboards and instant answers in plain language&lt;/li&gt;
+        &lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1&quot;&gt;&lt;/i&gt;Proactive AI alerts warn your team days before shortages or bottlenecks&lt;/li&gt;
+        &lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1&quot;&gt;&lt;/i&gt;Invoices, receipts, and approvals processed automatically in seconds&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div id=&quot;roi&quot; class=&quot;mt-5 bg-card border border-line rounded-[28px] p-8 md:p-10 grid gap-8 lg:grid-cols-12 items-center&quot;&gt;
+    &lt;div class=&quot;lg:col-span-4&quot;&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold&quot;&gt;Estimate your team's weekly time saved&lt;/h3&gt;
+      &lt;p class=&quot;text-sm text-muted mt-3 leading-relaxed&quot;&gt;Estimate based on automating ~55% of repetitive reporting, data entry, and follow-ups.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lg:col-span-4 space-y-7&quot;&gt;
+      &lt;div&gt;
+        &lt;div class=&quot;flex justify-between text-sm font-medium&quot;&gt;&lt;span&gt;Team members handling admin or reports&lt;/span&gt;&lt;span id=&quot;roi-team-val&quot; class=&quot;font-display text-lg&quot;&gt;12&lt;/span&gt;&lt;/div&gt;
+        &lt;input id=&quot;roi-team&quot; type=&quot;range&quot; min=&quot;3&quot; max=&quot;100&quot; value=&quot;12&quot; class=&quot;w-full mt-3 accent-ink&quot;&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;div class=&quot;flex justify-between text-sm font-medium&quot;&gt;&lt;span&gt;Manual hours per person each week&lt;/span&gt;&lt;span id=&quot;roi-hours-val&quot; class=&quot;font-display text-lg&quot;&gt;8&lt;/span&gt;&lt;/div&gt;
+        &lt;input id=&quot;roi-hours&quot; type=&quot;range&quot; min=&quot;2&quot; max=&quot;20&quot; value=&quot;8&quot; class=&quot;w-full mt-3 accent-ink&quot;&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lg:col-span-4 bg-surface rounded-[24px] p-6&quot;&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;Estimated hours saved every month&lt;/p&gt;
+      &lt;p class=&quot;font-display text-6xl font-semibold tracking-tight mt-2&quot;&gt;~&lt;span id=&quot;roi-output&quot;&gt;211&lt;/span&gt;&lt;span class=&quot;text-2xl ml-1&quot;&gt;h&lt;/span&gt;&lt;/p&gt;
+      &lt;a href=&quot;/contact&quot; class=&quot;mt-5 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4&quot;&gt;Get a custom workflow audit &lt;i class=&quot;fa-solid fa-arrow-right text-xs&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 7. Featured case studies --&gt;
+&lt;section id=&quot;work&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pb-24&quot;&gt;
+  &lt;div class=&quot;flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12&quot;&gt;
+    &lt;div class=&quot;max-w-2xl&quot;&gt;
+      &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-muted&quot;&gt;Selected work&lt;/p&gt;
+      &lt;h2 class=&quot;font-display text-4xl md:text-5xl font-semibold tracking-tight mt-4 leading-[1.05]&quot;&gt;Real businesses running brighter.&lt;/h2&gt;
+      &lt;p class=&quot;text-muted text-lg mt-5 leading-relaxed&quot;&gt;See how organizations replace spreadsheets and disconnected tools with one connected system.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;a href=&quot;/work&quot; class=&quot;inline-flex items-center gap-2 font-semibold whitespace-nowrap&quot;&gt;Explore all case studies &lt;i class=&quot;fa-solid fa-arrow-right text-sm&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid gap-5 md:grid-cols-2 lg:grid-cols-3&quot;&gt;
+    &lt;article class=&quot;bg-card border border-line rounded-[24px] p-7 flex flex-col&quot;&gt;
+      &lt;div class=&quot;flex items-center justify-between text-xs&quot;&gt;&lt;span class=&quot;bg-surface rounded-full px-3 py-1.5 font-semibold&quot;&gt;Hospital Management&lt;/span&gt;&lt;span class=&quot;text-muted&quot;&gt;2026&lt;/span&gt;&lt;/div&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-6 leading-snug&quot;&gt;Crescent Care Multi-Branch Hospital System&lt;/h3&gt;
+      &lt;p class=&quot;text-sm text-muted mt-2&quot;&gt;Crescent Care Medical Center&lt;/p&gt;
+      &lt;p class=&quot;text-[15px] text-muted mt-4 leading-relaxed&quot;&gt;Unified patient registration, doctor scheduling, lab reports, pharmacy stock, and automated billing across three clinics.&lt;/p&gt;
+      &lt;div class=&quot;mt-auto pt-6&quot;&gt;&lt;div class=&quot;rounded-2xl bg-lime p-4 text-sm font-semibold leading-snug&quot;&gt;64% faster patient check-in and zero billing backlog&lt;/div&gt;&lt;/div&gt;
+    &lt;/article&gt;
+    &lt;article class=&quot;bg-card border border-line rounded-[24px] p-7 flex flex-col&quot;&gt;
+      &lt;div class=&quot;flex items-center justify-between text-xs&quot;&gt;&lt;span class=&quot;bg-surface rounded-full px-3 py-1.5 font-semibold&quot;&gt;School Management&lt;/span&gt;&lt;span class=&quot;text-muted&quot;&gt;2026&lt;/span&gt;&lt;/div&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-6 leading-snug&quot;&gt;Beaconfield Unified Campus Portal&lt;/h3&gt;
+      &lt;p class=&quot;text-sm text-muted mt-2&quot;&gt;Beaconfield Academy&lt;/p&gt;
+      &lt;p class=&quot;text-[15px] text-muted mt-4 leading-relaxed&quot;&gt;Digitized admissions, biometric attendance sync, automated fee reminders, report cards, and parent messaging in one platform.&lt;/p&gt;
+      &lt;div class=&quot;mt-auto pt-6&quot;&gt;&lt;div class=&quot;rounded-2xl bg-lime p-4 text-sm font-semibold leading-snug&quot;&gt;18 hours saved per week across admin &amp;amp; teaching staff&lt;/div&gt;&lt;/div&gt;
+    &lt;/article&gt;
+    &lt;article class=&quot;bg-card border border-line rounded-[24px] p-7 flex flex-col&quot;&gt;
+      &lt;div class=&quot;flex items-center justify-between text-xs&quot;&gt;&lt;span class=&quot;bg-surface rounded-full px-3 py-1.5 font-semibold&quot;&gt;ERP &amp;amp; Ecommerce&lt;/span&gt;&lt;span class=&quot;text-muted&quot;&gt;2025&lt;/span&gt;&lt;/div&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-6 leading-snug&quot;&gt;Northline Omnichannel Retail &amp;amp; AI Inventory&lt;/h3&gt;
+      &lt;p class=&quot;text-sm text-muted mt-2&quot;&gt;Northline Retail Group&lt;/p&gt;
+      &lt;p class=&quot;text-[15px] text-muted mt-4 leading-relaxed&quot;&gt;Connected online storefront orders, warehouse stock, supplier reorders, and AI demand forecasting across 12 retail outlets.&lt;/p&gt;
+      &lt;div class=&quot;mt-auto pt-6&quot;&gt;&lt;div class=&quot;rounded-2xl bg-lime p-4 text-sm font-semibold leading-snug&quot;&gt;31% fewer stockouts during peak seasonal demand&lt;/div&gt;&lt;/div&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 8. Metrics --&gt;
+&lt;section id=&quot;metrics&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pb-24&quot;&gt;
+  &lt;div class=&quot;max-w-2xl mb-10&quot;&gt;
+    &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-muted&quot;&gt;By the numbers&lt;/p&gt;
+    &lt;h2 class=&quot;font-display text-4xl md:text-5xl font-semibold tracking-tight mt-4 leading-[1.05]&quot;&gt;Built for reliability, not agency overhead.&lt;/h2&gt;
+    &lt;p class=&quot;text-muted text-lg mt-5 leading-relaxed&quot;&gt;Every system is engineered to launch quickly, run steadily, and stay completely yours.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid gap-5 sm:grid-cols-2 lg:grid-cols-4&quot;&gt;
+    &lt;div class=&quot;bg-lime rounded-[24px] p-7 min-h-[250px] flex flex-col&quot;&gt;
+      &lt;p class=&quot;font-display text-5xl font-semibold tracking-tight&quot;&gt;48+&lt;/p&gt;
+      &lt;p class=&quot;font-semibold mt-auto pt-10&quot;&gt;Systems launched&lt;/p&gt;
+      &lt;p class=&quot;text-sm text-ink/75 mt-2 leading-relaxed&quot;&gt;Websites, ERPs, hospital, school, and commerce platforms in daily production.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;bg-card border border-line rounded-[24px] p-7 min-h-[250px] flex flex-col&quot;&gt;
+      &lt;p class=&quot;font-display text-5xl font-semibold tracking-tight&quot;&gt;99.9%&lt;/p&gt;
+      &lt;p class=&quot;font-semibold mt-auto pt-10&quot;&gt;Platform uptime&lt;/p&gt;
+      &lt;p class=&quot;text-sm text-muted mt-2 leading-relaxed&quot;&gt;Resilient cloud architecture, automated backups, and strict input validation.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;bg-card border border-line rounded-[24px] p-7 min-h-[250px] flex flex-col&quot;&gt;
+      &lt;p class=&quot;font-display text-5xl font-semibold tracking-tight&quot;&gt;14 days&lt;/p&gt;
+      &lt;p class=&quot;font-semibold mt-auto pt-10&quot;&gt;First working build&lt;/p&gt;
+      &lt;p class=&quot;text-sm text-muted mt-2 leading-relaxed&quot;&gt;See a live, testable staging version within two weeks of kickoff.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;bg-ink text-white rounded-[24px] p-7 min-h-[250px] flex flex-col&quot;&gt;
+      &lt;p class=&quot;font-display text-5xl font-semibold tracking-tight text-lime&quot;&gt;100%&lt;/p&gt;
+      &lt;p class=&quot;font-semibold mt-auto pt-10&quot;&gt;Code &amp;amp; data ownership&lt;/p&gt;
+      &lt;p class=&quot;text-sm text-white/70 mt-2 leading-relaxed&quot;&gt;Your repositories, your database, and zero vendor lock-in.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 9. Testimonials --&gt;
+&lt;section id=&quot;testimonials&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pb-24&quot;&gt;
+  &lt;div class=&quot;max-w-2xl mb-10&quot;&gt;
+    &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-muted&quot;&gt;Client stories&lt;/p&gt;
+    &lt;h2 class=&quot;font-display text-4xl md:text-5xl font-semibold tracking-tight mt-4 leading-[1.05]&quot;&gt;What business leaders say after switching.&lt;/h2&gt;
+    &lt;p class=&quot;text-muted text-lg mt-5 leading-relaxed&quot;&gt;Direct feedback from directors, founders, and operations teams using ZeroBrighter every day.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid gap-5 md:grid-cols-3&quot;&gt;
+    &lt;figure class=&quot;bg-card border border-line rounded-[24px] p-7 flex flex-col&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-11 h-11 rounded-full bg-lime&quot;&gt;&lt;i class=&quot;fa-solid fa-quote-left&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;blockquote class=&quot;mt-6 text-[17px] leading-relaxed&quot;&gt;&quot;Before ZeroBrighter, our reception, lab, and billing desks worked on three separate files. Now everything updates in real time, and morning rush queues dropped in the first week.&quot;&lt;/blockquote&gt;
+      &lt;figcaption class=&quot;mt-auto pt-8 flex items-center gap-3&quot;&gt;
+        &lt;img data-avatar=&quot;Bangladeshi woman, 40s, shoulder-length dark hair, glasses; studio photo&quot; src=&quot;https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/gen/f249e21bf532afcd/9032c5fff5c8acf174fc11e0a9e92b5d-19b9c864.jpg&quot; alt=&quot;Dr. Farhana Kabir&quot; class=&quot;w-11 h-11 rounded-full object-cover&quot;&gt;
+        &lt;div&gt;&lt;p class=&quot;font-semibold text-sm&quot;&gt;Dr. Farhana Kabir&lt;/p&gt;&lt;p class=&quot;text-xs text-muted&quot;&gt;Operations Director, Crescent Care Medical&lt;/p&gt;&lt;/div&gt;
+      &lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;figure class=&quot;bg-card border border-line rounded-[24px] p-7 flex flex-col&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-11 h-11 rounded-full bg-lime&quot;&gt;&lt;i class=&quot;fa-solid fa-quote-left&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;blockquote class=&quot;mt-6 text-[17px] leading-relaxed&quot;&gt;&quot;Parents get attendance alerts and fee receipts automatically, and our teachers spend Friday afternoons preparing classes instead of compiling Excel sheets.&quot;&lt;/blockquote&gt;
+      &lt;figcaption class=&quot;mt-auto pt-8 flex items-center gap-3&quot;&gt;
+        &lt;img data-avatar=&quot;Bangladeshi man, 50s, short grey hair, trimmed beard; studio photo&quot; src=&quot;https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/gen/f249e21bf532afcd/9ca7312b2e5c749b7f32a5d1915204a5-ca9ae652.jpg&quot; alt=&quot;Mahmudul Hasan&quot; class=&quot;w-11 h-11 rounded-full object-cover&quot;&gt;
+        &lt;div&gt;&lt;p class=&quot;font-semibold text-sm&quot;&gt;Mahmudul Hasan&lt;/p&gt;&lt;p class=&quot;text-xs text-muted&quot;&gt;Principal, Beaconfield Academy&lt;/p&gt;&lt;/div&gt;
+      &lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;figure class=&quot;bg-card border border-line rounded-[24px] p-7 flex flex-col&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-11 h-11 rounded-full bg-lime&quot;&gt;&lt;i class=&quot;fa-solid fa-quote-left&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;blockquote class=&quot;mt-6 text-[17px] leading-relaxed&quot;&gt;&quot;The built-in AI restock alerts caught two fast-selling items before our busiest month. It feels like having an operations analyst watching our inventory 24/7.&quot;&lt;/blockquote&gt;
+      &lt;figcaption class=&quot;mt-auto pt-8 flex items-center gap-3&quot;&gt;
+        &lt;img data-avatar=&quot;French woman, 30s, blonde bob, smiling; studio photo&quot; src=&quot;https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/gen/f249e21bf532afcd/9e8e8b2e85dacd5060278940548d3011-84b99949.jpg&quot; alt=&quot;Claire Moreau&quot; class=&quot;w-11 h-11 rounded-full object-cover&quot;&gt;
+        &lt;div&gt;&lt;p class=&quot;font-semibold text-sm&quot;&gt;Claire Moreau&lt;/p&gt;&lt;p class=&quot;text-xs text-muted&quot;&gt;Head of Retail Operations, Northline Group&lt;/p&gt;&lt;/div&gt;
+      &lt;/figcaption&gt;
+    &lt;/figure&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 10. Industries + process --&gt;
+&lt;section id=&quot;industries&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pb-24&quot;&gt;
+  &lt;div class=&quot;grid gap-5 lg:grid-cols-12&quot;&gt;
+    &lt;div class=&quot;lg:col-span-5 bg-card border border-line rounded-[28px] p-8 md:p-10&quot;&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold&quot;&gt;Built for your industry&lt;/h3&gt;
+      &lt;ul class=&quot;mt-6 divide-y divide-line&quot;&gt;
+        &lt;li&gt;&lt;a href=&quot;/services&quot; class=&quot;flex items-center justify-between py-4 font-medium hover:text-muted&quot;&gt;&lt;span class=&quot;flex items-center gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-hospital w-5 text-muted&quot;&gt;&lt;/i&gt;Healthcare&lt;/span&gt;&lt;i class=&quot;fa-solid fa-arrow-right text-xs text-muted&quot;&gt;&lt;/i&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/services&quot; class=&quot;flex items-center justify-between py-4 font-medium hover:text-muted&quot;&gt;&lt;span class=&quot;flex items-center gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-graduation-cap w-5 text-muted&quot;&gt;&lt;/i&gt;Education&lt;/span&gt;&lt;i class=&quot;fa-solid fa-arrow-right text-xs text-muted&quot;&gt;&lt;/i&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/services&quot; class=&quot;flex items-center justify-between py-4 font-medium hover:text-muted&quot;&gt;&lt;span class=&quot;flex items-center gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-cart-shopping w-5 text-muted&quot;&gt;&lt;/i&gt;Retail &amp;amp; Ecommerce&lt;/span&gt;&lt;i class=&quot;fa-solid fa-arrow-right text-xs text-muted&quot;&gt;&lt;/i&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/services&quot; class=&quot;flex items-center justify-between py-4 font-medium hover:text-muted&quot;&gt;&lt;span class=&quot;flex items-center gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-industry w-5 text-muted&quot;&gt;&lt;/i&gt;Manufacturing&lt;/span&gt;&lt;i class=&quot;fa-solid fa-arrow-right text-xs text-muted&quot;&gt;&lt;/i&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lg:col-span-7 bg-card border border-line rounded-[28px] p-8 md:p-10&quot;&gt;
+      &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-muted&quot;&gt;How we work&lt;/p&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-3&quot;&gt;From first call to daily use.&lt;/h3&gt;
+      &lt;div class=&quot;mt-8 grid sm:grid-cols-2 gap-4&quot;&gt;
+        &lt;div class=&quot;rounded-2xl bg-surface p-6&quot;&gt;&lt;span class=&quot;font-display text-sm font-semibold text-muted&quot;&gt;01&lt;/span&gt;&lt;p class=&quot;font-semibold text-lg mt-3&quot;&gt;Discover&lt;/p&gt;&lt;p class=&quot;text-sm text-muted mt-2 leading-relaxed&quot;&gt;We map your workflow and data in a free 20-minute walkthrough.&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;rounded-2xl bg-surface p-6&quot;&gt;&lt;span class=&quot;font-display text-sm font-semibold text-muted&quot;&gt;02&lt;/span&gt;&lt;p class=&quot;font-semibold text-lg mt-3&quot;&gt;Build&lt;/p&gt;&lt;p class=&quot;text-sm text-muted mt-2 leading-relaxed&quot;&gt;A working staging version arrives within 14 days.&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;rounded-2xl bg-surface p-6&quot;&gt;&lt;span class=&quot;font-display text-sm font-semibold text-muted&quot;&gt;03&lt;/span&gt;&lt;p class=&quot;font-semibold text-lg mt-3&quot;&gt;Launch&lt;/p&gt;&lt;p class=&quot;text-sm text-muted mt-2 leading-relaxed&quot;&gt;Data migration from Excel, hands-on training, and go-live in 4 to 8 weeks.&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;rounded-2xl bg-lime p-6&quot;&gt;&lt;span class=&quot;font-display text-sm font-semibold text-ink/70&quot;&gt;04&lt;/span&gt;&lt;p class=&quot;font-semibold text-lg mt-3&quot;&gt;Grow&lt;/p&gt;&lt;p class=&quot;text-sm text-ink/75 mt-2 leading-relaxed&quot;&gt;Add modules and AI improvements whenever your team is ready.&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 11. Security --&gt;
+&lt;section id=&quot;security&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pb-24&quot;&gt;
+  &lt;div class=&quot;max-w-2xl mb-10&quot;&gt;
+    &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-muted&quot;&gt;Trust &amp;amp; control&lt;/p&gt;
+    &lt;h2 class=&quot;font-display text-4xl md:text-5xl font-semibold tracking-tight mt-4 leading-[1.05]&quot;&gt;Enterprise-grade security. Total ownership.&lt;/h2&gt;
+    &lt;p class=&quot;text-muted text-lg mt-5 leading-relaxed&quot;&gt;Built for sensitive medical, academic, and financial records, with zero vendor lock-in.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid gap-5 md:grid-cols-2 lg:grid-cols-4&quot;&gt;
+    &lt;div class=&quot;bg-card border border-line rounded-[24px] p-7&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-12 h-12 rounded-2xl bg-ink text-lime&quot;&gt;&lt;i class=&quot;fa-solid fa-user-shield&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;h3 class=&quot;font-semibold text-lg mt-6&quot;&gt;Role-Based Access Control&lt;/h3&gt;
+      &lt;p class=&quot;text-sm text-muted mt-2 leading-relaxed&quot;&gt;Every doctor, teacher, cashier, and manager sees only the screens and records their role permits.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;bg-card border border-line rounded-[24px] p-7&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-12 h-12 rounded-2xl bg-ink text-lime&quot;&gt;&lt;i class=&quot;fa-solid fa-cloud&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;h3 class=&quot;font-semibold text-lg mt-6&quot;&gt;Cloud or On-Premise Hosting&lt;/h3&gt;
+      &lt;p class=&quot;text-sm text-muted mt-2 leading-relaxed&quot;&gt;Deploy on fast global cloud infrastructure or inside your organization's own private servers.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;bg-card border border-line rounded-[24px] p-7&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-12 h-12 rounded-2xl bg-ink text-lime&quot;&gt;&lt;i class=&quot;fa-solid fa-database&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;h3 class=&quot;font-semibold text-lg mt-6&quot;&gt;Automated Backups &amp;amp; Audit Trails&lt;/h3&gt;
+      &lt;p class=&quot;text-sm text-muted mt-2 leading-relaxed&quot;&gt;Scheduled daily backups, encrypted connections, and complete activity logs for every critical edit.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;bg-lime rounded-[24px] p-7&quot;&gt;
+      &lt;span class=&quot;grid place-items-center w-12 h-12 rounded-2xl bg-ink text-lime&quot;&gt;&lt;i class=&quot;fa-solid fa-key&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;h3 class=&quot;font-semibold text-lg mt-6&quot;&gt;100% Code &amp;amp; Data Ownership&lt;/h3&gt;
+      &lt;p class=&quot;text-sm text-ink/75 mt-2 leading-relaxed&quot;&gt;Export your data anytime in standard formats and hold full rights to your source code and database.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 12. Integrations --&gt;
+&lt;section id=&quot;integrations&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pb-24&quot;&gt;
+  &lt;div class=&quot;grid gap-10 lg:grid-cols-12&quot;&gt;
+    &lt;div class=&quot;lg:col-span-4&quot;&gt;
+      &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-muted&quot;&gt;Connected ecosystem&lt;/p&gt;
+      &lt;h2 class=&quot;font-display text-3xl md:text-4xl font-semibold tracking-tight mt-4 leading-[1.1]&quot;&gt;Works alongside the tools you already use.&lt;/h2&gt;
+      &lt;p class=&quot;text-muted mt-5 leading-relaxed&quot;&gt;Plug in payment gateways, messaging channels, spreadsheets, and existing APIs smoothly.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lg:col-span-8 grid sm:grid-cols-2 gap-4&quot;&gt;
+      &lt;div class=&quot;bg-card border border-line rounded-[24px] p-6 flex gap-4&quot;&gt;&lt;span class=&quot;grid place-items-center w-11 h-11 shrink-0 rounded-2xl bg-surface&quot;&gt;&lt;i class=&quot;fa-solid fa-credit-card&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;div&gt;&lt;h3 class=&quot;font-semibold&quot;&gt;Payments &amp;amp; Billing&lt;/h3&gt;&lt;p class=&quot;text-sm text-muted mt-1.5 leading-relaxed&quot;&gt;Online checkout, card and mobile-wallet gateways, automated receipts, and invoice tracking.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;bg-card border border-line rounded-[24px] p-6 flex gap-4&quot;&gt;&lt;span class=&quot;grid place-items-center w-11 h-11 shrink-0 rounded-2xl bg-surface&quot;&gt;&lt;i class=&quot;fa-solid fa-comment-sms&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;div&gt;&lt;h3 class=&quot;font-semibold&quot;&gt;SMS, Email &amp;amp; WhatsApp Alerts&lt;/h3&gt;&lt;p class=&quot;text-sm text-muted mt-1.5 leading-relaxed&quot;&gt;Appointment reminders, order updates, OTP verification, and fee notices.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;bg-card border border-line rounded-[24px] p-6 flex gap-4&quot;&gt;&lt;span class=&quot;grid place-items-center w-11 h-11 shrink-0 rounded-2xl bg-surface&quot;&gt;&lt;i class=&quot;fa-solid fa-file-excel&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;div&gt;&lt;h3 class=&quot;font-semibold&quot;&gt;Excel, CSV &amp;amp; Accounting Sync&lt;/h3&gt;&lt;p class=&quot;text-sm text-muted mt-1.5 leading-relaxed&quot;&gt;One-click imports from legacy spreadsheets and clean exports for your accounting team.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;bg-card border border-line rounded-[24px] p-6 flex gap-4&quot;&gt;&lt;span class=&quot;grid place-items-center w-11 h-11 shrink-0 rounded-2xl bg-surface&quot;&gt;&lt;i class=&quot;fa-solid fa-plug&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;div&gt;&lt;h3 class=&quot;font-semibold&quot;&gt;Custom REST APIs &amp;amp; Webhooks&lt;/h3&gt;&lt;p class=&quot;text-sm text-muted mt-1.5 leading-relaxed&quot;&gt;Connect biometric attendance devices, barcode scanners, ERP connectors, or existing PostgreSQL databases.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 13. Pricing snapshot --&gt;
+&lt;section id=&quot;pricing&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pb-24&quot;&gt;
+  &lt;div class=&quot;flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12&quot;&gt;
+    &lt;div class=&quot;max-w-2xl&quot;&gt;
+      &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-muted&quot;&gt;Engagement models&lt;/p&gt;
+      &lt;h2 class=&quot;font-display text-4xl md:text-5xl font-semibold tracking-tight mt-4 leading-[1.05]&quot;&gt;Flexible ways to get started.&lt;/h2&gt;
+      &lt;p class=&quot;text-muted text-lg mt-5 leading-relaxed&quot;&gt;Launch fast with a focused website or product module, or build a custom end-to-end platform.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;a href=&quot;/pricing&quot; class=&quot;inline-flex items-center gap-2 font-semibold whitespace-nowrap&quot;&gt;Compare full plans &lt;i class=&quot;fa-solid fa-arrow-right text-sm&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid gap-5 md:grid-cols-3&quot;&gt;
+    &lt;div class=&quot;bg-card border border-line rounded-[28px] p-8 flex flex-col&quot;&gt;
+      &lt;p class=&quot;text-xs font-semibold uppercase tracking-wider text-muted&quot;&gt;Starting in 2 weeks&lt;/p&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-3&quot;&gt;Launch &amp;amp; Website&lt;/h3&gt;
+      &lt;p class=&quot;text-muted mt-3 leading-relaxed text-[15px]&quot;&gt;Modern, multilingual business website or focused AI workflow module ready to convert customers.&lt;/p&gt;
+      &lt;ul class=&quot;mt-6 space-y-3 text-sm&quot;&gt;&lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1&quot;&gt;&lt;/i&gt;Custom responsive UI&lt;/li&gt;&lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1&quot;&gt;&lt;/i&gt;CMS &amp;amp; lead capture&lt;/li&gt;&lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1&quot;&gt;&lt;/i&gt;Multi-language &amp;amp; dark mode&lt;/li&gt;&lt;/ul&gt;
+      &lt;a href=&quot;/contact&quot; class=&quot;mt-auto pt-8&quot;&gt;&lt;span class=&quot;flex items-center justify-center h-12 rounded-full border border-line font-semibold hover:border-ink&quot;&gt;Book a demo&lt;/span&gt;&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;bg-ink text-white rounded-[28px] p-8 flex flex-col relative&quot;&gt;
+      &lt;span class=&quot;absolute -top-3 right-8 bg-lime text-ink text-xs font-semibold rounded-full px-3 py-1&quot;&gt;Most popular&lt;/span&gt;
+      &lt;p class=&quot;text-xs font-semibold uppercase tracking-wider text-white/60&quot;&gt;4 to 6 weeks&lt;/p&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-3&quot;&gt;Industry System + AI&lt;/h3&gt;
+      &lt;p class=&quot;text-white/70 mt-3 leading-relaxed text-[15px]&quot;&gt;Full Hospital, School, ERP, Ecommerce, or CRM platform configured for your team with built-in AI.&lt;/p&gt;
+      &lt;ul class=&quot;mt-6 space-y-3 text-sm&quot;&gt;&lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1 text-lime&quot;&gt;&lt;/i&gt;Custom admin &amp;amp; role access&lt;/li&gt;&lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1 text-lime&quot;&gt;&lt;/i&gt;Data migration from Excel&lt;/li&gt;&lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1 text-lime&quot;&gt;&lt;/i&gt;Built-in AI assistant &amp;amp; alerts&lt;/li&gt;&lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1 text-lime&quot;&gt;&lt;/i&gt;Team training &amp;amp; handover&lt;/li&gt;&lt;/ul&gt;
+      &lt;a href=&quot;/contact&quot; class=&quot;mt-auto pt-8&quot;&gt;&lt;span class=&quot;flex items-center justify-center h-12 rounded-full bg-lime text-ink font-semibold&quot;&gt;Request a proposal&lt;/span&gt;&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;bg-card border border-line rounded-[28px] p-8 flex flex-col&quot;&gt;
+      &lt;p class=&quot;text-xs font-semibold uppercase tracking-wider text-muted&quot;&gt;Monthly retainer&lt;/p&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-3&quot;&gt;Dedicated Growth Partner&lt;/h3&gt;
+      &lt;p class=&quot;text-muted mt-3 leading-relaxed text-[15px]&quot;&gt;Ongoing engineering, new module rollouts, AI tuning, and priority SLA support as you scale.&lt;/p&gt;
+      &lt;ul class=&quot;mt-6 space-y-3 text-sm&quot;&gt;&lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1&quot;&gt;&lt;/i&gt;Monthly feature sprints&lt;/li&gt;&lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1&quot;&gt;&lt;/i&gt;Performance &amp;amp; security audits&lt;/li&gt;&lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-check mt-1&quot;&gt;&lt;/i&gt;Priority support channel&lt;/li&gt;&lt;/ul&gt;
+      &lt;a href=&quot;/contact&quot; class=&quot;mt-auto pt-8&quot;&gt;&lt;span class=&quot;flex items-center justify-center h-12 rounded-full border border-line font-semibold hover:border-ink&quot;&gt;Talk to our team&lt;/span&gt;&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;mt-6 text-center md:text-right&quot;&gt;
+    &lt;a href=&quot;/pricing&quot; class=&quot;text-sm font-semibold underline underline-offset-4&quot;&gt;View full pricing &amp;amp; deliverables&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 14. Global globe panel --&gt;
+&lt;section id=&quot;global&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pb-24&quot;&gt;
+  &lt;div class=&quot;relative overflow-hidden rounded-[32px] bg-ink text-white p-10 md:p-16 grid gap-10 md:grid-cols-2 items-center&quot;&gt;
+    &lt;div class=&quot;relative z-10&quot;&gt;
+      &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-lime&quot;&gt;Deploy anywhere&lt;/p&gt;
+      &lt;h2 class=&quot;font-display text-4xl md:text-5xl font-semibold tracking-tight mt-4 leading-[1.05]&quot;&gt;Systems that work wherever your business does.&lt;/h2&gt;
+      &lt;p class=&quot;text-white/70 text-lg mt-5 leading-relaxed max-w-md&quot;&gt;Run on fast global cloud infrastructure, or inside your organization's own private servers.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;relative z-10 flex justify-center md:justify-end&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 400 400&quot; class=&quot;w-64 h-64 md:w-96 md:h-96&quot; fill=&quot;none&quot; stroke=&quot;#C4F434&quot; stroke-opacity=&quot;0.35&quot; stroke-width=&quot;1.2&quot;&gt;
+        &lt;circle cx=&quot;200&quot; cy=&quot;200&quot; r=&quot;150&quot;/&gt;
+        &lt;ellipse cx=&quot;200&quot; cy=&quot;200&quot; rx=&quot;150&quot; ry=&quot;60&quot;/&gt;
+        &lt;ellipse cx=&quot;200&quot; cy=&quot;200&quot; rx=&quot;150&quot; ry=&quot;115&quot;/&gt;
+        &lt;ellipse cx=&quot;200&quot; cy=&quot;200&quot; rx=&quot;60&quot; ry=&quot;150&quot;/&gt;
+        &lt;ellipse cx=&quot;200&quot; cy=&quot;200&quot; rx=&quot;115&quot; ry=&quot;150&quot;/&gt;
+        &lt;line x1=&quot;50&quot; y1=&quot;200&quot; x2=&quot;350&quot; y2=&quot;200&quot;/&gt;
+        &lt;line x1=&quot;200&quot; y1=&quot;50&quot; x2=&quot;200&quot; y2=&quot;350&quot;/&gt;
+        &lt;circle cx=&quot;262&quot; cy=&quot;150&quot; r=&quot;6&quot; fill=&quot;#C4F434&quot; stroke=&quot;none&quot; fill-opacity=&quot;1&quot;/&gt;
+        &lt;circle cx=&quot;150&quot; cy=&quot;235&quot; r=&quot;5&quot; fill=&quot;#C4F434&quot; stroke=&quot;none&quot; fill-opacity=&quot;1&quot;/&gt;
+        &lt;circle cx=&quot;225&quot; cy=&quot;275&quot; r=&quot;4&quot; fill=&quot;#C4F434&quot; stroke=&quot;none&quot; fill-opacity=&quot;1&quot;/&gt;
+        &lt;circle cx=&quot;300&quot; cy=&quot;245&quot; r=&quot;4&quot; fill=&quot;#C4F434&quot; stroke=&quot;none&quot; fill-opacity=&quot;1&quot;/&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-lime/10 blur-3xl&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 15. FAQ --&gt;
+&lt;section id=&quot;faq&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pb-24&quot;&gt;
+  &lt;div class=&quot;grid gap-10 lg:grid-cols-12&quot;&gt;
+    &lt;div class=&quot;lg:col-span-5 lg:sticky lg:top-28 lg:self-start&quot;&gt;
+      &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-muted&quot;&gt;Common questions&lt;/p&gt;
+      &lt;h2 class=&quot;font-display text-4xl md:text-5xl font-semibold tracking-tight mt-4 leading-[1.05]&quot;&gt;Straight answers before we start.&lt;/h2&gt;
+      &lt;p class=&quot;text-muted text-lg mt-5 leading-relaxed&quot;&gt;Everything business owners usually ask about timelines, AI data privacy, customization, and support.&lt;/p&gt;
+      &lt;a href=&quot;/contact&quot; class=&quot;mt-8 inline-flex items-center gap-2 font-semibold underline underline-offset-4&quot;&gt;Need a custom answer? Talk to us &lt;i class=&quot;fa-solid fa-arrow-right text-xs&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lg:col-span-7 space-y-3&quot;&gt;
+      &lt;details class=&quot;group bg-card border border-line rounded-[20px] p-6&quot; open&gt;
+        &lt;summary class=&quot;flex items-start justify-between gap-6 cursor-pointer list-none [&amp;::-webkit-details-marker]:hidden&quot;&gt;&lt;span class=&quot;font-semibold text-[17px]&quot;&gt;How fast can we launch a website or industry system?&lt;/span&gt;&lt;span class=&quot;shrink-0 grid place-items-center w-8 h-8 rounded-full bg-surface transition group-open:rotate-45&quot;&gt;&lt;i class=&quot;fa-solid fa-plus text-sm&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/summary&gt;
+        &lt;p class=&quot;mt-4 text-muted leading-relaxed&quot;&gt;Business websites typically go live in 2 to 3 weeks. Custom ERP, hospital, school, or ecommerce systems deliver a working staging version within 14 days, followed by full rollout in 4 to 8 weeks depending on modules and data migration.&lt;/p&gt;
+      &lt;/details&gt;
+      &lt;details class=&quot;group bg-card border border-line rounded-[20px] p-6&quot;&gt;
+        &lt;summary class=&quot;flex items-start justify-between gap-6 cursor-pointer list-none [&amp;::-webkit-details-marker]:hidden&quot;&gt;&lt;span class=&quot;font-semibold text-[17px]&quot;&gt;Can we start with one system and add more modules later?&lt;/span&gt;&lt;span class=&quot;shrink-0 grid place-items-center w-8 h-8 rounded-full bg-surface transition group-open:rotate-45&quot;&gt;&lt;i class=&quot;fa-solid fa-plus text-sm&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/summary&gt;
+        &lt;p class=&quot;mt-4 text-muted leading-relaxed&quot;&gt;Yes. Everything is built modularly. You can start with a business website, CRM, or billing module today and connect full inventory, HR, or AI workflows later without rebuilding from scratch.&lt;/p&gt;
+      &lt;/details&gt;
+      &lt;details class=&quot;group bg-card border border-line rounded-[20px] p-6&quot;&gt;
+        &lt;summary class=&quot;flex items-start justify-between gap-6 cursor-pointer list-none [&amp;::-webkit-details-marker]:hidden&quot;&gt;&lt;span class=&quot;font-semibold text-[17px]&quot;&gt;Is our business, patient, or student data safe with AI features?&lt;/span&gt;&lt;span class=&quot;shrink-0 grid place-items-center w-8 h-8 rounded-full bg-surface transition group-open:rotate-45&quot;&gt;&lt;i class=&quot;fa-solid fa-plus text-sm&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/summary&gt;
+        &lt;p class=&quot;mt-4 text-muted leading-relaxed&quot;&gt;Yes. Your data stays isolated inside your own dedicated database with role-based permissions. AI features run strictly within your private workspace to generate insights for your authorized team. Your data is never shared with other companies.&lt;/p&gt;
+      &lt;/details&gt;
+      &lt;details class=&quot;group bg-card border border-line rounded-[20px] p-6&quot;&gt;
+        &lt;summary class=&quot;flex items-start justify-between gap-6 cursor-pointer list-none [&amp;::-webkit-details-marker]:hidden&quot;&gt;&lt;span class=&quot;font-semibold text-[17px]&quot;&gt;Do we own the source code and database?&lt;/span&gt;&lt;span class=&quot;shrink-0 grid place-items-center w-8 h-8 rounded-full bg-surface transition group-open:rotate-45&quot;&gt;&lt;i class=&quot;fa-solid fa-plus text-sm&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/summary&gt;
+        &lt;p class=&quot;mt-4 text-muted leading-relaxed&quot;&gt;100%. All source code repositories, database schemas, media assets, and deployment setups belong to your organization, with zero proprietary lock-in.&lt;/p&gt;
+      &lt;/details&gt;
+      &lt;details class=&quot;group bg-card border border-line rounded-[20px] p-6&quot;&gt;
+        &lt;summary class=&quot;flex items-start justify-between gap-6 cursor-pointer list-none [&amp;::-webkit-details-marker]:hidden&quot;&gt;&lt;span class=&quot;font-semibold text-[17px]&quot;&gt;Can you migrate data from our old Excel sheets or legacy software?&lt;/span&gt;&lt;span class=&quot;shrink-0 grid place-items-center w-8 h-8 rounded-full bg-surface transition group-open:rotate-45&quot;&gt;&lt;i class=&quot;fa-solid fa-plus text-sm&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/summary&gt;
+        &lt;p class=&quot;mt-4 text-muted leading-relaxed&quot;&gt;Yes. During the Discover and Build phases, our team cleans and imports your existing customer records, product catalogs, student rosters, or patient histories so your team starts with accurate records.&lt;/p&gt;
+      &lt;/details&gt;
+      &lt;details class=&quot;group bg-card border border-line rounded-[20px] p-6&quot;&gt;
+        &lt;summary class=&quot;flex items-start justify-between gap-6 cursor-pointer list-none [&amp;::-webkit-details-marker]:hidden&quot;&gt;&lt;span class=&quot;font-semibold text-[17px]&quot;&gt;What happens after launch? Do you train our staff and handle updates?&lt;/span&gt;&lt;span class=&quot;shrink-0 grid place-items-center w-8 h-8 rounded-full bg-surface transition group-open:rotate-45&quot;&gt;&lt;i class=&quot;fa-solid fa-plus text-sm&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/summary&gt;
+        &lt;p class=&quot;mt-4 text-muted leading-relaxed&quot;&gt;Every launch includes hands-on team training, user guides, and warranty support. After launch, you can choose a flexible monthly support plan for continuous AI improvements, new features, and priority maintenance.&lt;/p&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 16. CTA banner --&gt;
+&lt;section id=&quot;cta&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pb-10&quot;&gt;
+  &lt;div class=&quot;bg-lime rounded-[32px] p-8 md:p-14 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10&quot;&gt;
+    &lt;div class=&quot;max-w-xl&quot;&gt;
+      &lt;h2 class=&quot;font-display text-4xl md:text-5xl font-semibold tracking-tight leading-[1.05]&quot;&gt;Ready to work brighter?&lt;/h2&gt;
+      &lt;p class=&quot;text-ink/80 text-lg mt-5 leading-relaxed&quot;&gt;Book a free 20-minute walkthrough. We'll map your workflow and show a live product demo tailored to your industry.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;flex flex-col gap-4&quot;&gt;
+      &lt;div class=&quot;flex flex-wrap gap-3&quot;&gt;
+        &lt;a href=&quot;#demo&quot; data-open-demo class=&quot;inline-flex items-center gap-2 h-12 px-7 rounded-full bg-ink text-white font-semibold whitespace-nowrap shrink-0&quot;&gt;Book a free demo &lt;i class=&quot;fa-solid fa-arrow-right text-sm&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+        &lt;a href=&quot;mailto:team@zerobrighter.com&quot; class=&quot;inline-flex items-center h-12 px-7 rounded-full border border-ink font-semibold whitespace-nowrap shrink-0&quot;&gt;Email our team&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;p class=&quot;text-sm text-ink/70&quot;&gt;No obligation · Response within 1 business day · Remote or onsite walkthrough&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;/main&gt;
+
+&lt;!-- Footer --&gt;
+&lt;footer id=&quot;footer&quot; class=&quot;mx-auto max-w-7xl px-6 lg:px-8 pt-16 pb-10&quot;&gt;
+  &lt;div class=&quot;grid gap-10 md:grid-cols-12 border-t border-line pt-12&quot;&gt;
+    &lt;div class=&quot;md:col-span-4&quot;&gt;
+      &lt;a href=&quot;/&quot; class=&quot;flex items-center gap-2.5 font-display text-lg font-semibold&quot;&gt;
+        &lt;span class=&quot;grid place-items-center w-9 h-9 rounded-full bg-ink text-lime text-sm font-bold&quot;&gt;Z&lt;/span&gt;ZeroBrighter
+      &lt;/a&gt;
+      &lt;p class=&quot;text-muted text-sm mt-4 leading-relaxed max-w-xs&quot;&gt;Websites and industry-specific business software with practical AI built in from day one.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;md:col-span-2&quot;&gt;
+      &lt;p class=&quot;font-semibold text-sm&quot;&gt;Services&lt;/p&gt;
+      &lt;ul class=&quot;mt-4 space-y-3 text-sm text-muted&quot;&gt;
+        &lt;li&gt;&lt;a href=&quot;/services&quot; class=&quot;hover:text-ink&quot;&gt;Business Websites&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/services&quot; class=&quot;hover:text-ink&quot;&gt;Hospital Management&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/services&quot; class=&quot;hover:text-ink&quot;&gt;School Management&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/services&quot; class=&quot;hover:text-ink&quot;&gt;ERP Systems&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;md:col-span-2&quot;&gt;
+      &lt;p class=&quot;font-semibold text-sm&quot;&gt;Industries&lt;/p&gt;
+      &lt;ul class=&quot;mt-4 space-y-3 text-sm text-muted&quot;&gt;
+        &lt;li&gt;&lt;a href=&quot;#industries&quot; class=&quot;hover:text-ink&quot;&gt;Healthcare&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#industries&quot; class=&quot;hover:text-ink&quot;&gt;Education&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#industries&quot; class=&quot;hover:text-ink&quot;&gt;Retail &amp;amp; Ecommerce&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#industries&quot; class=&quot;hover:text-ink&quot;&gt;Manufacturing&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;md:col-span-2&quot;&gt;
+      &lt;p class=&quot;font-semibold text-sm&quot;&gt;Company&lt;/p&gt;
+      &lt;ul class=&quot;mt-4 space-y-3 text-sm text-muted&quot;&gt;
+        &lt;li&gt;&lt;a href=&quot;/about&quot; class=&quot;hover:text-ink&quot;&gt;About Us&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/work&quot; class=&quot;hover:text-ink&quot;&gt;Case Studies&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/pricing&quot; class=&quot;hover:text-ink&quot;&gt;Pricing&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/contact&quot; class=&quot;hover:text-ink&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;md:col-span-2&quot;&gt;
+      &lt;p class=&quot;font-semibold text-sm&quot;&gt;Get started&lt;/p&gt;
+      &lt;a href=&quot;/contact&quot; class=&quot;mt-4 inline-flex items-center h-10 px-5 rounded-full bg-ink text-white text-sm font-semibold whitespace-nowrap&quot;&gt;Book a demo&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;mt-12 flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted&quot;&gt;
+    &lt;p&gt;© 2026 ZeroBrighter. All rights reserved.&lt;/p&gt;
+    &lt;p&gt;You own your code, your data, and your database.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;
+
+&lt;!-- Quick demo modal --&gt;
+&lt;div id=&quot;demo&quot; class=&quot;hidden fixed inset-0 z-50 items-center justify-center bg-ink/50 p-4&quot;&gt;
+  &lt;div id=&quot;demo-modal&quot; class=&quot;w-full max-w-lg bg-card rounded-[28px] p-7 md:p-9 relative&quot;&gt;
+    &lt;button type=&quot;button&quot; data-close-demo aria-label=&quot;Close&quot; class=&quot;absolute top-5 right-5 grid place-items-center w-9 h-9 rounded-full bg-surface&quot;&gt;&lt;i class=&quot;fa-solid fa-xmark&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;form id=&quot;demo-form&quot; class=&quot;space-y-5&quot;&gt;
+      &lt;div&gt;
+        &lt;h3 class=&quot;font-display text-2xl font-semibold&quot;&gt;Book your free 20-minute demo&lt;/h3&gt;
+        &lt;p class=&quot;text-sm text-muted mt-2&quot;&gt;Tell us what you want to simplify, and we'll prepare a tailored live walkthrough.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;label class=&quot;block text-sm font-medium&quot;&gt;Your name
+        &lt;input type=&quot;text&quot; placeholder=&quot;e.g., Sarah Ahmed&quot; class=&quot;mt-2 w-full h-11 px-4 rounded-xl border border-line bg-surface text-sm font-normal focus:outline-none focus:border-ink&quot;&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;block text-sm font-medium&quot;&gt;Work email or phone
+        &lt;input type=&quot;text&quot; placeholder=&quot;you@company.com or +880...&quot; class=&quot;mt-2 w-full h-11 px-4 rounded-xl border border-line bg-surface text-sm font-normal focus:outline-none focus:border-ink&quot;&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;block text-sm font-medium&quot;&gt;Industry / System needed
+        &lt;select class=&quot;mt-2 w-full h-11 px-4 rounded-xl border border-line bg-surface text-sm font-normal focus:outline-none focus:border-ink&quot;&gt;
+          &lt;option&gt;Business Website&lt;/option&gt;&lt;option&gt;ERP System&lt;/option&gt;&lt;option&gt;Hospital Management&lt;/option&gt;&lt;option&gt;School Management&lt;/option&gt;&lt;option&gt;Ecommerce Platform&lt;/option&gt;&lt;option&gt;CRM Software&lt;/option&gt;&lt;option&gt;Custom AI Software&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;block text-sm font-medium&quot;&gt;What would you like to improve? &lt;span class=&quot;text-muted font-normal&quot;&gt;(optional)&lt;/span&gt;
+        &lt;textarea rows=&quot;3&quot; placeholder=&quot;e.g., Manual billing and stock tracking across 3 branches&quot; class=&quot;mt-2 w-full px-4 py-3 rounded-xl border border-line bg-surface text-sm font-normal focus:outline-none focus:border-ink&quot;&gt;&lt;/textarea&gt;
+      &lt;/label&gt;
+      &lt;button type=&quot;submit&quot; class=&quot;w-full h-12 rounded-full bg-ink text-white font-semibold&quot;&gt;Request live demo&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;div id=&quot;demo-success&quot; class=&quot;hidden text-center py-8&quot;&gt;
+      &lt;span class=&quot;inline-grid place-items-center w-14 h-14 rounded-full bg-lime&quot;&gt;&lt;i class=&quot;fa-solid fa-check&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;h3 class=&quot;font-display text-2xl font-semibold mt-5&quot;&gt;Demo request received!&lt;/h3&gt;
+      &lt;p class=&quot;text-muted mt-3 leading-relaxed&quot;&gt;Our team will reach out within one business day with available times.&lt;/p&gt;
+      &lt;button type=&quot;button&quot; data-close-demo class=&quot;mt-7 h-11 px-6 rounded-full bg-ink text-white font-semibold&quot;&gt;Done&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const industries = [
+  { tab: 'Healthcare', name: 'ZeroBrighter HMS', headline: 'Less paperwork at the front desk. Faster care everywhere else.',
+    modules: ['Patient registration, EMR &amp; visit history', 'Doctor schedules &amp; queue management', 'Lab test tracking &amp; digital reports', 'Pharmacy stock, invoicing &amp; insurance billing'],
+    aiTitle: 'AI Triage &amp; Summary', aiText: 'Automatically summarizes patient history before consultations and flags expiring pharmacy batches.',
+    kpis: [['142', &quot;Today's appointments&quot;], ['2m 10s', 'Avg. check-in'], ['18', 'Pending labs']],
+    alert: 'Amoxicillin 500mg batch #B19 expires in 21 days. Reorder suggested.', cta: 'Explore Hospital Management' },
+  { tab: 'Education', name: 'ZeroBrighter Campus', headline: 'Admissions, attendance, fees, and parents connected in one place.',
+    modules: ['Online admissions &amp; student profiles', 'Daily attendance &amp; instant parent SMS/app alerts', 'Exam grading, transcripts &amp; report cards', 'Tuition billing, receipts &amp; overdue reminders'],
+    aiTitle: 'AI Attendance &amp; Performance Insights', aiText: 'Spots at-risk attendance drops early and drafts term progress summaries.',
+    kpis: [['1,480', 'Active students'], ['94.6%', &quot;Today's attendance&quot;], ['91%', 'Fee collection']],
+    alert: '14 students missed 3+ consecutive classes this week. Advisor notice queued.', cta: 'Explore School Management' },
+  { tab: 'Retail &amp; Ecommerce', name: 'ZeroBrighter Commerce', headline: 'Your online store, physical counters, and warehouse always in sync.',
+    modules: ['Fast mobile storefront &amp; one-page checkout', 'Real-time multi-branch inventory sync', 'Online payments, COD tracking &amp; courier updates', 'Supplier purchase orders &amp; return management'],
+    aiTitle: 'AI Demand Forecasting', aiText: 'Predicts fast-moving SKUs and suggests exact restock quantities before shelves go empty.',
+    kpis: [['384', 'Orders today'], ['Live', 'Store + web sync'], ['6', 'Low-stock SKUs']],
+    alert: 'Restock Item #482 (+120 units) by Thursday based on 14-day sales velocity.', cta: 'Explore Ecommerce Platforms' },
+  { tab: 'Manufacturing', name: 'ZeroBrighter ERP', headline: 'Track raw materials, production runs, payroll, and profit from one screen.',
+    modules: ['Bill of materials (BOM) &amp; production batches', 'Warehouse stock, procurement &amp; vendor ledgers', 'HR, shift scheduling &amp; automated payroll', 'General ledger, expenses &amp; cash-flow reports'],
+    aiTitle: 'AI Document &amp; Cost Control', aiText: 'Reads supplier invoices automatically and highlights unit-cost spikes in real time.',
+    kpis: [['4', 'Active production lines'], ['97.2%', 'On-time dispatch'], ['19 days', 'Raw stock coverage']],
+    alert: 'Supplier invoice #8841 matched PO #409. 12% packaging cost increase flagged.', cta: 'Explore ERP Systems' },
+  { tab: 'Sales &amp; Services', name: 'ZeroBrighter Growth', headline: 'Turn website visitors into tracked leads and loyal repeat clients.',
+    modules: ['High-converting multilingual business website', 'Visual deal pipeline &amp; lead assignment', 'Automated follow-up reminders &amp; quotes', 'Client portal, support tickets &amp; renewals'],
+    aiTitle: 'AI Lead Assistant', aiText: 'Qualifies incoming inquiries, drafts tailored proposals, and reminds reps before deals go cold.',
+    kpis: [['64', 'Open deals'], ['&lt; 15 min', 'Response time'], ['9', 'Follow-ups due']],
+    alert: &quot;3 warm leads from yesterday's demo form have not received a proposal yet.&quot;, cta: 'Explore CRM &amp; Websites' }
+];
+
+let activeTab = 0;
+const tabsEl = document.getElementById('industry-tabs');
+const infoEl = document.getElementById('product-info');
+const previewEl = document.getElementById('product-preview');
+
+function renderTabs() {
+  tabsEl.innerHTML = industries.map((it, i) =&gt; `
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;${i === activeTab}&quot; data-tab=&quot;${i}&quot;
+      class=&quot;h-11 px-5 rounded-full border text-sm font-semibold whitespace-nowrap transition ${i === activeTab ? 'bg-ink text-white border-ink' : 'bg-card text-ink border-line hover:border-ink'}&quot;&gt;${it.tab}&lt;/button&gt;`).join('');
+}
+
+function renderPanel() {
+  const it = industries[activeTab];
+  infoEl.innerHTML = `
+    &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-muted&quot;&gt;${it.tab}&lt;/p&gt;
+    &lt;h3 class=&quot;font-display text-3xl font-semibold mt-3&quot;&gt;${it.name}&lt;/h3&gt;
+    &lt;p class=&quot;text-lg leading-snug mt-3&quot;&gt;${it.headline}&lt;/p&gt;
+    &lt;ul class=&quot;mt-7 space-y-3.5 text-[15px]&quot;&gt;
+      ${it.modules.map(m =&gt; `&lt;li class=&quot;flex gap-3&quot;&gt;&lt;i class=&quot;fa-solid fa-circle-check mt-1 text-ink&quot;&gt;&lt;/i&gt;&lt;span&gt;${m}&lt;/span&gt;&lt;/li&gt;`).join('')}
+    &lt;/ul&gt;
+    &lt;div class=&quot;mt-8 bg-lime rounded-[24px] p-6&quot;&gt;
+      &lt;p class=&quot;text-xs font-semibold uppercase tracking-wider&quot;&gt;&lt;i class=&quot;fa-solid fa-sparkles mr-1&quot;&gt;&lt;/i&gt; Built-in AI capability&lt;/p&gt;
+      &lt;p class=&quot;font-semibold mt-2&quot;&gt;${it.aiTitle}&lt;/p&gt;
+      &lt;p class=&quot;text-sm text-ink/80 mt-1.5 leading-relaxed&quot;&gt;${it.aiText}&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;a href=&quot;/services&quot; class=&quot;mt-7 inline-flex items-center gap-2 font-semibold underline underline-offset-4&quot;&gt;${it.cta} &lt;i class=&quot;fa-solid fa-arrow-right text-xs&quot;&gt;&lt;/i&gt;&lt;/a&gt;`;
+  previewEl.innerHTML = `
+    &lt;div class=&quot;bg-surface rounded-[24px] p-6 md:p-8 h-full flex flex-col&quot;&gt;
+      &lt;div class=&quot;flex items-center justify-between&quot;&gt;
+        &lt;p class=&quot;font-display text-lg font-semibold&quot;&gt;${it.name}&lt;/p&gt;
+        &lt;span class=&quot;inline-flex items-center gap-2 text-xs font-semibold bg-card rounded-full px-3 py-1.5&quot;&gt;&lt;span class=&quot;w-2 h-2 rounded-full bg-lime ring-2 ring-ink&quot;&gt;&lt;/span&gt;Live&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;grid grid-cols-3 gap-3 md:gap-4 mt-6&quot;&gt;
+        ${it.kpis.map(k =&gt; `&lt;div class=&quot;bg-card rounded-2xl p-4 md:p-5&quot;&gt;&lt;p class=&quot;font-display text-2xl md:text-3xl font-semibold tracking-tight&quot;&gt;${k[0]}&lt;/p&gt;&lt;p class=&quot;text-xs md:text-sm text-muted mt-1.5 leading-snug&quot;&gt;${k[1]}&lt;/p&gt;&lt;/div&gt;`).join('')}
+      &lt;/div&gt;
+      &lt;div class=&quot;mt-4 bg-ink text-white rounded-2xl p-5 flex gap-4 items-start&quot;&gt;
+        &lt;span class=&quot;grid place-items-center w-10 h-10 shrink-0 rounded-xl bg-lime text-ink&quot;&gt;&lt;i class=&quot;fa-solid fa-bell&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;div&gt;
+          &lt;p class=&quot;text-xs uppercase tracking-wider text-white/60&quot;&gt;Sample alert&lt;/p&gt;
+          &lt;p class=&quot;text-sm leading-relaxed mt-1&quot;&gt;${it.alert}&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;mt-auto pt-4 grid grid-cols-2 gap-3&quot;&gt;
+        &lt;div class=&quot;bg-card rounded-2xl p-4 text-sm flex items-center gap-2&quot;&gt;&lt;i class=&quot;fa-solid fa-circle text-[8px] text-lime&quot;&gt;&lt;/i&gt; Sync status: healthy&lt;/div&gt;
+        &lt;div class=&quot;bg-card rounded-2xl p-4 text-sm flex items-center gap-2&quot;&gt;&lt;i class=&quot;fa-solid fa-shield-halved text-muted&quot;&gt;&lt;/i&gt; Role access: enforced&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;`;
+}
+
+tabsEl.addEventListener('click', e =&gt; {
+  const btn = e.target.closest('[data-tab]');
+  if (!btn) return;
+  activeTab = Number(btn.dataset.tab);
+  renderTabs();
+  renderPanel();
+});
+
+renderTabs();
+renderPanel();
+
+const teamSlider = document.getElementById('roi-team');
+const hoursSlider = document.getElementById('roi-hours');
+function updateROI() {
+  document.getElementById('roi-team-val').textContent = teamSlider.value;
+  document.getElementById('roi-hours-val').textContent = hoursSlider.value;
+  document.getElementById('roi-output').textContent = Math.round(Number(teamSlider.value) * Number(hoursSlider.value) * 4 * 0.55);
+}
+teamSlider.addEventListener('input', updateROI);
+hoursSlider.addEventListener('input', updateROI);
+updateROI();
+
+const menuToggle = document.getElementById('menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+menuToggle.addEventListener('click', () =&gt; mobileMenu.classList.toggle('hidden'));
+
+const demoModal = document.getElementById('demo');
+function openDemo() { demoModal.classList.remove('hidden'); demoModal.classList.add('flex'); }
+function closeDemo() { demoModal.classList.add('hidden'); demoModal.classList.remove('flex'); }
+document.querySelectorAll('[data-open-demo]').forEach(el =&gt; el.addEventListener('click', e =&gt; { e.preventDefault(); openDemo(); }));
+document.querySelectorAll('[data-close-demo]').forEach(el =&gt; el.addEventListener('click', closeDemo));
+demoModal.addEventListener('click', e =&gt; { if (e.target === demoModal) closeDemo(); });
+document.getElementById('demo-form').addEventListener('submit', e =&gt; {
+  e.preventDefault();
+  document.getElementById('demo-form').classList.add('hidden');
+  document.getElementById('demo-success').classList.remove('hidden');
+});
+&lt;/script&gt;
+
+  &lt;script&gt;
+    (function() {
+      function blockEvent(e) {
+        if (!e) return false;
+        if (typeof e.preventDefault === 'function') e.preventDefault();
+        if (typeof e.stopPropagation === 'function') e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+        return false;
+      }
+
+      // Block all anchor navigations (including http(s), mailto, tel, hash, fragments)
+      document.addEventListener('click', function(e) {
+        var a = e.target &amp;&amp; e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        return blockEvent(e);
+      }, true);
+
+      // Neutralize programmatic navigation attempts
+      try { window.open = function() { return null }; } catch (_) {}
+      try {
+        var noop = function(){};
+        history.pushState = noop;
+        history.replaceState = noop;
+      } catch (_) {}
+      try {
+        if (window.location) {
+          window.location.assign = function(){};
+          window.location.replace = function(){};
+        }
+      } catch (_) {}
+    })();
+  &lt;/script&gt;
+&lt;script&gt;(function() {
+  function _uxpResizeCharts() {
+    if (window.Plotly) {
+      document.querySelectorAll('.plot-container.plotly').forEach(function(pc) {
+        var gd = pc.parentElement;
+        if (!gd) return;
+        var rect = gd.getBoundingClientRect();
+        if (rect.width &lt;= 0 || rect.height &lt;= 0) return;
+        try { window.Plotly.relayout(gd, { width: Math.round(rect.width), height: Math.round(rect.height) }); } catch(e) {}
+      });
+    }
+    if (window.ApexCharts &amp;&amp; window.Apex &amp;&amp; window.Apex._chartInstances) {
+      window.Apex._chartInstances.forEach(function(inst) {
+        try { (inst.chart || inst).updateOptions({}, false, false); } catch(e) {}
+      });
+    }
+    if (window.Chart) {
+      try { Object.values(window.Chart.instances || {}).forEach(function(c) { c.resize(); }); } catch(e) {}
+    }
+  }
+
+  window.addEventListener('load', function() {
+    setTimeout(function() { _uxpResizeCharts(); setTimeout(_uxpResizeCharts, 500); }, 300);
+    try {
+      var _lastW = window.innerWidth, _lastH = window.innerHeight, _timer = 0;
+      window.addEventListener('resize', function() {
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        if (w === _lastW &amp;&amp; h === _lastH) return;
+        _lastW = w; _lastH = h;
+        clearTimeout(_timer);
+        _timer = setTimeout(_uxpResizeCharts, 150);
+      });
+    } catch(e) {}
+  });
+})();&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;" sandbox="allow-scripts" referrerpolicy="no-referrer" data-preview-nonce="4a35212bae13a467f7356c938210522a3195a4591683690f" frameborder="0" class="bg-white" style="width: 100%; height: 100%; display: block; pointer-events: auto; border: 2px solid rgb(209, 213, 219); border-radius: 0.5rem;"></iframe></div></div><div class="absolute inset-0 pointer-events-none z-[40]"></div></div></div><button type="button" class="
+    fixed bottom-4 right-4 z-50
+    inline-flex items-center justify-center gap-1.5
+    px-2 py-1
+    rounded-sm
+    border border-brand-line
+    bg-white
+    shadow-[0_2px_10px_0_rgba(0,0,0,0.20)]
+    transition-shadow duration-200
+    hover:shadow-[0_4px_14px_0_rgba(0,0,0,0.25)]
+    cursor-pointer
+   " aria-label="Made in UX Pilot - Click to visit UX Pilot website" style="position: fixed; bottom: 16px; right: 68px; z-index: 10;"><svg width="15" height="14" viewBox="0 0 15 14" fill="none" aria-hidden="true"><path d="M4.71684 8.83398C4.91136 8.83407 5.06921 8.9925 5.06921 9.18786V10.8019C5.06921 10.9973 4.91144 11.1558 4.71684 11.1558H4.40413C4.20953 11.1558 4.05176 10.9973 4.05176 10.8019V9.18786C4.05176 8.9925 4.20961 8.83398 4.40413 8.83398H4.71684Z" fill="#130537"></path><path d="M10.5352 8.83398C10.7297 8.83398 10.8876 8.9925 10.8876 9.18786V10.8019C10.8876 10.9973 10.7297 11.1558 10.5352 11.1558H10.2225C10.0279 11.1558 9.87012 10.9973 9.87012 10.8019V9.18786C9.87012 8.9925 10.028 8.83407 10.2225 8.83398H10.5352Z" fill="#130537"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M11.9582 0C12.1528 0 12.3105 0.158603 12.3105 0.35396V0.667996C12.3105 0.863436 12.1528 1.02187 11.9582 1.02187H8.2614C8.06688 1.02187 7.90194 1.20023 7.90194 1.39558C7.90194 1.57602 8.04212 1.77663 8.22073 1.79555C11.0032 2.09167 13.21 3.97397 13.5961 6.21207C14.2086 6.93191 14.9386 8.34208 14.9386 9.8285C14.9386 11.3149 14.5124 12.2545 13.8801 12.9553C13.2974 13.6023 12.4327 13.9502 11.2882 14H3.65043C2.50588 13.9502 1.6412 13.6023 1.05854 12.9553C0.426218 12.2545 0 11.3149 0 9.8285C0 8.34208 0.730004 6.93191 1.34249 6.21207C1.72862 3.97397 3.93539 2.09167 6.7178 1.79555C6.89649 1.77663 7.03667 1.57602 7.03667 1.39558C7.03667 1.20023 6.87173 1.02187 6.67713 1.02187H2.98044C2.78583 1.02187 2.62806 0.863436 2.62806 0.667996V0.35396C2.62806 0.158603 2.78583 0 2.98044 0H11.9582ZM11.1731 7.23186C9.81608 7.23186 8.5781 7.72925 7.62908 8.56169C7.53965 8.64011 7.39896 8.64011 7.30954 8.56169C6.36051 7.72925 5.12253 7.23186 3.76553 7.23186C3.10854 7.23186 2.30402 7.41272 1.70879 7.63258V12.6163H13.2298V7.63258C12.6346 7.41272 11.8301 7.23186 11.1731 7.23186Z" fill="#130537"></path></svg><span class="text-sm font-medium leading-5 text-black whitespace-nowrap">Made in UX Pilot</span></button><div class="bg-brand-ground border-l border-brand-line pointer-events-auto flex flex-col transition-transform duration-200 ease-in-out absolute right-0 top-0 h-full w-[320px] z-[10000] font-neue translate-x-full"><div class="flex shrink-0 items-center gap-2 border-b border-brand-line-2 px-3 py-3 pr-2"><h3 class="flex-1 text-sm font-medium text-brand-ink">Comments</h3><button type="button" aria-label="Close comments" class="rounded-sm p-1 text-brand-muted transition-colors hover:bg-brand-lavender hover:text-brand-ink"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div class="flex shrink-0 items-center gap-2 px-3 py-2 pr-2"><div class="flex flex-1 items-center gap-2 rounded-sm border border-brand-line bg-white px-2 py-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search shrink-0 text-brand-muted" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input placeholder="Search" class="flex-1 border-none bg-transparent text-[13px] text-brand-ink outline-none placeholder:text-brand-muted" type="text" value=""></div><div class="relative"><button class="rounded-sm p-1 transition-colors text-brand-muted hover:bg-brand-lavender hover:text-brand-ink"><img alt="Filter" loading="lazy" width="24" height="24" decoding="async" data-nimg="1" src="/assets/icons/filter.svg" style="color: transparent;"></button></div></div><div class="flex-1 overflow-y-auto slim-scrollbar-on-hover"><div class="flex flex-col items-center justify-center px-4 py-12"><div class="mb-1 flex h-12 w-12 items-center justify-center rounded-full bg-brand-ground"><img alt="No comments" loading="lazy" width="20" height="20" decoding="async" data-nimg="1" src="/assets/icons/message-circle.svg" style="color: transparent;"></div><p class="mb-1 text-sm font-medium text-brand-ink">No comments yet</p><p class="text-center text-sm text-brand-muted">Click anywhere on the canvas to add comments.</p></div></div></div></div><!--$--><!--/$--></main>

@@ -1,64 +1,73 @@
 "use client";
 
 import React from "react";
-import {
-  FileCheck2,
-  MessageSquare,
-  Settings,
-  TrendingUp,
-} from "lucide-react";
+import { AlertTriangle, FileText, WandSparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Reveal } from "@/components/shared/Reveal";
 
-interface AiFeatureItem {
+interface AiCardItem {
   title: string;
   description: string;
 }
 
-const aiIcons = [
-  <TrendingUp key="forecast" className="h-5 w-5 text-lime" />,
-  <Settings key="workflow" className="h-5 w-5 text-lime" />,
-  <MessageSquare key="assistant" className="h-5 w-5 text-lime" />,
-  <FileCheck2 key="documents" className="h-5 w-5 text-lime" />,
+const cardIcons = [
+  <AlertTriangle key="alert" className="h-4 w-4 text-lime" />,
+  <FileText key="invoice" className="h-4 w-4 text-lime" />,
 ];
 
 export function AiFeatureSection() {
   const t = useTranslations("ai");
-  const items = t.raw("items") as AiFeatureItem[];
+  const cards = t.raw("cards") as AiCardItem[];
 
   return (
-    <section
-      id="ai"
-      className="rounded-[32px] bg-ink text-white p-8 lg:p-16 grid lg:grid-cols-2 gap-12 items-center dark:border dark:border-white/10"
-    >
-      <Reveal>
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-lime">
-            {t("eyebrow")}
-          </p>
-          <h2 className="mt-4 font-display text-4xl lg:text-6xl font-bold leading-[1.02] tracking-tight">
-            {t("heading")}
-          </h2>
-          <p className="mt-6 text-white/65 text-lg leading-relaxed max-w-lg">
-            {t("subheading")}
-          </p>
+    <section id="ai" className="mx-auto max-w-7xl px-6 lg:px-8 pb-24">
+      <div className="bg-ink text-white dark:border dark:border-white/10 rounded-[32px] p-8 md:p-12 lg:p-14 grid gap-10 lg:grid-cols-12 items-center">
+        <div className="lg:col-span-5">
+          <Reveal>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-lime">
+              {t("eyebrow")}
+            </p>
+            <h2 className="font-display text-4xl md:text-5xl font-semibold tracking-tight mt-4 leading-[1.05]">
+              {t("heading")}
+            </h2>
+            <p className="text-white/70 text-lg mt-5 leading-relaxed">
+              {t("subheading")}
+            </p>
+          </Reveal>
         </div>
-      </Reveal>
 
-      <div className="grid sm:grid-cols-2 gap-3">
-        {items.map((item, idx) => (
-          <Reveal key={item.title} delay={idx * 0.05}>
-            <div className="h-full rounded-2xl bg-white/[0.06] p-6">
-              {aiIcons[idx] ?? aiIcons[0]}
-              <h3 className="mt-5 font-display text-lg font-semibold">
-                {item.title}
+        <div className="lg:col-span-7 grid gap-4">
+          <Reveal delay={0.04}>
+            <div className="bg-lime text-ink rounded-[24px] p-7 md:p-8">
+              <div className="flex items-center justify-between">
+                <span className="grid place-items-center w-11 h-11 rounded-2xl bg-ink text-lime">
+                  <WandSparkles className="h-5 w-5" />
+                </span>
+                <span className="text-sm font-medium">{t("forecastTag")}</span>
+              </div>
+              <h3 className="font-display text-3xl font-semibold mt-6">
+                {t("forecastTitle")}
               </h3>
-              <p className="mt-2 text-sm text-white/60 leading-relaxed">
-                {item.description}
+              <p className="mt-3 text-ink/75 leading-relaxed">
+                {t("forecastText")}
               </p>
             </div>
           </Reveal>
-        ))}
+
+          <div className="grid md:grid-cols-2 gap-4">
+            {cards.map((card, idx) => (
+              <Reveal key={card.title} delay={0.08 + idx * 0.04}>
+                <div className="h-full bg-white/5 border border-white/10 rounded-[24px] p-6">
+                  {cardIcons[idx] ?? cardIcons[0]}
+                  <p className="font-semibold mt-4">{card.title}</p>
+                  <p className="text-sm text-white/65 mt-1 leading-relaxed">
+                    {card.description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
