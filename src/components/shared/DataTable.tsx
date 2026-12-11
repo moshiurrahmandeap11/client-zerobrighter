@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 export interface DataColumn<T> {
@@ -11,16 +14,19 @@ export interface DataColumn<T> {
 export function DataTable<T extends { id: string }>({
   columns,
   rows,
-  emptyMessage = "No records found.",
+  emptyMessage,
 }: {
   columns: DataColumn<T>[];
   rows: T[];
   emptyMessage?: string;
 }) {
+  const t = useTranslations("admin.common");
+  const resolvedEmptyMessage = emptyMessage ?? t("noRecords");
+
   if (rows.length === 0) {
     return (
       <div className="rounded-md border border-border p-10 text-center text-sm font-light text-muted-foreground">
-        {emptyMessage}
+        {resolvedEmptyMessage}
       </div>
     );
   }
