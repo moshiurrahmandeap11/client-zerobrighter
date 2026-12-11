@@ -13,6 +13,7 @@ import {
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { CmsSection } from "@/types";
 
 interface LimeMetric {
   label: string;
@@ -26,10 +27,24 @@ const industryIcons = [
   <Factory key="manufacturing" className="h-4 w-4 shrink-0" />,
 ];
 
-export function HeroSection() {
+export function HeroSection({ section }: { section?: CmsSection }) {
   const t = useTranslations("hero");
   const limeMetrics = t.raw("limeCard.metrics") as LimeMetric[];
   const industryItems = t.raw("industriesCard.items") as string[];
+  const content = (section?.content ?? {}) as Record<string, unknown>;
+  const eyebrow =
+    typeof content.eyebrow === "string" && content.eyebrow
+      ? content.eyebrow
+      : t("eyebrow");
+  const subtitle = section?.subtitle || t("subtitle");
+  const primaryCta =
+    typeof content.primaryCta === "string" && content.primaryCta
+      ? content.primaryCta
+      : t("primaryCta");
+  const secondaryCta =
+    typeof content.secondaryCta === "string" && content.secondaryCta
+      ? content.secondaryCta
+      : t("secondaryCta");
 
   return (
     <section id="hero" className="pt-8 pb-16">
@@ -43,7 +58,7 @@ export function HeroSection() {
           className="lg:col-span-7 rounded-[28px] bg-card border border-border p-8 sm:p-10 lg:p-14 flex flex-col justify-between min-h-[440px] lg:min-h-[480px]"
         >
           <p className="text-sm font-semibold tracking-wide uppercase text-foreground/50">
-            {t("eyebrow")}
+            {eyebrow}
           </p>
 
           <div className="mt-8 lg:mt-0">
@@ -57,7 +72,7 @@ export function HeroSection() {
             </h1>
 
             <p className="mt-8 text-lg text-muted-foreground max-w-lg leading-relaxed">
-              {t("subtitle")}
+              {subtitle}
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -65,14 +80,14 @@ export function HeroSection() {
                 href="/contact"
                 className="inline-flex items-center gap-2 bg-inverse-bg text-inverse-fg font-semibold px-6 py-3.5 rounded-full hover:opacity-85 transition"
               >
-                <span>{t("primaryCta")}</span>
+                <span>{primaryCta}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/#services"
                 className="inline-flex items-center gap-2 border border-foreground/20 text-foreground font-medium px-6 py-3.5 rounded-full hover:bg-foreground/5 transition"
               >
-                {t("secondaryCta")}
+                {secondaryCta}
               </Link>
             </div>
           </div>
@@ -142,7 +157,10 @@ export function HeroSection() {
                   </span>
                   <span>{item}</span>
                 </span>
-                <ArrowRight className="h-4 w-4 text-foreground/30 shrink-0" />
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-foreground/30 shrink-0"
+                  aria-hidden="true"
+                />
               </li>
             ))}
           </ul>
