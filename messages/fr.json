@@ -42,14 +42,28 @@
       "statUnit": "h",
       "description": "Économisées par l’équipe d’un client en une seule semaine grâce aux flux automatisés.",
       "metrics": [
-        { "label": "Commandes", "value": "1,284" },
-        { "label": "Stock", "value": "96%" },
-        { "label": "Sites", "value": "4" }
+        {
+          "label": "Commandes",
+          "value": "1,284"
+        },
+        {
+          "label": "Stock",
+          "value": "96%"
+        },
+        {
+          "label": "Sites",
+          "value": "4"
+        }
       ]
     },
     "industriesCard": {
       "title": "Conçu pour votre secteur",
-      "items": ["Santé", "Éducation", "Commerce & Ecommerce", "Industrie"]
+      "items": [
+        "Santé",
+        "Éducation",
+        "Commerce & Ecommerce",
+        "Industrie"
+      ]
     },
     "aiCard": {
       "title": "Réapprovisionner l’article #482 d’ici jeudi.",
@@ -74,10 +88,6 @@
         "oceania": "Océanie"
       }
     }
-  },
-  "trust": {
-    "caption": "La confiance d’équipes produit et d’ingénierie en Amérique du Nord, en Europe et en Asie",
-    "partners": ["Avirosoft", "Northgrid", "Kanso Labs", "Vektor Pay", "Monolith Studio", "Clearstack"]
   },
   "caseStudies": {
     "heading": "Réalisations sélectionnées",
@@ -208,89 +218,6 @@
       }
     ]
   },
-  "metrics": {
-    "heading": "Pourquoi choisir Zero Brighter",
-    "subheading": "Une rigueur d’exécution mesurable sans la lourdeur d’une agence classique.",
-    "items": [
-      {
-        "value": "48+",
-        "label": "Systèmes mis en production",
-        "detail": "SaaS, fintech, commerce et outils opérationnels internes."
-      },
-      {
-        "value": "99,9%",
-        "label": "Disponibilité cible",
-        "detail": "API typées, validation de schémas et infrastructure robuste."
-      },
-      {
-        "value": "14 jours",
-        "label": "Premier jalon fonctionnel",
-        "detail": "Progression rapide du lancement à la première version de test."
-      },
-      {
-        "value": "100%",
-        "label": "Propriété du code",
-        "detail": "Dépôts propres, documentation claire et aucune dépendance imposée."
-      }
-    ]
-  },
-  "techStack": {
-    "heading": "Technologies maîtrisées",
-    "subheading": "Des outils éprouvés sélectionnés pour leur fiabilité et leur maintenabilité.",
-    "items": [
-      { "name": "Next.js", "category": "Frontend" },
-      { "name": "TypeScript", "category": "Langage" },
-      { "name": "React", "category": "Interface" },
-      { "name": "Tailwind CSS", "category": "Styles" },
-      { "name": "Express.js", "category": "Backend" },
-      { "name": "Prisma", "category": "ORM" },
-      { "name": "PostgreSQL", "category": "Base de données" },
-      { "name": "Cloudinary", "category": "Médias" }
-    ]
-  },
-  "testimonials": {
-    "heading": "Retours clients",
-    "subheading": "Témoignages directs de dirigeants techniques et fondateurs.",
-    "items": [
-      {
-        "quote": "Zero Brighter a remplacé trois outils fragmentés par une plateforme rapide et cohérente. Chaque module était prêt dès la première revue.",
-        "author": "Tariq Rahman",
-        "role": "Directeur Technique, Avirosoft"
-      },
-      {
-        "quote": "Leur architecture modulaire et leur interface épurée ont réduit notre temps d’intégration de moitié.",
-        "author": "Claire Moreau",
-        "role": "Directrice Produit, Vektor Pay"
-      },
-      {
-        "quote": "Communication claire, jalons respectés et zéro superflu. Ils travaillent comme une équipe senior intégrée.",
-        "author": "Mateo Alvarez",
-        "role": "Fondateur, Kanso Labs"
-      }
-    ]
-  },
-  "faq": {
-    "heading": "Questions fréquentes",
-    "subheading": "Réponses directes sur les délais, tarifs et modalités de collaboration.",
-    "items": [
-      {
-        "question": "Sous quel délai un projet peut-il démarrer ?",
-        "answer": "La phase de découverte débute sous 3 à 5 jours ouvrés après validation, avec un premier environnement de test sous deux semaines."
-      },
-      {
-        "question": "Conservons-nous la propriété complète du code source ?",
-        "answer": "Oui. L’ensemble des dépôts, schémas de bases de données et déploiements appartient intégralement à votre organisation."
-      },
-      {
-        "question": "Pouvez-vous vous connecter à notre backend existant ?",
-        "answer": "Oui. Nous travaillons couramment avec des systèmes PostgreSQL, Prisma, REST et d’authentification existants."
-      },
-      {
-        "question": "Comment gérez-vous la maintenance après le lancement ?",
-        "answer": "Nous proposons des forfaits mensuels souples pour l’évolution fonctionnelle, les mises à jour et le support."
-      }
-    ]
-  },
   "cta": {
     "heading": "Prêt à travailler plus efficacement ?",
     "subheading": "",
@@ -330,7 +257,9 @@
       "empty": "Aucun service publié pour le moment.",
       "inquire": "Discuter de ce service",
       "back": "Retour aux services",
-      "featuresHeading": "Ce qui est inclus"
+      "featuresHeading": "Ce qui est inclus",
+      "loadError": "Échec du chargement des détails du service.",
+      "retry": "Réessayer"
     },
     "work": {
       "title": "Réalisations & études de cas",
@@ -424,7 +353,9 @@
         "submit": "Envoyer la demande",
         "submitting": "Envoi en cours...",
         "success": "Votre demande a bien été reçue. Nous vous répondrons rapidement.",
-        "error": "Impossible d’envoyer la demande. Veuillez vérifier les champs."
+        "error": "Impossible d’envoyer la demande. Veuillez vérifier les champs.",
+        "validationError": "Veuillez remplir tous les champs obligatoires (le message doit contenir au moins 10 caractères).",
+        "servicesFallbackHint": "Affichage des options de service par défaut."
       },
       "info": {
         "heading": "Coordonnées directes",
@@ -518,7 +449,10 @@
       "published": "Publié",
       "save": "Enregistrer",
       "delete": "Supprimer",
-      "confirmDelete": "Section supprimée"
+      "confirmDelete": "Section supprimée",
+      "invalidJson": "JSON invalide",
+      "invalidJsonObject": "Content JSON doit être un objet JSON",
+      "deleted": "Section supprimée"
     },
     "services": {
       "heading": "Gestion des services",
@@ -534,7 +468,9 @@
       "featured": "Mis en avant",
       "active": "Actif",
       "save": "Enregistrer",
-      "delete": "Supprimer"
+      "delete": "Supprimer",
+      "saveFailed": "Échec de l'enregistrement du service",
+      "slugPlaceholder": "généré automatiquement"
     },
     "contacts": {
       "heading": "Demandes de contact",
@@ -544,7 +480,17 @@
       "notes": "Notes internes",
       "save": "Mettre à jour",
       "delete": "Supprimer",
-      "empty": "Aucune demande de contact trouvée."
+      "empty": "Aucune demande de contact trouvée.",
+      "name": "Nom",
+      "email": "E-mail",
+      "subject": "Sujet",
+      "view": "Voir",
+      "statuses": {
+        "NEW": "Nouveau",
+        "IN_PROGRESS": "En cours",
+        "RESOLVED": "Résolu",
+        "ARCHIVED": "Archivé"
+      }
     },
     "media": {
       "heading": "Médiathèque Cloudinary",
@@ -553,7 +499,24 @@
       "hint": "Sélectionnez une image, vidéo ou document à envoyer sur Cloudinary.",
       "copyUrl": "Copier l’URL",
       "copied": "URL copiée",
-      "delete": "Supprimer"
+      "delete": "Supprimer",
+      "uploaded": "Téléversé",
+      "uploadFailed": "Échec du téléversement",
+      "copyFailed": "Échec de la copie de l'URL"
+    },
+    "invalidCredentials": "Identifiants invalides",
+    "common": {
+      "yes": "Oui",
+      "no": "Non",
+      "saved": "Enregistré",
+      "updated": "Mis à jour",
+      "deleted": "Supprimé",
+      "saveFailed": "Échec de l'enregistrement",
+      "deleteFailed": "Échec de la suppression",
+      "loadError": "Échec du chargement des données.",
+      "retry": "Réessayer",
+      "confirmDelete": "Voulez-vous vraiment supprimer cet élément ?",
+      "noRecords": "Aucun enregistrement trouvé."
     }
   }
 }
