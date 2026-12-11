@@ -24,13 +24,13 @@ export const cmsService = {
     >
   ) {
     const { data } = await apiClient.put<ApiResponse<CmsSection>>(
-      `/cms/${key}`,
+      `/cms/${encodeURIComponent(key)}`,
       payload
     );
     return data.data;
   },
 
   async remove(id: string) {
-    await apiClient.delete(`/cms/${id}`);
+    await apiClient.delete(`/cms/${encodeURIComponent(id)}`);
   },
 };
