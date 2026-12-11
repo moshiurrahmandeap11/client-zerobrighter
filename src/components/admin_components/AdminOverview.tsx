@@ -7,32 +7,78 @@ import { cmsService } from "@/services/cms.service";
 import { servicesService } from "@/services/services.service";
 import { contactService } from "@/services/contact.service";
 import { uploadService } from "@/services/upload.service";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { Button } from "@/components/ui/Button";
 
 export function AdminOverview() {
   const t = useTranslations("admin.overview");
+  const tCommon = useTranslations("admin.common");
 
-  const { data: cms } = useQuery({
+  const cmsQuery = useQuery({
     queryKey: ["admin-cms"],
     queryFn: () => cmsService.getAllAdmin(),
   });
-  const { data: services } = useQuery({
+  const servicesQuery = useQuery({
     queryKey: ["admin-services"],
     queryFn: () => servicesService.getAllAdmin(),
   });
-  const { data: contacts } = useQuery({
+  const contactsQuery = useQuery({
     queryKey: ["admin-contacts"],
     queryFn: () => contactService.getAll(),
   });
-  const { data: media } = useQuery({
+  const mediaQuery = useQuery({
     queryKey: ["admin-media"],
     queryFn: () => uploadService.getAll(),
   });
 
+  const isLoading =
+    cmsQuery.isLoading ||
+    servicesQuery.isLoading ||
+    contactsQuery.isLoading ||
+    mediaQuery.isLoading;
+
+  const isError =
+    cmsQuery.isError ||
+    servicesQuery.isError ||
+    contactsQuery.isError ||
+    mediaQuery.isError;
+
+  const handleRetry = () => {
+    cmsQuery.refetch();
+    servicesQuery.refetch();
+    contactsQuery.refetch();
+    mediaQuery.refetch();
+  };
+
+  if (isLoading) {
+    return (
+      <div className="space-y-8">
+        <Skeleton className="h-8 w-56" />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-28 w-full" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="space-y-4 rounded-md border border-border p-8 text-center">
+        <p className="text-sm text-muted-foreground">{tCommon("loadError")}</p>
+        <Button variant="outline" size="sm" onClick={handleRetry}>
+          {tCommon("retry")}
+        </Button>
+      </div>
+    );
+  }
+
   const stats = [
-    { label: t("cmsCount"), value: cms?.length ?? 0 },
-    { label: t("servicesCount"), value: services?.length ?? 0 },
-    { label: t("contactsCount"), value: contacts?.length ?? 0 },
-    { label: t("mediaCount"), value: media?.length ?? 0 },
+    { label: t("cmsCount"), value: cmsQuery.data?.length ?? 0 },
+    { label: t("servicesCount"), value: servicesQuery.data?.length ?? 0 },
+    { label: t("contactsCount"), value: contactsQuery.data?.length ?? 0 },
+    { label: t("mediaCount"), value: mediaQuery.data?.length ?? 0 },
   ];
 
   return (
