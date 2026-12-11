@@ -9,13 +9,20 @@ import toast from "react-hot-toast";
 import { uploadService } from "@/services/upload.service";
 import { formatBytes } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { ImageUpload } from "@/components/shared/ImageUpload";
 
 export function AdminMediaManager() {
   const t = useTranslations("admin.media");
+  const tCommon = useTranslations("admin.common");
   const qc = useQueryClient();
 
-  const { data: assets = [] } = useQuery({
+  const {
+    data: assets = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["admin-media"],
     queryFn: () => uploadService.getAll(),
   });
@@ -23,15 +30,53 @@ export function AdminMediaManager() {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => uploadService.remove(id),
     onSuccess: () => {
-      toast.success("Deleted");
+      toast.success(tCommon("deleted"));
       qc.invalidateQueries({ queryKey: ["admin-media"] });
     },
+    onError: () => toast.error(tCommon("deleteFailed")),
   });
 
-  const copyUrl = async (url: string) => {
-    await navigator.clipboard.writeText(url);
-    toast.success(t("copied"));
+  const handleDelete = (id: string) => {
+    if (window.confirm(tCommon("confirmDelete"))) {
+      deleteMutation.mutate(id);
+    }
   };
+
+  const copyUrl = async (url: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success(t("copied"));
+    } catch {
+      toast.error(t("copyFailed"));
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <Skeleton className="h-8 w-56" />
+          <Skeleton className="h-10 w-32" />
+        </div>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Skeleton key={i} className="h-64 w-full" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="space-y-4 rounded-md border border-border p-8 text-center">
+        <p className="text-sm text-muted-foreground">{tCommon("loadError")}</p>
+        <Button variant="outline" size="sm" onClick={() => refetch()}>
+          {tCommon("retry")}
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -94,7 +139,8 @@ export function AdminMediaManager() {
               <Button
                 size="icon"
                 variant="outline"
-                onClick={() => deleteMutation.mutate(asset.id)}
+                aria-label={t("delete")}
+                onClick={() => handleDelete(asset.id)}
               >
                 <Trash2 className="h-4 w-4" />
               </Button>
