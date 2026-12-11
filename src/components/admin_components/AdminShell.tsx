@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   FileText,
   Image as ImageIcon,
@@ -24,6 +24,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const t = useTranslations("admin");
   const pathname = usePathname();
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const { data: admin, isLoading, isError } = useQuery({
@@ -39,8 +40,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   }, [isLoading, isError, admin, router]);
 
   const handleLogout = async () => {
-    await authService.logout();
-    router.replace("/admin/login");
+    try {
+      await authService.logout();
+    } catch {
+      // Proceed to clear local session state even if logout request fails
+    } finally {
+      queryClient.removeQueries({ queryKey: ["admin-me"] });
+      queryClient.clear();
+      router.replace("/admin/login");
+    }
   };
 
   if (isLoading || !admin) {
