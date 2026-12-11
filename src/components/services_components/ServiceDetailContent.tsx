@@ -13,9 +13,15 @@ import { Skeleton } from "@/components/ui/Skeleton";
 export function ServiceDetailContent({ slug }: { slug: string }) {
   const t = useTranslations("pages.services");
 
-  const { data: service, isLoading } = useQuery({
+  const {
+    data: service,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["public-service-detail", slug],
     queryFn: () => servicesService.getBySlugOrId(slug),
+    retry: false,
   });
 
   if (isLoading) {
@@ -23,6 +29,26 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
       <div className="mx-auto w-full px-5 py-20 sm:px-8 lg:w-9/12">
         <Skeleton className="h-10 w-2/3" />
         <Skeleton className="mt-4 h-36 w-full" />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="mx-auto w-full px-5 py-20 sm:px-8 lg:w-9/12">
+        <p className="text-base font-light text-muted-foreground">
+          {t("loadError")}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Button variant="outline" onClick={() => refetch()}>
+            {t("retry")}
+          </Button>
+          <Link href="/services">
+            <Button variant="outline" icon={<ArrowLeft className="h-4 w-4" />}>
+              {t("back")}
+            </Button>
+          </Link>
+        </div>
       </div>
     );
   }
