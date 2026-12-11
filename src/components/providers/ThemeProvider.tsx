@@ -25,18 +25,19 @@ const ThemeContext = createContext<ThemeContextValue>({
 const STORAGE_KEY = "theme";
 const listeners = new Set<() => void>();
 
-function getSnapshot(): ThemeMode {
-  if (typeof window === "undefined") return "light";
+function getSnapshot(defaultTheme: ThemeMode): ThemeMode {
+  if (typeof window === "undefined") return defaultTheme;
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    return saved === "dark" ? "dark" : "light";
+    if (saved === "dark" || saved === "light") return saved;
+    return defaultTheme;
   } catch {
-    return "light";
+    return defaultTheme;
   }
 }
 
-function getServerSnapshot(): ThemeMode {
-  return "light";
+function getServerSnapshot(defaultTheme: ThemeMode): ThemeMode {
+  return defaultTheme;
 }
 
 function subscribe(listener: () => void) {
@@ -60,11 +61,16 @@ function applyThemeToDocument(mode: ThemeMode) {
 
 export function ThemeProvider({
   children,
+  defaultTheme = "light",
 }: {
   children: React.ReactNode;
   defaultTheme?: ThemeMode;
 }) {
-  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const theme = useSyncExternalStore(
+    subscribe,
+    () => getSnapshot(defaultTheme),
+    () => getServerSnapshot(defaultTheme)
+  );
 
   useEffect(() => {
     applyThemeToDocument(theme);
