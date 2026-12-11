@@ -17,14 +17,15 @@ export function ContactPageContent() {
   const t = useTranslations("pages.contact");
   const tSec = useTranslations("servicesSection");
 
-  const { data: apiServices } = useQuery({
-    queryKey: ["contact-services-options"],
+  const { data: apiServices, isError: servicesError } = useQuery({
+    queryKey: ["public-services"],
     queryFn: () => servicesService.getPublic(),
+    retry: false,
   });
 
   const fallbackServices = tSec.raw("fallback") as Array<{ title: string }>;
   const serviceOptions =
-    apiServices && apiServices.length > 0
+    !servicesError && apiServices && apiServices.length > 0
       ? apiServices.map((s) => ({ value: s.title, label: s.title }))
       : fallbackServices.map((s) => ({ value: s.title, label: s.title }));
 
@@ -41,16 +42,26 @@ export function ContactPageContent() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmedName = form.name.trim();
+    const trimmedEmail = form.email.trim();
+    const trimmedSubject = form.subject.trim();
+    const trimmedMessage = form.message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedSubject || trimmedMessage.length < 10) {
+      toast.error(t("form.validationError"));
+      return;
+    }
+
     setSubmitting(true);
     try {
       await contactService.submit({
-        name: form.name,
-        email: form.email,
-        phone: form.phone || undefined,
-        company: form.company || undefined,
+        name: trimmedName,
+        email: trimmedEmail,
+        phone: form.phone.trim() || undefined,
+        company: form.company.trim() || undefined,
         serviceInterest: form.serviceInterest || undefined,
-        subject: form.subject,
-        message: form.message,
+        subject: trimmedSubject,
+        message: trimmedMessage,
       });
       toast.success(t("form.success"));
       setForm({
@@ -120,16 +131,23 @@ export function ContactPageContent() {
               </div>
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <Select
-                  id="contact-service"
-                  label={t("form.serviceInterest")}
-                  placeholder={t("form.servicePlaceholder")}
-                  options={serviceOptions}
-                  value={form.serviceInterest}
-                  onChange={(value) =>
-                    setForm({ ...form, serviceInterest: value })
-                  }
-                />
+                <div>
+                  <Select
+                    id="contact-service"
+                    label={t("form.serviceInterest")}
+                    placeholder={t("form.servicePlaceholder")}
+                    options={serviceOptions}
+                    value={form.serviceInterest}
+                    onChange={(value) =>
+                      setForm({ ...form, serviceInterest: value })
+                    }
+                  />
+                  {servicesError && (
+                    <p className="mt-1 text-xs font-light text-muted-foreground">
+                      {t("form.servicesFallbackHint")}
+                    </p>
+                  )}
+                </div>
                 <Input
                   id="contact-subject"
                   label={t("form.subject")}
