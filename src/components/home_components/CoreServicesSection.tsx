@@ -18,7 +18,7 @@ export function CoreServicesSection() {
   const fallback = t.raw("fallback") as FallbackService[];
 
   const { data: apiServices } = useQuery({
-    queryKey: ["public-services-home"],
+    queryKey: ["public-services"],
     queryFn: () => servicesService.getPublic(),
   });
 
