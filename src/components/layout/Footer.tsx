@@ -42,6 +42,21 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/about" className="hover:text-foreground transition-colors">
+                {tNav("about")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/work" className="hover:text-foreground transition-colors">
+                {tNav("work")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/pricing" className="hover:text-foreground transition-colors">
+                {tNav("pricing")}
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -75,29 +90,33 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <Link
-                href="/contact"
+              <a
+                href="https://www.linkedin.com/company/zerobrighter"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 hover:text-foreground transition-colors"
               >
                 <FaLinkedinIn className="h-3.5 w-3.5 shrink-0" />
                 <span>{tFooter("linkedin")}</span>
-              </Link>
+              </a>
             </li>
             <li>
-              <Link
-                href="/contact"
+              <a
+                href="https://x.com/zerobrighter"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 hover:text-foreground transition-colors"
               >
                 <SiX className="h-3.5 w-3.5 shrink-0" />
                 <span>{tFooter("twitter")}</span>
-              </Link>
+              </a>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="mx-auto w-full px-5 sm:px-8 lg:w-9/12 pb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-muted-foreground">
-        <span>
+        <span suppressHydrationWarning>
           © {new Date().getFullYear()} {tFooter("copyright")}
         </span>
         <div className="flex flex-wrap items-center gap-4">
@@ -109,9 +128,6 @@ export function Footer() {
           </Link>
           <Link href="/legal/cookies" className="hover:text-foreground transition-colors">
             {tFooter("cookies")}
-          </Link>
-          <Link href="/admin" className="hover:text-foreground transition-colors">
-            {tNav("admin")}
           </Link>
         </div>
       </div>
