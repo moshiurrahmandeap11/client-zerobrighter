@@ -49,6 +49,7 @@ apiClient.interceptors.response.use(
       originalRequest &&
       !originalRequest._retry &&
       !originalRequest.url?.includes("/admin/auth/login") &&
+      !originalRequest.url?.includes("/admin/auth/logout") &&
       !originalRequest.url?.includes("/admin/auth/refresh-token")
     ) {
       if (isRefreshing) {
@@ -61,7 +62,7 @@ apiClient.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        await apiClient.post("/admin/auth/refresh-token");
+        await apiClient.post("/admin/auth/refresh-token", {});
         processQueue(null);
         return apiClient(originalRequest);
       } catch (refreshErr) {
