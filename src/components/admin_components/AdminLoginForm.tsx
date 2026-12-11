@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Lock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import toast from "react-hot-toast";
@@ -15,18 +16,32 @@ import { BrandLogo } from "@/components/shared/BrandLogo";
 export function AdminLoginForm() {
   const t = useTranslations("admin");
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const { data: admin } = useQuery({
+    queryKey: ["admin-me"],
+    queryFn: () => authService.getMe(),
+    retry: false,
+  });
+
+  useEffect(() => {
+    if (admin) {
+      router.replace("/admin");
+    }
+  }, [admin, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     try {
-      await authService.login({ email, password });
+      const result = await authService.login({ email, password });
+      queryClient.setQueryData(["admin-me"], result.admin);
       router.replace("/admin");
     } catch {
-      toast.error("Invalid credentials");
+      toast.error(t("invalidCredentials"));
     } finally {
       setLoading(false);
     }
