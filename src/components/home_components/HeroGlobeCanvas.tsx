@@ -323,9 +323,7 @@ export default function HeroGlobeCanvas({
     });
     globeMaterialRef.current = globeMaterial;
 
-    ARCS.forEach((arc) => {
-      arc.progress = 0;
-    });
+    const arcs = ARCS.map((a) => ({ ...a, progress: 0 }));
 
     const globe = new ThreeGlobe({ animateIn: false })
       .globeMaterial(globeMaterial)
@@ -338,7 +336,7 @@ export default function HeroGlobeCanvas({
       .polygonSideColor(() => "rgba(0, 0, 0, 0)")
       .polygonAltitude(0.006)
       .polygonsTransitionDuration(0)
-      .arcsData(ARCS)
+      .arcsData(arcs)
       .arcStartLat((d) => (d as ArcLink).startLat)
       .arcStartLng((d) => (d as ArcLink).startLng)
       .arcEndLat((d) => (d as ArcLink).endLat)
@@ -476,8 +474,8 @@ export default function HeroGlobeCanvas({
             nextProgress
           );
         }
-        if (Math.abs(ARCS[i].progress - nextProgress) > 0.0005) {
-          ARCS[i].progress = nextProgress;
+        if (Math.abs(arcs[i].progress - nextProgress) > 0.0005) {
+          arcs[i].progress = nextProgress;
           anyProgressChanged = true;
         }
       }
