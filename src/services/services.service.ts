@@ -11,7 +11,7 @@ export const servicesService = {
 
   async getBySlugOrId(slugOrId: string) {
     const { data } = await apiClient.get<ApiResponse<ServiceItem>>(
-      `/services/${slugOrId}`
+      `/services/${encodeURIComponent(slugOrId)}`
     );
     return data.data;
   },
@@ -33,13 +33,13 @@ export const servicesService = {
 
   async update(id: string, payload: Partial<ServiceItem>) {
     const { data } = await apiClient.patch<ApiResponse<ServiceItem>>(
-      `/services/${id}`,
+      `/services/${encodeURIComponent(id)}`,
       payload
     );
     return data.data;
   },
 
   async remove(id: string) {
-    await apiClient.delete(`/services/${id}`);
+    await apiClient.delete(`/services/${encodeURIComponent(id)}`);
   },
 };
