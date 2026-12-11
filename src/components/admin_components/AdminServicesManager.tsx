@@ -12,14 +12,21 @@ import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Modal } from "@/components/ui/Modal";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { DataTable } from "@/components/shared/DataTable";
 import { ImageUpload } from "@/components/shared/ImageUpload";
 
 export function AdminServicesManager() {
   const t = useTranslations("admin.services");
+  const tCommon = useTranslations("admin.common");
   const qc = useQueryClient();
 
-  const { data: services = [] } = useQuery({
+  const {
+    data: services = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["admin-services"],
     queryFn: () => servicesService.getAllAdmin(),
   });
@@ -41,18 +48,19 @@ export function AdminServicesManager() {
 
   const saveMutation = useMutation({
     mutationFn: () => {
+      const emptyVal = editingId ? null : undefined;
       const payload = {
         title: form.title,
-        slug: form.slug || undefined,
-        shortDescription: form.shortDescription || undefined,
+        slug: form.slug.trim() || undefined,
+        shortDescription: form.shortDescription.trim() || emptyVal,
         description: form.description,
-        priceLabel: form.priceLabel || undefined,
+        priceLabel: form.priceLabel.trim() || emptyVal,
         features: form.features
           .split(",")
           .map((s) => s.trim())
           .filter(Boolean),
-        coverImageUrl: form.coverImageUrl || undefined,
-        coverPublicId: form.coverPublicId || undefined,
+        coverImageUrl: form.coverImageUrl.trim() || emptyVal,
+        coverPublicId: form.coverPublicId.trim() || emptyVal,
         isFeatured: form.isFeatured,
         isActive: form.isActive,
       };
@@ -61,20 +69,29 @@ export function AdminServicesManager() {
         : servicesService.create(payload);
     },
     onSuccess: () => {
-      toast.success("Saved");
+      toast.success(tCommon("saved"));
       qc.invalidateQueries({ queryKey: ["admin-services"] });
+      qc.invalidateQueries({ queryKey: ["public-services"] });
       setOpen(false);
     },
-    onError: () => toast.error("Failed to save service"),
+    onError: () => toast.error(t("saveFailed")),
   });
 
   const deleteMutation = useMutation({
     mutationFn: (id: string) => servicesService.remove(id),
     onSuccess: () => {
-      toast.success("Deleted");
+      toast.success(tCommon("deleted"));
       qc.invalidateQueries({ queryKey: ["admin-services"] });
+      qc.invalidateQueries({ queryKey: ["public-services"] });
     },
+    onError: () => toast.error(tCommon("deleteFailed")),
   });
+
+  const handleDelete = (id: string) => {
+    if (window.confirm(tCommon("confirmDelete"))) {
+      deleteMutation.mutate(id);
+    }
+  };
 
   const openCreate = () => {
     setEditingId(null);
@@ -110,6 +127,29 @@ export function AdminServicesManager() {
     setOpen(true);
   };
 
+  if (isLoading) {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <Skeleton className="h-8 w-48" />
+          <Skeleton className="h-10 w-32" />
+        </div>
+        <Skeleton className="h-64 w-full" />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="space-y-4 rounded-md border border-border p-8 text-center">
+        <p className="text-sm text-muted-foreground">{tCommon("loadError")}</p>
+        <Button variant="outline" size="sm" onClick={() => refetch()}>
+          {tCommon("retry")}
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
@@ -132,7 +172,7 @@ export function AdminServicesManager() {
           {
             key: "active",
             header: t("active"),
-            render: (r) => (r.isActive ? "Yes" : "No"),
+            render: (r) => (r.isActive ? tCommon("yes") : tCommon("no")),
           },
           {
             key: "actions",
@@ -142,6 +182,7 @@ export function AdminServicesManager() {
                 <Button
                   size="icon"
                   variant="outline"
+                  aria-label={t("edit")}
                   onClick={() => openEdit(r)}
                 >
                   <Edit2 className="h-4 w-4" />
@@ -149,7 +190,8 @@ export function AdminServicesManager() {
                 <Button
                   size="icon"
                   variant="outline"
-                  onClick={() => deleteMutation.mutate(r.id)}
+                  aria-label={t("delete")}
+                  onClick={() => handleDelete(r.id)}
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>
@@ -182,7 +224,7 @@ export function AdminServicesManager() {
               label={t("slug")}
               value={form.slug}
               onChange={(e) => setForm({ ...form, slug: e.target.value })}
-              placeholder="auto-generated"
+              placeholder={t("slugPlaceholder")}
             />
             <Input
               label={t("priceLabel")}
