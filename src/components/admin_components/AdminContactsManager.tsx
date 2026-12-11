@@ -11,24 +11,31 @@ import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { Modal } from "@/components/ui/Modal";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { DataTable } from "@/components/shared/DataTable";
-
-const STATUS_OPTIONS = [
-  { value: "NEW", label: "New" },
-  { value: "IN_PROGRESS", label: "In progress" },
-  { value: "RESOLVED", label: "Resolved" },
-  { value: "ARCHIVED", label: "Archived" },
-];
 
 export function AdminContactsManager() {
   const t = useTranslations("admin.contacts");
+  const tCommon = useTranslations("admin.common");
   const qc = useQueryClient();
   const [filterStatus, setFilterStatus] = useState<string>("");
   const [selected, setSelected] = useState<ContactSubmission | null>(null);
   const [editStatus, setEditStatus] = useState<ContactStatus>("NEW");
   const [adminNotes, setAdminNotes] = useState("");
 
-  const { data: contacts = [] } = useQuery({
+  const statusOptions = [
+    { value: "NEW", label: t("statuses.NEW") },
+    { value: "IN_PROGRESS", label: t("statuses.IN_PROGRESS") },
+    { value: "RESOLVED", label: t("statuses.RESOLVED") },
+    { value: "ARCHIVED", label: t("statuses.ARCHIVED") },
+  ];
+
+  const {
+    data: contacts = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["admin-contacts", filterStatus],
     queryFn: () =>
       contactService.getAll(
@@ -43,19 +50,27 @@ export function AdminContactsManager() {
         adminNotes,
       }),
     onSuccess: () => {
-      toast.success("Updated");
+      toast.success(tCommon("updated"));
       qc.invalidateQueries({ queryKey: ["admin-contacts"] });
       setSelected(null);
     },
+    onError: () => toast.error(tCommon("saveFailed")),
   });
 
   const deleteMutation = useMutation({
     mutationFn: (id: string) => contactService.remove(id),
     onSuccess: () => {
-      toast.success("Deleted");
+      toast.success(tCommon("deleted"));
       qc.invalidateQueries({ queryKey: ["admin-contacts"] });
     },
+    onError: () => toast.error(tCommon("deleteFailed")),
   });
+
+  const handleDelete = (id: string) => {
+    if (window.confirm(tCommon("confirmDelete"))) {
+      deleteMutation.mutate(id);
+    }
+  };
 
   const openItem = (item: ContactSubmission) => {
     setSelected(item);
@@ -63,13 +78,36 @@ export function AdminContactsManager() {
     setAdminNotes(item.adminNotes || "");
   };
 
+  if (isLoading) {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <Skeleton className="h-8 w-48" />
+          <Skeleton className="h-10 w-56" />
+        </div>
+        <Skeleton className="h-64 w-full" />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="space-y-4 rounded-md border border-border p-8 text-center">
+        <p className="text-sm text-muted-foreground">{tCommon("loadError")}</p>
+        <Button variant="outline" size="sm" onClick={() => refetch()}>
+          {tCommon("retry")}
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <h1 className="text-2xl font-normal text-foreground">{t("heading")}</h1>
         <div className="w-full sm:w-56">
           <Select
-            options={STATUS_OPTIONS}
+            options={statusOptions}
             placeholder={t("allStatuses")}
             value={filterStatus}
             onChange={(value) => setFilterStatus(value)}
@@ -81,10 +119,14 @@ export function AdminContactsManager() {
         rows={contacts}
         emptyMessage={t("empty")}
         columns={[
-          { key: "name", header: "Name", render: (r) => r.name },
-          { key: "email", header: "Email", render: (r) => r.email },
-          { key: "subject", header: "Subject", render: (r) => r.subject },
-          { key: "status", header: t("status"), render: (r) => r.status },
+          { key: "name", header: t("name"), render: (r) => r.name },
+          { key: "email", header: t("email"), render: (r) => r.email },
+          { key: "subject", header: t("subject"), render: (r) => r.subject },
+          {
+            key: "status",
+            header: t("status"),
+            render: (r) => t(`statuses.${r.status}`),
+          },
           {
             key: "actions",
             header: "",
@@ -93,6 +135,7 @@ export function AdminContactsManager() {
                 <Button
                   size="icon"
                   variant="outline"
+                  aria-label={t("view")}
                   onClick={() => openItem(r)}
                 >
                   <Eye className="h-4 w-4" />
@@ -100,7 +143,8 @@ export function AdminContactsManager() {
                 <Button
                   size="icon"
                   variant="outline"
-                  onClick={() => deleteMutation.mutate(r.id)}
+                  aria-label={t("delete")}
+                  onClick={() => handleDelete(r.id)}
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>
@@ -130,7 +174,7 @@ export function AdminContactsManager() {
             </p>
             <Select
               label={t("status")}
-              options={STATUS_OPTIONS}
+              options={statusOptions}
               value={editStatus}
               onChange={(value) => setEditStatus(value as ContactStatus)}
             />
