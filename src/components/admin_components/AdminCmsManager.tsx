@@ -12,19 +12,27 @@ import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Modal } from "@/components/ui/Modal";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { DataTable } from "@/components/shared/DataTable";
 import { ImageUpload } from "@/components/shared/ImageUpload";
 
 export function AdminCmsManager() {
   const t = useTranslations("admin.cms");
+  const tCommon = useTranslations("admin.common");
   const qc = useQueryClient();
 
-  const { data: sections = [] } = useQuery({
+  const {
+    data: sections = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["admin-cms"],
     queryFn: () => cmsService.getAllAdmin(),
   });
 
   const [open, setOpen] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
   const [form, setForm] = useState({
     key: "",
     page: "home",
@@ -39,11 +47,14 @@ export function AdminCmsManager() {
 
   const saveMutation = useMutation({
     mutationFn: () => {
-      let parsedContent: Record<string, unknown> = {};
+      let parsed: unknown;
       try {
-        parsedContent = JSON.parse(form.contentJson || "{}");
+        parsed = JSON.parse(form.contentJson || "{}");
       } catch {
-        throw new Error("Invalid JSON");
+        throw new Error(t("invalidJson"));
+      }
+      if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+        throw new Error(t("invalidJsonObject"));
       }
       return cmsService.upsert(form.key, {
         page: form.page,
@@ -51,28 +62,38 @@ export function AdminCmsManager() {
         subtitle: form.subtitle || null,
         mediaUrl: form.mediaUrl || null,
         mediaPublicId: form.mediaPublicId || null,
-        content: parsedContent,
+        content: parsed as Record<string, unknown>,
         isPublished: form.isPublished,
         sortOrder: Number(form.sortOrder) || 0,
       });
     },
     onSuccess: () => {
-      toast.success("Saved");
+      toast.success(tCommon("saved"));
       qc.invalidateQueries({ queryKey: ["admin-cms"] });
+      qc.invalidateQueries({ queryKey: ["public-cms"] });
       setOpen(false);
     },
-    onError: (err: Error) => toast.error(err.message || "Failed to save"),
+    onError: (err: Error) => toast.error(err.message || tCommon("saveFailed")),
   });
 
   const deleteMutation = useMutation({
     mutationFn: (id: string) => cmsService.remove(id),
     onSuccess: () => {
-      toast.success(t("confirmDelete"));
+      toast.success(t("deleted"));
       qc.invalidateQueries({ queryKey: ["admin-cms"] });
+      qc.invalidateQueries({ queryKey: ["public-cms"] });
     },
+    onError: () => toast.error(tCommon("deleteFailed")),
   });
 
+  const handleDelete = (id: string) => {
+    if (window.confirm(tCommon("confirmDelete"))) {
+      deleteMutation.mutate(id);
+    }
+  };
+
   const openCreate = () => {
+    setIsEditing(false);
     setForm({
       key: "",
       page: "home",
@@ -88,6 +109,7 @@ export function AdminCmsManager() {
   };
 
   const openEdit = (item: CmsSection) => {
+    setIsEditing(true);
     setForm({
       key: item.key,
       page: item.page,
@@ -101,6 +123,29 @@ export function AdminCmsManager() {
     });
     setOpen(true);
   };
+
+  if (isLoading) {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <Skeleton className="h-8 w-48" />
+          <Skeleton className="h-10 w-32" />
+        </div>
+        <Skeleton className="h-64 w-full" />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="space-y-4 rounded-md border border-border p-8 text-center">
+        <p className="text-sm text-muted-foreground">{tCommon("loadError")}</p>
+        <Button variant="outline" size="sm" onClick={() => refetch()}>
+          {tCommon("retry")}
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -120,7 +165,7 @@ export function AdminCmsManager() {
           {
             key: "published",
             header: t("published"),
-            render: (r) => (r.isPublished ? "Yes" : "No"),
+            render: (r) => (r.isPublished ? tCommon("yes") : tCommon("no")),
           },
           {
             key: "actions",
@@ -130,6 +175,7 @@ export function AdminCmsManager() {
                 <Button
                   size="icon"
                   variant="outline"
+                  aria-label={t("edit")}
                   onClick={() => openEdit(r)}
                 >
                   <Edit2 className="h-4 w-4" />
@@ -137,7 +183,8 @@ export function AdminCmsManager() {
                 <Button
                   size="icon"
                   variant="outline"
-                  onClick={() => deleteMutation.mutate(r.id)}
+                  aria-label={t("delete")}
+                  onClick={() => handleDelete(r.id)}
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>
@@ -147,7 +194,11 @@ export function AdminCmsManager() {
         ]}
       />
 
-      <Modal open={open} onClose={() => setOpen(false)} title={t("edit")}>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title={isEditing ? t("edit") : t("add")}
+      >
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -159,6 +210,7 @@ export function AdminCmsManager() {
             <Input
               label={t("key")}
               required
+              disabled={isEditing}
               value={form.key}
               onChange={(e) => setForm({ ...form, key: e.target.value })}
               placeholder="hero"
