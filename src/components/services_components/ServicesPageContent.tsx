@@ -88,9 +88,13 @@ export function ServicesPageContent() {
                       </p>
                     </div>
                     <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
-                      <span className="text-xs font-normal text-foreground">
-                        {item.priceLabel}
-                      </span>
+                      {item.priceLabel ? (
+                        <span className="text-xs font-normal text-foreground">
+                          {item.priceLabel}
+                        </span>
+                      ) : (
+                        <span />
+                      )}
                       <Link
                         href="/contact"
                         className="inline-flex items-center gap-1 text-xs font-normal text-foreground transition-opacity hover:opacity-75"
