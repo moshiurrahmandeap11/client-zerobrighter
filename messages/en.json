@@ -42,14 +42,28 @@
       "statUnit": "h",
       "description": "Saved by one client's team in a single week, thanks to automated workflows.",
       "metrics": [
-        { "label": "Orders", "value": "1,284" },
-        { "label": "Stock", "value": "96%" },
-        { "label": "Sites", "value": "4" }
+        {
+          "label": "Orders",
+          "value": "1,284"
+        },
+        {
+          "label": "Stock",
+          "value": "96%"
+        },
+        {
+          "label": "Sites",
+          "value": "4"
+        }
       ]
     },
     "industriesCard": {
       "title": "Built for your industry",
-      "items": ["Healthcare", "Education", "Retail & Ecommerce", "Manufacturing"]
+      "items": [
+        "Healthcare",
+        "Education",
+        "Retail & Ecommerce",
+        "Manufacturing"
+      ]
     },
     "aiCard": {
       "title": "Restock Item #482 by Thursday.",
@@ -74,10 +88,6 @@
         "oceania": "Oceania"
       }
     }
-  },
-  "trust": {
-    "caption": "Trusted by engineering and product teams across North America, Europe, and Asia",
-    "partners": ["Avirosoft", "Northgrid", "Kanso Labs", "Vektor Pay", "Monolith Studio", "Clearstack"]
   },
   "caseStudies": {
     "heading": "Selected work",
@@ -208,89 +218,6 @@
       }
     ]
   },
-  "metrics": {
-    "heading": "Why teams choose Zero Brighter",
-    "subheading": "Measured delivery discipline rather than agency overhead.",
-    "items": [
-      {
-        "value": "48+",
-        "label": "Production systems shipped",
-        "detail": "Across SaaS, fintech, commerce, and internal operations."
-      },
-      {
-        "value": "99.9%",
-        "label": "Target availability",
-        "detail": "Backed by typed APIs, schema validation, and resilient infrastructure."
-      },
-      {
-        "value": "14 days",
-        "label": "First working milestone",
-        "detail": "Rapid momentum from kickoff to verifiable staging release."
-      },
-      {
-        "value": "100%",
-        "label": "Codebase ownership",
-        "detail": "Clean repositories, documentation, and zero vendor lock-in."
-      }
-    ]
-  },
-  "techStack": {
-    "heading": "Technology stack",
-    "subheading": "Proven, maintainable tools chosen for reliability and developer velocity.",
-    "items": [
-      { "name": "Next.js", "category": "Frontend" },
-      { "name": "TypeScript", "category": "Language" },
-      { "name": "React", "category": "Interface" },
-      { "name": "Tailwind CSS", "category": "Styling" },
-      { "name": "Express.js", "category": "Backend" },
-      { "name": "Prisma", "category": "Database ORM" },
-      { "name": "PostgreSQL", "category": "Database" },
-      { "name": "Cloudinary", "category": "Media Pipeline" }
-    ]
-  },
-  "testimonials": {
-    "heading": "Client feedback",
-    "subheading": "Direct notes from engineering leaders and founders we work with.",
-    "items": [
-      {
-        "quote": "Zero Brighter replaced three fragmented tools with one fast platform. Every endpoint and screen shipped clean on the first review.",
-        "author": "Tariq Rahman",
-        "role": "Head of Engineering, Avirosoft"
-      },
-      {
-        "quote": "Their modular backend and straightforward interface design cut our onboarding time in half without adding complexity.",
-        "author": "Claire Moreau",
-        "role": "Product Director, Vektor Pay"
-      },
-      {
-        "quote": "Clear communication, predictable milestones, and zero bloat. They operate like an embedded senior team.",
-        "author": "Mateo Alvarez",
-        "role": "Founder, Kanso Labs"
-      }
-    ]
-  },
-  "faq": {
-    "heading": "Frequently asked questions",
-    "subheading": "Straight answers on timelines, pricing, and collaboration.",
-    "items": [
-      {
-        "question": "How quickly can a new project start?",
-        "answer": "Discovery begins within 3 to 5 business days of scope confirmation, with the first staging build delivered in two weeks."
-      },
-      {
-        "question": "Do we receive full source code and infrastructure ownership?",
-        "answer": "Yes. All repositories, database schemas, and deployment configurations live under your organization accounts."
-      },
-      {
-        "question": "Can you integrate with our existing backend or database?",
-        "answer": "Yes. We regularly extend existing PostgreSQL, Prisma, REST, and third-party authentication systems."
-      },
-      {
-        "question": "How do you handle post-launch maintenance?",
-        "answer": "We offer flexible monthly engineering retainers for feature iteration, dependency updates, and uptime support."
-      }
-    ]
-  },
   "cta": {
     "heading": "Ready to work brighter?",
     "subheading": "",
@@ -330,7 +257,9 @@
       "empty": "No services published yet.",
       "inquire": "Discuss this service",
       "back": "Back to services",
-      "featuresHeading": "What is included"
+      "featuresHeading": "What is included",
+      "loadError": "Failed to load service details.",
+      "retry": "Retry"
     },
     "work": {
       "title": "Work & case studies",
@@ -424,7 +353,9 @@
         "submit": "Send inquiry",
         "submitting": "Sending...",
         "success": "Your inquiry has been received. We will reply shortly.",
-        "error": "Unable to send inquiry. Please verify your details and try again."
+        "error": "Unable to send inquiry. Please verify your details and try again.",
+        "validationError": "Please fill in all required fields (message must be at least 10 characters).",
+        "servicesFallbackHint": "Showing default service options."
       },
       "info": {
         "heading": "Direct details",
@@ -518,7 +449,10 @@
       "published": "Published",
       "save": "Save section",
       "delete": "Delete",
-      "confirmDelete": "Section deleted"
+      "confirmDelete": "Section deleted",
+      "invalidJson": "Invalid JSON",
+      "invalidJsonObject": "Content JSON must be a JSON object",
+      "deleted": "Section deleted"
     },
     "services": {
       "heading": "Services management",
@@ -534,7 +468,9 @@
       "featured": "Featured",
       "active": "Active",
       "save": "Save service",
-      "delete": "Delete"
+      "delete": "Delete",
+      "saveFailed": "Failed to save service",
+      "slugPlaceholder": "auto-generated"
     },
     "contacts": {
       "heading": "Contact inquiries",
@@ -544,7 +480,17 @@
       "notes": "Admin notes",
       "save": "Update inquiry",
       "delete": "Delete",
-      "empty": "No contact submissions found."
+      "empty": "No contact submissions found.",
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "view": "View",
+      "statuses": {
+        "NEW": "New",
+        "IN_PROGRESS": "In progress",
+        "RESOLVED": "Resolved",
+        "ARCHIVED": "Archived"
+      }
     },
     "media": {
       "heading": "Cloudinary media library",
@@ -553,7 +499,24 @@
       "hint": "Select an image, video, or document to upload to Cloudinary.",
       "copyUrl": "Copy URL",
       "copied": "URL copied",
-      "delete": "Delete"
+      "delete": "Delete",
+      "uploaded": "Uploaded",
+      "uploadFailed": "Upload failed",
+      "copyFailed": "Failed to copy URL"
+    },
+    "invalidCredentials": "Invalid credentials",
+    "common": {
+      "yes": "Yes",
+      "no": "No",
+      "saved": "Saved",
+      "updated": "Updated",
+      "deleted": "Deleted",
+      "saveFailed": "Failed to save",
+      "deleteFailed": "Failed to delete",
+      "loadError": "Failed to load data.",
+      "retry": "Retry",
+      "confirmDelete": "Are you sure you want to delete this item?",
+      "noRecords": "No records found."
     }
   }
 }
